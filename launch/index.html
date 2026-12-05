@@ -40,6 +40,9 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.
 .note{font-size:11px;color:#a9a69d;line-height:1.6;margin:16px 0 0}
 .error{color:#ffb4b4;font-size:12px;min-height:18px}
 .ceremony{display:none}.ceremony.active{display:block}
+/* Client-facing ceremony: keep AMM identity discreet and the client in focus. */
+.ceremony .brand{display:none}
+.ceremony .footer-note{font-size:9px;letter-spacing:.04em;color:#77746b;text-transform:none}
 .ribbon-stage{height:170px;position:relative;display:grid;place-items:center;margin:22px 0 12px}
 /* Realistic satin ribbon split scene */
 .ribbon-stage{height:220px;position:relative;display:grid;place-items:center;margin:24px 0 12px;perspective:1000px;overflow:visible}
@@ -188,9 +191,9 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.
     <div class="brand-copy"><strong>AMM DATA SOLUTIONS</strong><span>Let's Make Solutions</span></div>
   </div>
   <div id="welcome">
-    <div class="eyebrow">A special moment, made for you</div>
-    <h1>Welcome to your <span class="gold">next chapter</span>, <span id="welcomeName">Your Business</span></h1>
-    <p class="lead" id="welcomeTagline">Today, a new digital chapter begins.</p><p class="lead" id="welcomeWish" style="margin-top:14px;color:var(--gold);font-weight:600"></p>
+    <div class="eyebrow">Today is all about your business</div>
+    <h1>Celebrating <span class="gold" id="welcomeName">Your Business</span></h1>
+    <p class="lead" id="welcomeTagline">Your next digital chapter begins today.</p><p class="lead" id="welcomeWish" style="margin-top:14px;color:var(--gold);font-weight:600"></p>
     <div class="ribbon-stage" id="ribbonStage">
       <div class="ribbon-art" aria-hidden="true"><svg viewBox="0 0 600 250" role="img" aria-label="Red satin ribbon with a centered bow">
 <defs>
@@ -229,7 +232,7 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.
     <div class="timer-label" id="timerLabel">Your website reveal is moments away · 15</div>
   </div>
   <button class="skip" id="skipButton" type="button" hidden>Skip celebration and open website</button>
-  <p class="footer-note">A SPECIAL WEBSITE LAUNCH CELEBRATION</p>
+  <p class="footer-note">A special website launch celebration · Thoughtfully prepared by AMM Data Solutions</p>
 </section>
 </main>
 <div class="confetti" id="confetti" aria-hidden="true"></div>
