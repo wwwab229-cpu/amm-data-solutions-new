@@ -9,7 +9,7 @@
 .amm-cookie-actions .amm-cookie-accept{background:#ffd83d;border-color:#e8b91b;color:#111}
 .amm-cookie-actions button:focus-visible,.amm-cookie-settings:focus-visible{outline:3px solid #111;outline-offset:3px}
 .amm-legal-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px;font-size:12px;line-height:1.5}
-.amm-legal-links a,.amm-legal-links button{color:inherit;opacity:.82;text-decoration:underline;text-underline-offset:3px}
+.amm-legal-links a,.amm-legal-links button{color:#555!important;opacity:1;text-decoration:underline;text-underline-offset:3px}
 .amm-legal-links a:hover,.amm-legal-links button:hover{opacity:1}
 .amm-legal-links button{padding:0;border:0;background:none;font:inherit;cursor:pointer}
 @media(max-width:520px){.amm-cookie-banner{left:10px;bottom:10px;width:calc(100vw - 20px);padding:15px;border-radius:14px}.amm-cookie-actions button{flex:1 1 auto}}
