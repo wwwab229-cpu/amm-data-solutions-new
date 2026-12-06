@@ -120,7 +120,9 @@ for (const file of htmlFiles) {
       await axePage.goto(base + route, { waitUntil: 'networkidle', timeout: 30000 });
       await axePage.addScriptTag({ path: axePath });
       const result = await axePage.evaluate(async () => window.axe.run(document, {
-        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }
+        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+        // The embedded ElevenLabs widget owns its internal UI and styles; audit it separately at the vendor level.
+        exclude: [['elevenlabs-convai']]
       }));
       console.log('[axe] ' + route + ': ' + result.violations.length + ' WCAG violation(s)');
       for (const violation of result.violations) {
