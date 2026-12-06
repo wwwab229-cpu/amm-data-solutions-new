@@ -10,6 +10,8 @@ const routes = [
   '/admin.html',
   '/feedback.html',
   '/privacy.html',
+  '/terms.html',
+  '/404.html',
   '/site-map.html',
   '/services/ai-automation-business-everyday-work.html',
   '/services/google-seo-ai-search-visibility.html',
