@@ -40,6 +40,11 @@ const vercel = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'vercel.json'
 const headers = (vercel.headers || []).flatMap(item => item.headers || []);
 if (!headers.some(item => item.key.toLowerCase() === 'strict-transport-security')) failures.push('HSTS security header is missing from Vercel configuration');
 
+const librarySource = fs.readFileSync(path.join(process.cwd(), 'learn/library.js'), 'utf8');
+const categorySource = fs.readFileSync(path.join(process.cwd(), 'learn/category.js'), 'utf8');
+if (!/img\.alt\s*=\s*r\.title\s*\|\|\s*['"]Learning resource['"]/.test(librarySource)) failures.push('AMM Learn library thumbnails do not receive descriptive alt text');
+if (!/img\.alt\s*=\s*r\.title\s*\|\|\s*['"]Learning resource['"]/.test(categorySource)) failures.push('AMM Learn category thumbnails do not receive descriptive alt text');
+
 const redirectSources = (vercel.redirects || []).map(item => item.source);
 function isManagedRoute(pathname) {
   return redirectSources.includes(pathname) ||
@@ -101,6 +106,36 @@ for (const file of htmlFiles) {
         failures.push('Accept analytics did not activate both configured analytics scripts');
       });
     await context.close();
+
+    // Run a focused WCAG 2.1/2.2 accessibility audit with axe-core.
+    // axe-core is installed only in CI; it is not shipped to the production website.
+    const axePath = require.resolve('axe-core/axe.min.js');
+    const axeContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const axePage = await axeContext.newPage();
+    const accessibilityRoutes = [
+      '/', '/feedback.html', '/privacy.html', '/terms.html',
+      '/services/website-development-improvement.html', '/learn/'
+    ];
+    for (const route of accessibilityRoutes) {
+      await axePage.goto(base + route, { waitUntil: 'networkidle', timeout: 30000 });
+      await axePage.addScriptTag({ path: axePath });
+      const result = await axePage.evaluate(async () => window.axe.run(document, {
+        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+        // The embedded ElevenLabs widget owns its internal UI and styles; audit it separately at the vendor level.
+        exclude: [['elevenlabs-convai']]
+      }));
+      console.log('[axe] ' + route + ': ' + result.violations.length + ' WCAG violation(s)');
+      for (const violation of result.violations) {
+        console.error('[axe] ' + route + ': ' + violation.id + ' (' + violation.impact + ') — ' + violation.help);
+        for (const node of violation.nodes.slice(0, 5)) {
+          console.error('  ' + node.target.join(', ') + ' — ' + (node.failureSummary || '').split('\\n')[0]);
+        }
+        if (violation.impact === 'critical' || violation.impact === 'serious' || violation.id === 'color-contrast') {
+          failures.push('[axe] ' + route + ': ' + violation.id + ' (' + violation.impact + ')');
+        }
+      }
+    }
+    await axeContext.close();
   } catch (error) {
     failures.push('Cookie consent browser test failed: ' + error.message);
   } finally {

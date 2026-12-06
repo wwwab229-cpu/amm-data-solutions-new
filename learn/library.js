@@ -27,7 +27,7 @@ function renderFilters(){
 }
 function makeCard(r){
  const article=node('article','lh-card');
- if(r.thumbnail_path){const img=node('img','lh-card-image');img.src=publicUrl(r.thumbnail_path);img.alt='';img.loading='lazy';article.append(img);}
+ if(r.thumbnail_path){const img=node('img','lh-card-image');img.src=publicUrl(r.thumbnail_path);img.alt=r.title||'Learning resource';img.loading='lazy';article.append(img);}
  const top=node('div','lh-card-top');top.append(node('span','lh-tag',typeLabels[r.content_type]||'Resource'));const date=r.published_at?new Date(r.published_at).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'';top.append(node('span','lh-level',date));article.append(top);
  const body=node('div','lh-card-body');if(r.learning_categories?.name)body.append(node('span','lh-card-category',r.learning_categories.name));body.append(node('h3','',r.title),node('p','',r.summary||'Open this resource to explore the full guide and supporting materials.'));
  const link=node('a','lh-card-link','Open resource →');link.href=resourceHref(r);body.append(link);article.append(body);return article;

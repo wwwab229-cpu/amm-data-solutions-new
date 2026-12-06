@@ -11,7 +11,7 @@ function node(tag,cls,value){const n=document.createElement(tag);if(cls)n.classN
 function publicUrl(path){return path?supabase.storage.from('amm-learning').getPublicUrl(path).data.publicUrl:'';}
 function card(r){
  const a=node('article','lh-card');
- if(r.thumbnail_path){const img=node('img','lh-card-image');img.src=publicUrl(r.thumbnail_path);img.alt='';img.loading='lazy';a.append(img);}
+ if(r.thumbnail_path){const img=node('img','lh-card-image');img.src=publicUrl(r.thumbnail_path);img.alt=r.title||'Learning resource';img.loading='lazy';a.append(img);}
  const top=node('div','lh-card-top');top.append(node('span','lh-tag',typeLabels[r.content_type]||'Resource'));
  const date=r.published_at?new Date(r.published_at).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'';top.append(node('span','lh-level',date));a.append(top);
  const body=node('div','lh-card-body');body.append(node('span','lh-card-category',typeIcons[r.content_type]||'RESOURCE'),node('h3','',r.title),node('p','',r.summary||'Open this resource to explore the full guide and supporting materials.'));
