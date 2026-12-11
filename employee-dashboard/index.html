@@ -60,7 +60,8 @@ button,select,input{font:inherit}button{cursor:pointer}.shell{min-height:100vh;d
 (function(){
 const CLIENT_ID=(window.AMM_CONFIG&&window.AMM_CONFIG.clientId)||"PASTE_ENTRA_APP_CLIENT_ID";
 const AUTHORITY="https://login.microsoftonline.com/common";
-const ONEDRIVE_SCOPES=["User.Read","Files.Read"];\nconst SHAREPOINT_SCOPES=["User.Read","Sites.Read.All"];
+const ONEDRIVE_SCOPES=["User.Read","Files.Read"];
+const SHAREPOINT_SCOPES=["User.Read","Sites.Read.All"];
 let msalApp=null,account=null,token=null,driveItems=[],currentRows=[],currentHeaders=[],charts={};
 const $=id=>document.getElementById(id);
 const fmtNum=n=>Number(n||0).toLocaleString("en-US",{maximumFractionDigits:1});
