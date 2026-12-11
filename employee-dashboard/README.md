@@ -1,36 +1,46 @@
 # AMM Data Intelligence — Employee Dashboard
 
-A standalone browser dashboard inside the AMM website repository. The main website remains unchanged; this app lives in `/employee-dashboard`.
+Production demo: https://amm-employee-dashboard.vercel.app
 
-## Included
-- Demo mode with fictional employee records
-- Microsoft sign-in using MSAL Browser
-- OneDrive Excel workbook discovery
-- SharePoint site and document-library discovery (work/school accounts with consent)
-- Worksheet selection and automatic KPI/chart/table rendering
-- Read-only Microsoft Graph access; workbook data is processed in the browser
+A standalone browser dashboard in the AMM website repository. The main AMM website is unchanged.
 
-## Microsoft setup required before live sign-in
-This app uses a public-client SPA flow. **Do not add a client secret to this repository or browser code.**
+## Client experience
+1. Client opens the demo URL.
+2. Client chooses OneDrive or SharePoint.
+3. Client clicks **Connect Microsoft 365** and signs in on Microsoft's own secure sign-in window.
+4. Client selects an Excel workbook and worksheet.
+5. The dashboard builds KPIs, charts and a searchable table from that worksheet.
 
-1. In Microsoft Entra admin center, create an App Registration.
-2. Supported account types: accounts in any organizational directory and personal Microsoft accounts.
-3. Under Authentication, add a **Single-page application (SPA)** redirect URI equal to the deployed dashboard origin, for example:
-   `https://YOUR-VERCEL-DOMAIN`
-4. Under API permissions, add delegated Microsoft Graph permissions:
+The client never shares their Microsoft password with AMM. The app uses delegated, read-only Microsoft Graph access. Workbook data is parsed in the browser; it is not uploaded to AMM.
+
+## One-time AMM setup — required before real sign-in works
+
+The deployed `config.js` currently contains a placeholder. Microsoft sign-in will not work until AMM creates an Entra app registration and enters its Application (client) ID.
+
+1. Open Microsoft Entra admin center: https://entra.microsoft.com/
+2. Go to **App registrations → New registration**.
+3. Name: `AMM Data Intelligence`.
+4. Supported account types: **Accounts in any organizational directory and personal Microsoft accounts**.
+5. Register the app and copy its **Application (client) ID**.
+6. Open **Authentication → Add a platform → Single-page application (SPA)**.
+7. Add this exact redirect URI:
+   `https://amm-employee-dashboard.vercel.app`
+8. Under **API permissions → Add a permission → Microsoft Graph → Delegated permissions**, add:
    - `User.Read`
-   - `Files.Read.All`
-   - `Sites.Read.All` (for SharePoint site/library discovery)
-5. Grant admin consent if the tenant requires it.
-6. Copy the Application (client) ID into `config.js` as the `clientId` value.
-7. Redeploy the Vercel project after the configuration is updated.
+   - `Files.Read` (OneDrive)
+   - `Sites.Read.All` (SharePoint site and library discovery)
+9. If the client's Microsoft 365 tenant requires administrator approval for `Sites.Read.All`, that tenant's admin must grant consent. Tenant policies can also block user consent.
+10. Edit `config.js` and replace `PASTE_ENTRA_APP_CLIENT_ID` with the Application (client) ID.
+11. Redeploy the Vercel app.
 
-The app requests read-only access. It does not upload, edit, or delete client files.
+## Permission behaviour
+- OneDrive requests `User.Read` + `Files.Read`.
+- SharePoint requests `User.Read` + `Sites.Read.All`.
+- These are delegated permissions: the app acts as the signed-in user and cannot read files that user cannot access.
+- No client secret belongs in this browser app. Do not ask a client for their password.
 
-## Deploy on Vercel
-Create a Vercel Git project linked to this repository with **Root Directory** set to `employee-dashboard`. The app is static HTML and needs no build command or framework preset. The preview/demo dashboard works before Microsoft is configured.
-
-## Current limitations
-- Excel workbooks must be in the root of the selected OneDrive folder or document library.
-- SharePoint site discovery depends on the signed-in account and tenant permissions.
-- Microsoft sign-in will remain unavailable until a real Entra Application (client) ID and matching redirect URI are configured.
+## Important
+- Personal Microsoft accounts can use OneDrive. SharePoint sites require a work/school Microsoft 365 account with access to the site.
+- First-time sign-in includes Microsoft's permission-consent screen. A client's organization may require IT/admin approval; therefore, a universal one-click sign-in cannot be guaranteed across every tenant.
+- Excel workbook must be in the root of the selected OneDrive folder or document library in this initial demo.
+- The app reads workbooks only; it does not edit, upload, or delete them.
