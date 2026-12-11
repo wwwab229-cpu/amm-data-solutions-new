@@ -4,18 +4,18 @@ Production demo: https://amm-employee-dashboard.vercel.app
 
 A standalone browser dashboard in the AMM website repository. The main AMM website is unchanged.
 
-## Client experience
+## Client experience — hybrid workflow
 1. Client opens the demo URL.
-2. Client chooses OneDrive or SharePoint.
-3. Client clicks **Connect Microsoft 365** and signs in on Microsoft's own secure sign-in window.
-4. Client selects an Excel workbook and worksheet.
+2. Client can choose **Upload Excel** to select an `.xlsx`, `.xls`, or `.xlsm` file directly from their device. No Microsoft sign-in or Entra app registration is needed for this route.
+3. Or the client chooses **OneDrive** or **SharePoint**, connects through Microsoft's secure sign-in, and selects a workbook.
+4. Client selects a worksheet.
 5. The dashboard builds KPIs, charts and a searchable table from that worksheet.
 
 The client never shares their Microsoft password with AMM. The app uses delegated, read-only Microsoft Graph access. Workbook data is parsed in the browser; it is not uploaded to AMM.
 
 ## One-time AMM setup — required before real sign-in works
 
-The deployed `config.js` currently contains a placeholder. Microsoft sign-in will not work until AMM creates an Entra app registration and enters its Application (client) ID.
+The deployed `config.js` currently contains a placeholder. Direct Excel upload works without Microsoft configuration. OneDrive and SharePoint sign-in will not work until AMM creates an Entra app registration and enters its Application (client) ID.
 
 1. Open Microsoft Entra admin center: https://entra.microsoft.com/
 2. Go to **App registrations → New registration**.
