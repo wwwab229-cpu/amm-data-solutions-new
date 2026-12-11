@@ -111,7 +111,7 @@ $("demoBtn").addEventListener("click",()=>{render(sampleData());$("sourceLabel")
 $("sourceSelect").addEventListener("change",()=>{const sp=$("sourceSelect").value==="sharepoint";$("siteSelect").style.display=sp?"":"none";$("driveSelect").style.display=sp?"":"none";$("fileSelect").innerHTML='<option value="">Select Excel file</option>';});
 $("siteSelect").addEventListener("change",async()=>{try{await loadLibraries($("siteSelect").value)}catch(e){notice(e.message,"error")}});
 $("driveSelect").addEventListener("change",async()=>{try{if($("driveSelect").value)await listDrive($("driveSelect").value)}catch(e){notice(e.message,"error")}});
-$("fileSelect").addEventListener("change",loadWorkbook);$("loadBtn").addEventListener("click",showSheet);$("tableSearch").addEventListener("input",renderTable);
+$("fileSelect").addEventListener("change",loadWorkbook);$("sheetSelect").addEventListener("change",()=>{$("loadBtn").disabled=!$("sheetSelect").value});$("loadBtn").addEventListener("click",showSheet);$("tableSearch").addEventListener("input",renderTable);
 render(sampleData());
 })();
 </script>
