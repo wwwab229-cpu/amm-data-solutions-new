@@ -109,7 +109,7 @@ async function loadWorkbook(){try{const f=driveItems.find(x=>x.id===$("fileSelec
 async function handleExcelUpload(file){
   if(!file)return;
   try{
-    if(!/\\.(xlsx|xls|xlsm)$/i.test(file.name))throw new Error("Please choose an Excel workbook (.xlsx, .xls or .xlsm).");
+    if(!/\.(xlsx|xls|xlsm)$/i.test(file.name))throw new Error("Please choose an Excel workbook (.xlsx, .xls or .xlsm).");
     notice("Reading your Excel file in this browser...");
     const buf=await file.arrayBuffer();
     const wb=XLSX.read(buf,{type:"array",cellDates:true});
