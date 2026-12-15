@@ -305,6 +305,11 @@ function renderResourcePage(resource, categories, resources) {
     });
   }
 
+  const videoUrl = safeUrl(resource.related_video_url);
+  if (videoUrl) {
+    content += '<section class="lh-content-card"><h2>Watch the related video</h2><a class="lh-card-link" href="' + escapeHtml(videoUrl) + '" target="_blank" rel="noopener noreferrer">Open video ↗</a></section>';
+  }
+
   const actionItems = [];
   attachments.forEach(function (file, index) {
     const url = publicStorageUrl(file.path);
@@ -390,6 +395,10 @@ async function main() {
     if (!categories.some(function (category) { return category.id === resource.category_id; })) {
       throw new Error('Published learning resource has no active category: ' + resource.slug);
     }
+  });
+  resources.forEach(function (resource) {
+    const category = categories.find(function (item) { return item.id === resource.category_id; });
+    resource.category_name = category.name;
   });
 
   categories.forEach(function (category) {
