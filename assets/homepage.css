@@ -1347,3 +1347,17 @@ p,li{font-kerning:normal}
  .amm-service-dialog-list{grid-template-columns:minmax(0,1fr);gap:10px}
  .amm-service-dialog-deliverables-section{padding-top:18px}
 }
+
+
+/* Ensure all five service cards keep their original front-facing content visible. */
+#work .amm-service-card,
+#work .amm-service-card.rv,
+#work .amm-service-card.rv.in{
+  opacity:1!important;
+  visibility:visible!important;
+  transform:none!important;
+}
+#work .amm-service-card .amm-service-content{
+  opacity:1!important;
+  visibility:visible!important;
+}
