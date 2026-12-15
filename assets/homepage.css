@@ -1329,3 +1329,21 @@ p,li{font-kerning:normal}
 .amm-service-dialog-contact:hover{background:#383838}
 @media(max-width:600px){.amm-service-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px);border-radius:16px}.amm-service-dialog-inner{padding:24px 19px}.amm-service-dialog-list{grid-template-columns:1fr;gap:10px;margin-bottom:22px}.amm-service-dialog-intro{font-size:.94rem;margin-bottom:22px}.amm-service-dialog-offer-link{width:100%}}
 @media(prefers-reduced-motion:reduce){.amm-service-card-interactive{transition:none!important}}
+
+
+/* Structured detail layout for the five service-division dialogs. */
+.amm-service-dialog-section{margin:0 0 24px}
+.amm-service-dialog-section .amm-service-dialog-subhead{margin:0 0 14px}
+.amm-service-dialog-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 26px}
+.amm-service-dialog-deliverables-section{padding-top:22px;border-top:1px solid #ece8de}
+.amm-service-dialog-deliverables{margin-bottom:0}
+.amm-service-dialog-offers{margin-top:2px}
+.amm-service-dialog .amm-service-dialog-contact{margin-top:24px}
+.amm-service-open{z-index:1}
+.amm-service-content{z-index:2;pointer-events:none}
+.amm-service-card a{z-index:3;pointer-events:auto}
+@media(max-width:600px){
+ .amm-service-dialog-section{margin-bottom:21px}
+ .amm-service-dialog-list{grid-template-columns:minmax(0,1fr);gap:10px}
+ .amm-service-dialog-deliverables-section{padding-top:18px}
+}
