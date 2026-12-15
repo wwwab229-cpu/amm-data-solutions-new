@@ -560,8 +560,35 @@
   [class*="ask-amm" i] { display:none !important; visibility:hidden !important; pointer-events:none !important; }
 </style>
 
-<!-- Official ElevenLabs Zoya voice widget -->
+<!-- Official ElevenLabs Zoya voice widget: load after the initial page experience or on first user interaction. -->
 <elevenlabs-convai agent-id="agent_1101m7s801p8ebfs8xm23ypq55v4"></elevenlabs-convai>
-<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+<script>
+(function(){
+  var loaded=false;
+  var events=['pointerdown','touchstart','keydown','scroll'];
+  function loadZoya(){
+    if(loaded)return;
+    loaded=true;
+    events.forEach(function(name){window.removeEventListener(name,loadZoya);});
+    var script=document.createElement('script');
+    script.src='https://unpkg.com/@elevenlabs/convai-widget-embed';
+    script.async=true;
+    script.type='text/javascript';
+    document.body.appendChild(script);
+  }
+  events.forEach(function(name){window.addEventListener(name,loadZoya,{once:true,passive:true});});
+  function scheduleAfterInitialLoad(){
+    window.setTimeout(function(){
+      if('requestIdleCallback' in window){
+        window.requestIdleCallback(loadZoya,{timeout:3000});
+      }else{
+        loadZoya();
+      }
+    },7000);
+  }
+  if(document.readyState==='complete')scheduleAfterInitialLoad();
+  else window.addEventListener('load',scheduleAfterInitialLoad,{once:true});
+})();
+</script>
 </body>
 </html>
