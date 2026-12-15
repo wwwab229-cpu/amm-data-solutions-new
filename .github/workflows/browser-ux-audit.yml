@@ -20,7 +20,7 @@ jobs:
   browser-audit:
     name: Mobile and desktop browser checks
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -67,9 +67,32 @@ jobs:
           npx lighthouse http://127.0.0.1:4173/ --preset=desktop --only-categories=performance,accessibility,best-practices --output=json --output-path=/tmp/amm-lighthouse-desktop.json --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage --enable-webgl --ignore-gpu-blocklist --use-gl=swiftshader" --quiet
           node -e 'for (const f of ["/tmp/amm-lighthouse-mobile.json","/tmp/amm-lighthouse-desktop.json"]) { const r=require(f); const c=r.categories; console.log(f.includes("mobile")?"MOBILE":"DESKTOP", Object.fromEntries(Object.entries(c).map(([k,v])=>[k,Math.round(v.score*100)]))); }'
       - name: Measure live Vercel performance baseline
+        if: github.event_name != 'pull_request'
         run: |
-          npx lighthouse https://amm-data-solutions-new.vercel.app/ --only-categories=performance --output=json --output-path=/tmp/amm-lighthouse-live-mobile.json --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage --enable-webgl --ignore-gpu-blocklist --use-gl=swiftshader" --quiet
-          npx lighthouse https://amm-data-solutions-new.vercel.app/ --preset=desktop --only-categories=performance --output=json --output-path=/tmp/amm-lighthouse-live-desktop.json --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage --enable-webgl --ignore-gpu-blocklist --use-gl=swiftshader" --quiet
+          set +e
+          run_live_audit() {
+            local url="$1"
+            local output="$2"
+            local preset="$3"
+            local attempt=1
+            local max_attempts=3
+            while [ "$attempt" -le "$max_attempts" ]; do
+              if [ "$preset" = "desktop" ]; then
+                npx lighthouse "$url" --preset=desktop --only-categories=performance --output=json --output-path="$output" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage --enable-webgl --ignore-gpu-blocklist --use-gl=swiftshader" --quiet
+              else
+                npx lighthouse "$url" --only-categories=performance --output=json --output-path="$output" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage --enable-webgl --ignore-gpu-blocklist --use-gl=swiftshader" --quiet
+              fi
+              if [ "$?" -eq 0 ] && [ -s "$output" ]; then
+                return 0
+              fi
+              echo "Live Lighthouse attempt $attempt/$max_attempts failed for $preset; retrying after a short pause."
+              attempt=$((attempt + 1))
+              sleep 8
+            done
+            return 1
+          }
+          run_live_audit "https://amm-data-solutions-new.vercel.app/" "/tmp/amm-lighthouse-live-mobile.json" "mobile" || exit 1
+          run_live_audit "https://amm-data-solutions-new.vercel.app/" "/tmp/amm-lighthouse-live-desktop.json" "desktop" || exit 1
           node -e 'for (const f of ["/tmp/amm-lighthouse-live-mobile.json","/tmp/amm-lighthouse-live-desktop.json"]) { const r=require(f); console.log(f.includes("mobile")?"LIVE MOBILE PERFORMANCE":"LIVE DESKTOP PERFORMANCE", Math.round(r.categories.performance.score*100)); }'
       - name: Upload Lighthouse audit reports
         if: always()
