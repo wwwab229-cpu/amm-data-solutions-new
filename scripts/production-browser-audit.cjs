@@ -203,16 +203,24 @@ async function verifyZoyaActivation(browser, failures) {
 
             // Capture the approved homepage design at this viewport for visual review.
       await page.screenshot({ path: path.join(screenshotDir, `${viewport.name}.png`), fullPage: true });
-      // Check the service-details overlay fits and closes cleanly on each viewport.
-      const firstService = page.locator('#work [data-service-index="0"]');
+      // Check the current five-division service dialog fits and closes cleanly at every viewport.
+      const firstService = page.locator('#work .amm-service-card[data-service-division="1"]');
       if (await firstService.count()) {
         await firstService.click();
-        const overlay = page.locator('.amm-service-overlay');
-        const visible = await overlay.isVisible().catch(() => false);
+        const dialog = page.locator('#amm-service-dialog');
+        const visible = await dialog.isVisible().catch(() => false);
         if (!visible) {
-          failures.push(`[${viewport.name}] service details overlay did not open`);
+          failures.push(`[${viewport.name}] service details dialog did not open`);
         } else {
-          const bounds = await page.locator('.amm-service-dialog').evaluate(el => {
+          const detailChecks = await dialog.evaluate(el => ({
+            hasScope: !!el.querySelector('.amm-service-dialog-list:not(.amm-service-dialog-deliverables) li'),
+            hasDeliverables: !!el.querySelector('.amm-service-dialog-deliverables li'),
+            hasFocusedOffer: !!el.querySelector('.amm-service-dialog-offer-link')
+          }));
+          if (!detailChecks.hasScope || !detailChecks.hasDeliverables || !detailChecks.hasFocusedOffer) {
+            failures.push(`[${viewport.name}] service dialog is missing structured details: ${JSON.stringify(detailChecks)}`);
+          }
+          const bounds = await dialog.evaluate(el => {
             const r = el.getBoundingClientRect();
             return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height, vw: innerWidth, vh: innerHeight };
           });
@@ -221,12 +229,12 @@ async function verifyZoyaActivation(browser, failures) {
           } else {
             console.log(`[${viewport.name}] service details dialog fits viewport: OK`);
           }
-          await page.locator('.amm-service-close').click();
-          await page.waitForTimeout(450);
-          if (await overlay.isVisible().catch(() => false)) failures.push(`[${viewport.name}] service details overlay did not close`);
+          await page.locator('.amm-service-dialog-close').click();
+          await page.waitForTimeout(150);
+          if (await dialog.isVisible().catch(() => false)) failures.push(`[${viewport.name}] service details dialog did not close`);
         }
       } else {
-        failures.push(`[${viewport.name}] service card not found for overlay test`);
+        failures.push(`[${viewport.name}] service card not found for dialog test`);
       }
 
       await context.close();
