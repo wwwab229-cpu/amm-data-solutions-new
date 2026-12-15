@@ -15,7 +15,7 @@
   dialog.setAttribute('aria-labelledby','amm-service-dialog-title');
   dialog.innerHTML='<div class="amm-service-dialog-inner"><button type="button" class="amm-service-dialog-close" aria-label="Close service details">×</button><p class="amm-service-dialog-kicker"></p><h2 id="amm-service-dialog-title"></h2><p class="amm-service-dialog-intro"></p><h3>What this division can include</h3><ul class="amm-service-dialog-list"></ul><div class="amm-service-dialog-offers"><h3>Focused services</h3><div class="amm-service-dialog-links"></div></div><a class="amm-service-dialog-contact" href="#contact">Discuss your requirements <span aria-hidden="true">↗</span></a></div>';
   document.body.appendChild(dialog);
-  const $=(selector)=>dialog.querySelector(selector);
+  const $=(selector)=>dialog.querySelector(selector);\n  let lastTrigger=null;
   function open(card){
     const data=details[card.dataset.serviceDivision];if(!data)return;
     $('.amm-service-dialog-kicker').textContent=data.kicker;
@@ -28,7 +28,7 @@
       const link=document.createElement('a');link.href=source.getAttribute('href');link.textContent=source.textContent.replace(/↗/g,'').trim();link.className='amm-service-dialog-offer-link';links.appendChild(link);
     });
     $('.amm-service-dialog-offers').hidden=!links.children.length;
-    dialog.showModal();
+    lastTrigger=card.querySelector('.amm-service-open');\n    dialog.showModal();
     $('.amm-service-dialog-close').focus();
   }
   cards.forEach(card=>{
@@ -40,6 +40,6 @@
   });
   $('.amm-service-dialog-close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
-  dialog.addEventListener('close',()=>{const active=cards.find(card=>card.contains(document.activeElement));if(active)active.querySelector('.amm-service-open')?.focus();});
+  dialog.addEventListener('close',()=>{lastTrigger?.focus();});\n  $('.amm-service-dialog-contact').addEventListener('click',()=>dialog.close());
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&dialog.open)dialog.close();});
 })();
