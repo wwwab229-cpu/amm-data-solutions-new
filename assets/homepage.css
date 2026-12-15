@@ -1302,3 +1302,30 @@ p,li{font-kerning:normal}
 .amm-service-dialog-offer-link:hover{border-color:#d6ad18;background:#fffdf1}
 .amm-service-dialog-contact{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:24px;min-height:44px;padding:11px 17px;border-radius:999px;background:#FFD83D;color:#171329;font-size:14px;font-weight:800;text-decoration:none}
 @media(max-width:480px){.amm-service-dialog{border-radius:18px}.amm-service-dialog-inner{padding:22px 18px}.amm-service-dialog-close{top:10px;right:10px}.amm-service-dialog-intro{font-size:14px}}
+
+
+/* Five service divisions: clear clickable cards and a responsive, accessible detail dialog. */
+.amm-service-card-interactive{position:relative;cursor:pointer;outline-offset:4px}
+.amm-service-card-interactive:focus-visible{outline:3px solid #d5a900!important;box-shadow:0 0 0 5px rgba(255,216,61,.22)!important}
+.amm-service-card-interactive a{position:relative;z-index:2}
+.amm-service-dialog{width:min(760px,calc(100vw - 32px));max-width:none;max-height:min(820px,calc(100dvh - 32px));margin:auto;padding:0;border:1px solid #e7e2d2;border-radius:20px;background:#fff;color:#171717;box-shadow:0 24px 80px rgba(0,0,0,.24);overflow:auto}
+.amm-service-dialog::backdrop{background:rgba(15,15,15,.58);backdrop-filter:blur(3px)}
+.amm-service-dialog-inner{position:relative;padding:clamp(24px,5vw,42px)}
+.amm-service-dialog-close{position:absolute;right:16px;top:16px;width:40px;height:40px;border:1px solid #e8e3d7;border-radius:50%;background:#fff;color:#171717;font-size:25px;line-height:1;cursor:pointer}
+.amm-service-dialog-close:hover{background:#fff6cf;border-color:#e2b900}
+.amm-service-dialog-close:focus-visible,.amm-service-dialog-contact:focus-visible,.amm-service-dialog-offer-link:focus-visible{outline:3px solid #d5a900;outline-offset:3px}
+.amm-service-dialog-kicker{margin:0 48px 12px 0;color:#8a6a00;font-size:.72rem;font-weight:800;letter-spacing:.14em}
+.amm-service-dialog h2{margin:0 44px 14px 0;color:#151515;font-size:clamp(1.55rem,4vw,2.15rem);line-height:1.16}
+.amm-service-dialog-intro{margin:0 0 26px;color:#505050;font-size:1rem;line-height:1.75}
+.amm-service-dialog-subhead{margin:0 0 13px;color:#191919;font-size:1rem;font-weight:750;letter-spacing:-.01em}
+.amm-service-dialog-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:0 0 28px;padding:0;list-style:none}
+.amm-service-dialog-list li{position:relative;padding-left:22px;color:#424242;font-size:.92rem;line-height:1.6}
+.amm-service-dialog-list li:before{content:"";position:absolute;left:1px;top:.62em;width:8px;height:8px;border-radius:50%;background:#f0c400}
+.amm-service-dialog-offers{padding-top:22px;border-top:1px solid #ece8de}
+.amm-service-dialog-links{display:flex;flex-wrap:wrap;gap:10px}
+.amm-service-dialog-offer-link{display:inline-flex;align-items:center;min-height:40px;padding:9px 13px;border:1px solid #e9e3d5;border-radius:9px;background:#fffdf5;color:#242424;font-size:.88rem;font-weight:650;text-decoration:none}
+.amm-service-dialog-offer-link:hover{border-color:#d7b100;background:#fff8d9}
+.amm-service-dialog-contact{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:12px 18px;border-radius:8px;background:#171717;color:#fff;font-size:.9rem;font-weight:700;text-decoration:none}
+.amm-service-dialog-contact:hover{background:#383838}
+@media(max-width:600px){.amm-service-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px);border-radius:16px}.amm-service-dialog-inner{padding:24px 19px}.amm-service-dialog-list{grid-template-columns:1fr;gap:10px;margin-bottom:22px}.amm-service-dialog-intro{font-size:.94rem;margin-bottom:22px}.amm-service-dialog-offer-link{width:100%}}
+@media(prefers-reduced-motion:reduce){.amm-service-card-interactive{transition:none!important}}
