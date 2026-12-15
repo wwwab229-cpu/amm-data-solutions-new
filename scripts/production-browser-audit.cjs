@@ -44,9 +44,56 @@ const viewports = [
 ];
 const failures = [];
 
+async function verifyZoyaActivation(browser, failures) {
+  const interactionContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const interactionPage = await interactionContext.newPage();
+  await interactionPage.goto(base + '/', { waitUntil: 'domcontentloaded', timeout: 30000 });
+  if (!(await interactionPage.locator('elevenlabs-convai[agent-id="agent_1101m7s801p8ebfs8xm23ypq55v4"]').count())) {
+    failures.push('[Zoya] official widget host element is missing');
+  }
+  await interactionPage.evaluate(() => window.dispatchEvent(new Event('pointerdown')));
+  try {
+    await interactionPage.waitForFunction(
+      () => [...document.scripts].some(script => script.src.includes('@elevenlabs/convai-widget-embed')),
+      null,
+      { timeout: 10000 }
+    );
+    await interactionPage.waitForFunction(
+      () => Boolean(customElements.get('elevenlabs-convai')),
+      null,
+      { timeout: 15000 }
+    );
+    console.log('[Zoya] first-interaction activation and custom element registration: OK');
+  } catch (error) {
+    failures.push('[Zoya] first-interaction activation failed: ' + error.message);
+  }
+  await interactionContext.close();
+
+  const delayedContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const delayedPage = await delayedContext.newPage();
+  await delayedPage.goto(base + '/', { waitUntil: 'domcontentloaded', timeout: 30000 });
+  try {
+    await delayedPage.waitForFunction(
+      () => [...document.scripts].some(script => script.src.includes('@elevenlabs/convai-widget-embed')),
+      null,
+      { timeout: 12000 }
+    );
+    await delayedPage.waitForFunction(
+      () => Boolean(customElements.get('elevenlabs-convai')),
+      null,
+      { timeout: 15000 }
+    );
+    console.log('[Zoya] seven-second delayed activation and custom element registration: OK');
+  } catch (error) {
+    failures.push('[Zoya] delayed activation failed: ' + error.message);
+  }
+  await delayedContext.close();
+}
+
 (async () => {
   const browser = await chromium.launch({ headless: true });
   try {
+    await verifyZoyaActivation(browser, failures);
     for (const viewport of viewports) {
       const context = await browser.newContext({
         viewport: { width: viewport.width, height: viewport.height },
