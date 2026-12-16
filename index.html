@@ -736,85 +736,171 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 (function () {
   var splash = document.getElementById('amm-splash');
   var canvas = document.getElementById('amm-particles');
-  var logo   = document.getElementById('amm-logo');
-  var wrap   = document.getElementById('amm-logo-wrap');
-  if (!splash || !canvas || !logo) return;
+  var logo = document.getElementById('amm-logo');
+  var wrap = document.getElementById('amm-logo-wrap');
+  if (!splash || !canvas || !logo || !wrap) return;
 
-  var REVEAL_AT = 2.0, EXIT_AT = 3.6;
+  var root = document.documentElement;
+  var body = document.body;
+  var previousRootOverflow = root.style.overflow;
+  var previousBodyOverflow = body.style.overflow;
+  root.style.overflow = 'hidden';
+  body.style.overflow = 'hidden';
+
+  var REVEAL_AT = 2.0;
+  var EXIT_AT = 3.6;
   var finished = false;
+  var running = false;
+  var animationFrame = 0;
+  var resizeHandler = null;
 
   function finish() {
-    if (finished) return; finished = true;
+    if (finished) return;
+    finished = true;
+    running = false;
+    if (animationFrame) cancelAnimationFrame(animationFrame);
+    if (resizeHandler) window.removeEventListener('resize', resizeHandler);
     splash.classList.add('amm-exit');
-    setTimeout(function () { splash.classList.add('amm-hide'); }, 800);
-    setTimeout(function () { splash.parentNode && splash.parentNode.removeChild(splash); }, 1000);
+    window.setTimeout(function () { splash.classList.add('amm-hide'); }, 800);
+    window.setTimeout(function () {
+      if (splash.parentNode) splash.parentNode.removeChild(splash);
+      root.style.overflow = previousRootOverflow;
+      body.style.overflow = previousBodyOverflow;
+    }, 1000);
   }
+
   function showLogo() {
+    if (finished) return;
     splash.classList.add('amm-assemble');
     wrap.classList.add('amm-show');
     canvas.classList.add('amm-off');
   }
 
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !canvas.getContext) {
+  function fallback() {
     showLogo();
-    setTimeout(finish, 1200);
+    window.setTimeout(finish, 1200);
+  }
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || typeof canvas.getContext !== 'function') {
+    fallback();
     return;
   }
 
   var ctx = canvas.getContext('2d');
+  if (!ctx) {
+    fallback();
+    return;
+  }
+
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
-  var W, H, logoW, logoH, ox, oy, pts = [];
+  var W = 0, H = 0, logoW = 0, logoH = 0, ox = 0, oy = 0;
+  var pts = [];
+  var drops = null;
+  var startTime = 0;
+  var GLYPHS = '01{}</>AMDS;:+#';
 
   function build() {
-    W = window.innerWidth; H = window.innerHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    W = window.innerWidth;
+    H = window.innerHeight;
+    drops = null;
+    canvas.width = Math.max(1, Math.round(W * dpr));
+    canvas.height = Math.max(1, Math.round(H * dpr));
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+    if (!logo.naturalWidth || !logo.naturalHeight) return;
     logoW = Math.min(W * 0.6, 420);
     logoH = logoW * logo.naturalHeight / logo.naturalWidth;
     wrap.style.width = logoW + 'px';
-    ox = (W - logoW) / 2; oy = (H - logoH) / 2;
+    ox = (W - logoW) / 2;
+    oy = (H - logoH) / 2;
 
-    var sw = Math.round(logoW * dpr), sh = Math.round(logoH * dpr);
+    var sw = Math.max(1, Math.round(logoW * dpr));
+    var sh = Math.max(1, Math.round(logoH * dpr));
     var off = document.createElement('canvas');
-    off.width = sw; off.height = sh;
+    off.width = sw;
+    off.height = sh;
     var octx = off.getContext('2d');
+    if (!octx) return;
     octx.drawImage(logo, 0, 0, sw, sh);
-    var data = octx.getImageData(0, 0, sw, sh).data;
+
+    var data;
+    try {
+      data = octx.getImageData(0, 0, sw, sh).data;
+    } catch (err) {
+      fallback();
+      return;
+    }
+
     var step = Math.max(2, Math.round(sw / 160));
     var size = (step / dpr) * 1.05;
-
     pts = [];
-    var cx = W / 2, cy = H / 2, maxR = Math.max(W, H);
+    var cx = W / 2;
+    var cy = H / 2;
+    var maxR = Math.max(W, H);
+
     for (var y = 0; y < sh; y += step) {
       for (var x = 0; x < sw; x += step) {
         var i = (y * sw + x) * 4;
         if (data[i + 3] < 140) continue;
-        var tx = ox + x / dpr, ty = oy + y / dpr;
+        var tx = ox + x / dpr;
+        var ty = oy + y / dpr;
         var ang = Math.random() * Math.PI * 2;
         var r = maxR * (0.55 + Math.random() * 0.6);
         var dist = Math.hypot(tx - cx, ty - cy) / (logoW / 2);
         pts.push({
           tx: tx, ty: ty, size: size,
-          sx: cx + Math.cos(ang) * r, sy: cy + Math.sin(ang) * r,
+          sx: cx + Math.cos(ang) * r,
+          sy: cy + Math.sin(ang) * r,
           delay: Math.min(dist, 1.6) * 0.32 + Math.random() * 0.22,
           ph: Math.random() * 6.28,
-          c: Math.random() < 0.05 ? '#FFC107' : 'rgb(' + data[i] + ',' + data[i+1] + ',' + data[i+2] + ')'
+          c: Math.random() < 0.05 ? '#FFC107' :
+            'rgb(' + data[i] + ',' + data[i + 1] + ',' + data[i + 2] + ')'
         });
       }
     }
   }
 
-  function easeOutExpo(t) { return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); }
-  var start = performance.now();
-  var running = true;
+  function drawRain(t) {
+    var fade = Math.max(0, 1 - t / 2.4);
+    if (fade <= 0) return;
+    if (!drops) {
+      var cols = Math.floor(W / 18);
+      drops = [];
+      for (var c = 0; c < cols; c++) {
+        drops.push({
+          x: c * 18 + 9,
+          speed: 60 + Math.random() * 140,
+          off: Math.random() * H,
+          gold: Math.random() < 0.12
+        });
+      }
+    }
+    ctx.font = '12px ui-monospace, Menlo, Consolas, monospace';
+    ctx.textBaseline = 'top';
+    for (var i = 0; i < drops.length; i++) {
+      var d = drops[i];
+      var y = ((d.off + t * d.speed) % (H + 120)) - 60;
+      var ch = GLYPHS.charAt((Math.floor(t * 9) + i * 7) % GLYPHS.length);
+      ctx.fillStyle = d.gold ?
+        'rgba(255,193,7,' + (0.85 * fade) + ')' :
+        'rgba(13,13,13,' + (0.22 * fade) + ')';
+      ctx.fillText(ch, d.x, y);
+    }
+  }
+
+  function easeOutExpo(t) {
+    return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
+  }
 
   function draw(now) {
-    if (!running) return;
-    var t = (now - start) / 1000;
+    if (!running || finished) return;
+    var t = (now - startTime) / 1000;
     ctx.clearRect(0, 0, W, H);
+    drawRain(t);
+
     for (var i = 0; i < pts.length; i++) {
       var p = pts[i];
       var local = Math.min(Math.max((t - p.delay) / 1.4, 0), 1);
@@ -827,21 +913,37 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
       ctx.fillRect(x - p.size / 2, y - p.size / 2, p.size, p.size);
     }
     ctx.globalAlpha = 1;
-    requestAnimationFrame(draw);
+    animationFrame = requestAnimationFrame(draw);
   }
 
   function boot() {
+    if (finished) return;
     build();
-    requestAnimationFrame(draw);
-    setTimeout(showLogo, REVEAL_AT * 1000);
-    setTimeout(function () { running = false; }, (REVEAL_AT + 0.8) * 1000);
-    setTimeout(finish, EXIT_AT * 1000);
-    window.addEventListener('resize', function () { if (running) build(); });
+    if (finished) return;
+    running = true;
+    startTime = performance.now();
+    animationFrame = requestAnimationFrame(draw);
+    window.setTimeout(showLogo, REVEAL_AT * 1000);
+    window.setTimeout(function () {
+      running = false;
+      if (animationFrame) cancelAnimationFrame(animationFrame);
+    }, (REVEAL_AT + 0.8) * 1000);
+    window.setTimeout(finish, EXIT_AT * 1000);
+    resizeHandler = function () {
+      if (running && !finished) build();
+    };
+    window.addEventListener('resize', resizeHandler);
   }
 
-  if (logo.complete && logo.naturalWidth) boot();
-  else logo.addEventListener('load', boot);
-  logo.addEventListener('error', function () { showLogo(); setTimeout(finish, 1200); });
+  if (logo.complete && logo.naturalWidth) {
+    boot();
+  } else {
+    logo.addEventListener('load', boot, { once: true });
+    logo.addEventListener('error', fallback, { once: true });
+    window.setTimeout(function () {
+      if (!logo.naturalWidth && !finished) fallback();
+    }, 5000);
+  }
 })();
 </script>
 </body>
