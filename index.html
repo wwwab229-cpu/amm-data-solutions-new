@@ -187,126 +187,74 @@ dialog.amm-service-dialog[open]{position:fixed!important;inset:0!important;margi
 }
 </style>
 
-<!-- AMM opening intro: isolated styles; existing homepage styles remain untouched. -->
-<style id="amm-opening-intro-styles">
-#amm-intro{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#fff 0%,#fbfbfd 58%,#f2f3f6 100%);color:#171923;opacity:1;visibility:visible;transition:opacity .72s ease,visibility .72s ease}
-#amm-intro.amm-intro-leaving{opacity:0;visibility:hidden;pointer-events:none}
-#amm-intro .amm-intro-glow{position:absolute;width:min(72vw,760px);height:min(72vw,760px);border-radius:50%;background:radial-gradient(circle,rgba(255,193,7,.14),rgba(255,193,7,0) 68%);filter:blur(8px);pointer-events:none}
-#amm-intro .amm-intro-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(92vw,760px);padding:32px 18px 70px;text-align:center}
-#amm-intro .amm-intro-logo-wrap{position:relative;width:clamp(150px,25vw,230px);height:clamp(150px,25vw,230px);display:grid;place-items:center;margin-bottom:24px}
-#amm-intro .amm-intro-logo{display:block;width:100%;height:100%;object-fit:contain;opacity:.16}
-#amm-intro .amm-intro-particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#amm-intro .amm-intro-kicker{margin:0 0 10px;color:#8a6a00;font:700 11px/1.4 "DM Sans",Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:0;animation:ammIntroRise .65s .35s ease forwards}
-#amm-intro h1{max-width:680px;margin:0;color:#171923;font:800 clamp(28px,5.3vw,52px)/1.08 "Manrope","DM Sans",Arial,sans-serif;letter-spacing:-.045em;opacity:0;animation:ammIntroRise .72s .55s ease forwards}
-#amm-intro .amm-intro-subtitle{margin:14px 0 0;color:#666b76;font:500 clamp(13px,1.8vw,16px)/1.65 "DM Sans",Arial,sans-serif;letter-spacing:.01em;opacity:0;animation:ammIntroRise .72s .78s ease forwards}
-#amm-intro .amm-intro-rule{width:54px;height:3px;margin:22px auto 0;border-radius:3px;background:#ffc107;transform:scaleX(0);transform-origin:center;animation:ammIntroRule .65s 1s ease forwards}
-#amm-intro .amm-intro-icon{position:absolute;z-index:1;display:grid;place-items:center;width:54px;height:54px;border:1px solid rgba(255,193,7,.38);border-radius:17px;background:rgba(255,255,255,.78);box-shadow:0 12px 34px rgba(30,35,50,.07);color:#a27a00;opacity:0;animation:ammIntroFloat .8s ease forwards,ammIntroDrift 4s ease-in-out infinite}
-#amm-intro .amm-intro-icon svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#amm-intro .amm-intro-icon.one{left:12%;top:23%;animation-delay:.7s,1.5s}
-#amm-intro .amm-intro-icon.two{right:13%;top:29%;animation-delay:.95s,1.8s}
-#amm-intro .amm-intro-icon.three{right:18%;bottom:18%;animation-delay:1.15s,2.1s}
-#amm-intro .amm-intro-trend{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(110px,24vh,220px);z-index:0;opacity:.95;pointer-events:none}
-#amm-intro .amm-intro-trend .area{opacity:0;animation:ammIntroArea 1.2s 1s ease forwards}
-#amm-intro .amm-intro-trend .line{fill:none;stroke:#e8ad00;stroke-width:3;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:ammIntroDraw 2.2s .55s ease forwards}
-#amm-intro .amm-intro-loading{position:absolute;bottom:24px;left:50%;z-index:2;transform:translateX(-50%);display:flex;align-items:center;gap:8px;color:#9296a0;font:600 10px/1.4 "DM Sans",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;opacity:0;animation:ammIntroRise .6s 1.2s ease forwards}
-#amm-intro .amm-intro-loading:before{content:"";width:6px;height:6px;border-radius:50%;background:#ffc107;box-shadow:0 0 0 4px rgba(255,193,7,.13)}
-@keyframes ammIntroRise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
-@keyframes ammIntroRule{to{transform:scaleX(1)}}
-@keyframes ammIntroFloat{from{opacity:0;transform:translateY(10px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes ammIntroDrift{0%,100%{translate:0 0}50%{translate:0 -9px}}
-@keyframes ammIntroDraw{to{stroke-dashoffset:0}}
-@keyframes ammIntroArea{to{opacity:1}}
-@media(max-width:600px){#amm-intro .amm-intro-content{padding-bottom:58px}#amm-intro .amm-intro-icon{width:42px;height:42px;border-radius:14px}#amm-intro .amm-intro-icon svg{width:20px;height:20px}#amm-intro .amm-intro-icon.one{left:6%;top:19%}#amm-intro .amm-intro-icon.two{right:6%;top:22%}#amm-intro .amm-intro-icon.three{right:9%;bottom:15%}#amm-intro .amm-intro-subtitle{max-width:290px}}
-@media(prefers-reduced-motion:reduce){#amm-intro,#amm-intro *{animation:none!important;transition:none!important}#amm-intro .amm-intro-kicker,#amm-intro h1,#amm-intro .amm-intro-subtitle,#amm-intro .amm-intro-loading{opacity:1;transform:none}#amm-intro .amm-intro-rule{transform:scaleX(1)}#amm-intro .amm-intro-trend .area{opacity:1}#amm-intro .amm-intro-trend .line{stroke-dashoffset:0}}
+<style id="amm-splash-style">
+#amm-splash{position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:#fff;transition:opacity .8s ease,visibility .8s}
+#amm-splash.amm-exit{opacity:0}
+#amm-splash.amm-hide{visibility:hidden}
+#amm-splash .amm-bg{position:absolute;inset:0;pointer-events:none;opacity:0;animation:amm-fade 1.6s ease .2s forwards}
+#amm-splash .amm-item{position:absolute;color:#0d0d0d;opacity:0;animation:amm-item-in 1.4s ease forwards,amm-drift 9s ease-in-out infinite}
+#amm-splash .amm-item.amm-gold{color:#FFC107}
+#amm-splash .amm-item svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#amm-splash .amm-item rect{fill:currentColor;fill-opacity:.12;stroke:none}
+#amm-splash .amm-trend{position:absolute;left:0;bottom:0;width:100%;height:34vh;opacity:0;animation:amm-fade 1.6s ease .6s forwards}
+#amm-splash .amm-trend .amm-line{fill:none;stroke:#FFC107;stroke-width:2;stroke-linecap:round;stroke-dasharray:1200;stroke-dashoffset:1200;animation:amm-draw 3.2s cubic-bezier(.45,0,.2,1) .8s forwards}
+#amm-splash .amm-trend .amm-area{stroke:none;opacity:0;animation:amm-fade 1.6s ease 2.2s forwards}
+#amm-splash .amm-particles{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s ease}
+#amm-splash .amm-particles.amm-off{opacity:0}
+#amm-splash .amm-glow{position:absolute;left:50%;top:50%;width:min(90vw,720px);aspect-ratio:1;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;background:radial-gradient(circle,rgba(255,193,7,.16) 0%,rgba(255,193,7,.05) 42%,transparent 68%);transition:opacity 1.4s ease,transform 1.8s cubic-bezier(.16,1,.3,1)}
+#amm-splash.amm-assemble .amm-glow{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#amm-splash .amm-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#amm-splash .amm-logo-wrap{position:relative;width:min(60vw,420px);opacity:0;transform:scale(.985);transition:opacity .9s ease,transform 1.4s cubic-bezier(.16,1,.3,1)}
+#amm-splash .amm-logo-wrap.amm-show{opacity:1;transform:none}
+#amm-splash .amm-logo{width:100%;height:auto;display:block}
+#amm-splash .amm-rule{margin-top:32px;height:2px;width:0;background:#FFC107}
+#amm-splash.amm-assemble .amm-rule{animation:amm-rule 1.2s cubic-bezier(.16,1,.3,1) .4s forwards}
+#amm-splash.amm-exit .amm-stage{animation:amm-exit .8s cubic-bezier(.7,0,.84,0) forwards}
+@keyframes amm-fade{to{opacity:1}}
+@keyframes amm-item-in{to{opacity:.22}}
+@keyframes amm-drift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(3deg)}}
+@keyframes amm-draw{to{stroke-dashoffset:0}}
+@keyframes amm-rule{to{width:min(34vw,190px)}}
+@keyframes amm-exit{to{transform:scale(1.08);opacity:0}}
+@media (max-width:600px){#amm-splash .amm-item:nth-of-type(n+5){display:none}}
+@media (prefers-reduced-motion:reduce){#amm-splash *,#amm-splash{animation:none!important;transition:none!important}#amm-splash .amm-particles{display:none}#amm-splash .amm-logo-wrap{opacity:1;transform:none}#amm-splash .amm-rule{width:min(34vw,190px)}#amm-splash .amm-item,#amm-splash .amm-bg,#amm-splash .amm-trend{opacity:.22}}
 </style>
 
 </head>
 <body>
-
-<!-- Full-screen opening intro; the original homepage follows unchanged below. -->
-<div id="amm-intro" role="dialog" aria-modal="true" aria-label="Welcome to AMM Data Solutions">
-  <div class="amm-intro-glow" aria-hidden="true"></div>
-  <div class="amm-intro-icon one" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
-  <div class="amm-intro-icon two" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 3 8-9"/><path d="M15 5h6v6"/></svg></div>
-  <div class="amm-intro-icon three" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8m-7.2 7.2-2.8 2.8"/><circle cx="12" cy="12" r="3"/></svg></div>
-  <div class="amm-intro-content">
-    <div class="amm-intro-logo-wrap">
-      <img class="amm-intro-logo" id="amm-intro-logo" src="/logos/AMM_Data_Solutions_1200x1200_transparent%20(1).png" alt="AMM Data Solutions official logo" fetchpriority="high">
-      <canvas class="amm-intro-particles" id="amm-intro-particles" aria-hidden="true"></canvas>
-    </div>
-    <p class="amm-intro-kicker">Let’s Make Solutions</p>
-    <h1>Welcome to AMM Data Solutions</h1>
-    <p class="amm-intro-subtitle">Digital growth. Intelligent solutions. Built to move forward.</p>
-    <div class="amm-intro-rule" aria-hidden="true"></div>
+<div id="amm-splash" aria-hidden="true">
+  <div class="amm-bg">
+    <div class="amm-item" style="top:12%;left:8%;width:56px;height:56px;animation-delay:.3s,0s;animation-duration:1.4s,8s"><svg viewBox="0 0 48 48"><rect x="8" y="28" width="7" height="13"/><rect x="20" y="20" width="7" height="21"/><rect x="32" y="10" width="7" height="31"/></svg></div>
+    <div class="amm-item amm-gold" style="top:18%;right:10%;width:58px;height:58px;animation-delay:.6s,0s;animation-duration:1.4s,9s"><svg viewBox="0 0 48 48"><polyline points="6,36 18,24 26,30 42,14"/><polyline points="32,14 42,14 42,24"/></svg></div>
+    <div class="amm-item" style="top:68%;left:6%;width:54px;height:54px;animation-delay:.9s,0s;animation-duration:1.4s,10s"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><ellipse cx="24" cy="24" rx="7" ry="16"/><line x1="8" y1="24" x2="40" y2="24"/></svg></div>
+    <div class="amm-item" style="top:64%;right:8%;width:52px;height:52px;animation-delay:1.2s,0s;animation-duration:1.4s,8.5s"><svg viewBox="0 0 48 48"><path d="M6 10h6l5 22h18l4-14H14"/><circle cx="20" cy="38" r="2.5"/><circle cx="34" cy="38" r="2.5"/></svg></div>
+    <div class="amm-item" style="top:8%;right:24%;width:46px;height:46px;animation-delay:1.5s,0s;animation-duration:1.4s,9.5s"><svg viewBox="0 0 48 48"><circle cx="17" cy="18" r="6"/><circle cx="31" cy="18" r="6"/><path d="M5 40c1-7 6-11 12-11s11 4 12 11"/><path d="M27 29c6 0 10 4 11 11"/></svg></div>
+    <div class="amm-item amm-gold" style="top:84%;left:30%;width:36px;height:36px;animation-delay:1.8s,0s;animation-duration:1.4s,7.5s"><svg viewBox="0 0 48 48"><path d="M24 40 9 25a8 8 0 0 1 15-9 8 8 0 0 1 15 9z"/></svg></div>
+    <div class="amm-item" style="top:40%;left:3%;width:42px;height:42px;animation-delay:2.1s,0s;animation-duration:1.4s,11s"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="2.5"/></svg></div>
+    <div class="amm-item amm-gold" style="top:36%;right:4%;width:46px;height:46px;animation-delay:2.4s,0s;animation-duration:1.4s,8s"><svg viewBox="0 0 48 48"><path d="M8 12h32v20H22l-8 7v-7H8z"/><line x1="16" y1="20" x2="32" y2="20"/><line x1="16" y1="26" x2="26" y2="26"/></svg></div>
+    <svg class="amm-trend" viewBox="0 0 1200 300" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ammTrendGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFC107" stop-opacity=".18"/>
+          <stop offset="1" stop-color="#FFC107" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path class="amm-area" fill="url(#ammTrendGrad)" d="M0,260 C150,250 220,230 300,215 S460,190 540,170 S700,120 780,110 S940,70 1020,50 S1140,20 1200,8 L1200,300 L0,300 Z"/>
+      <path class="amm-line" d="M0,260 C150,250 220,230 300,215 S460,190 540,170 S700,120 780,110 S940,70 1020,50 S1140,20 1200,8"/>
+    </svg>
   </div>
-  <svg class="amm-intro-trend" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
-    <defs><linearGradient id="ammIntroTrendGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC107" stop-opacity=".18"/><stop offset="1" stop-color="#FFC107" stop-opacity="0"/></linearGradient></defs>
-    <path class="area" fill="url(#ammIntroTrendGrad)" d="M0,260 C150,250 220,230 300,215 S460,190 540,170 S700,120 780,110 S940,70 1020,50 S1140,20 1200,8 L1200,300 L0,300 Z"/>
-    <path class="line" d="M0,260 C150,250 220,230 300,215 S460,190 540,170 S700,120 780,110 S940,70 1020,50 S1140,20 1200,8"/>
-  </svg>
-  <div class="amm-intro-loading" aria-hidden="true">A better way forward</div>
+  <canvas id="amm-particles" class="amm-particles"></canvas>
+  <div class="amm-glow"></div>
+  <div class="amm-stage">
+    <div class="amm-logo-wrap" id="amm-logo-wrap">
+      <img id="amm-logo" class="amm-logo" src="/logos/amm-intro-logo.png" alt="AMM Data Solutions">
+    </div>
+    <div class="amm-rule"></div>
+  </div>
 </div>
-<script>
-(function(){
-  var intro=document.getElementById('amm-intro');
-  if(!intro)return;
-  var logo=document.getElementById('amm-intro-logo');
-  var canvas=document.getElementById('amm-intro-particles');
-  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var previousOverflow=document.body.style.overflow;
-  document.body.style.overflow='hidden';
 
-  function createParticles(){
-    if(reduced||!logo||!canvas||!logo.naturalWidth)return;
-    var box=canvas.getBoundingClientRect();
-    var size=Math.max(160,Math.min(260,Math.round(Math.min(box.width,box.height))));
-    var ratio=Math.min(size/logo.naturalWidth,size/logo.naturalHeight);
-    var drawW=logo.naturalWidth*ratio,drawH=logo.naturalHeight*ratio;
-    var off=document.createElement('canvas');off.width=size;off.height=size;
-    var offCtx=off.getContext('2d',{willReadFrequently:true});
-    if(!offCtx)return;
-    offCtx.drawImage(logo,(size-drawW)/2,(size-drawH)/2,drawW,drawH);
-    var pixels=offCtx.getImageData(0,0,size,size).data;
-    var points=[];
-    for(var y=0;y<size;y+=4){
-      for(var x=0;x<size;x+=4){
-        var i=(y*size+x)*4;
-        if(pixels[i+3]>55)points.push({x:x*box.width/size,y:y*box.height/size,c:'rgba('+pixels[i]+','+pixels[i+1]+','+pixels[i+2]+','+(pixels[i+3]/255)+')'});
-      }
-    }
-    if(!points.length)return;
-    var dpr=Math.min(window.devicePixelRatio||1,2);
-    canvas.width=Math.round(box.width*dpr);canvas.height=Math.round(box.height*dpr);
-    var ctx=canvas.getContext('2d');if(!ctx)return;
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    var particles=points.length>1700?points.filter(function(_,i){return i%Math.ceil(points.length/1700)===0}):points;
-    var start=performance.now();
-    function draw(now){
-      var progress=Math.min(1,(now-start)/1900);
-      var ease=1-Math.pow(1-progress,3);
-      ctx.clearRect(0,0,box.width,box.height);
-      particles.forEach(function(p){
-        var drift=1-ease;
-        var sx=p.x+(Math.sin(p.x*0.13+p.y)*34*drift);
-        var sy=p.y+(Math.cos(p.y*0.11+p.x)*34*drift);
-        var px=sx+(p.x-sx)*ease,py=sy+(p.y-sy)*ease;
-        ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(px,py,1.05,0,Math.PI*2);ctx.fill();
-      });
-      if(progress<1)requestAnimationFrame(draw);
-    }
-    requestAnimationFrame(draw);
-  }
-  if(logo&&logo.complete)createParticles();
-  else if(logo){logo.addEventListener('load',createParticles,{once:true});}
-  window.setTimeout(function(){
-    intro.classList.add('amm-intro-leaving');
-    window.setTimeout(function(){
-      if(intro.parentNode)intro.parentNode.removeChild(intro);
-      document.body.style.overflow=previousOverflow;
-    },reduced?40:760);
-  },reduced?1500:4550);
-})();
-</script>
+
+
 
 <!-- 1. NAVBAR -->
 <header id="nav" class="sticky top-0 z-50 transition" style="padding-top:env(safe-area-inset-top,0)">
@@ -782,6 +730,118 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
   }
   if(document.readyState==='complete')scheduleAfterInitialLoad();
   else window.addEventListener('load',scheduleAfterInitialLoad,{once:true});
+})();
+</script>
+<script id="amm-splash-script">
+(function () {
+  var splash = document.getElementById('amm-splash');
+  var canvas = document.getElementById('amm-particles');
+  var logo   = document.getElementById('amm-logo');
+  var wrap   = document.getElementById('amm-logo-wrap');
+  if (!splash || !canvas || !logo) return;
+
+  var REVEAL_AT = 2.0, EXIT_AT = 3.6;
+  var finished = false;
+
+  function finish() {
+    if (finished) return; finished = true;
+    splash.classList.add('amm-exit');
+    setTimeout(function () { splash.classList.add('amm-hide'); }, 800);
+    setTimeout(function () { splash.parentNode && splash.parentNode.removeChild(splash); }, 1000);
+  }
+  function showLogo() {
+    splash.classList.add('amm-assemble');
+    wrap.classList.add('amm-show');
+    canvas.classList.add('amm-off');
+  }
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !canvas.getContext) {
+    showLogo();
+    setTimeout(finish, 1200);
+    return;
+  }
+
+  var ctx = canvas.getContext('2d');
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W, H, logoW, logoH, ox, oy, pts = [];
+
+  function build() {
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    logoW = Math.min(W * 0.6, 420);
+    logoH = logoW * logo.naturalHeight / logo.naturalWidth;
+    wrap.style.width = logoW + 'px';
+    ox = (W - logoW) / 2; oy = (H - logoH) / 2;
+
+    var sw = Math.round(logoW * dpr), sh = Math.round(logoH * dpr);
+    var off = document.createElement('canvas');
+    off.width = sw; off.height = sh;
+    var octx = off.getContext('2d');
+    octx.drawImage(logo, 0, 0, sw, sh);
+    var data = octx.getImageData(0, 0, sw, sh).data;
+    var step = Math.max(2, Math.round(sw / 160));
+    var size = (step / dpr) * 1.05;
+
+    pts = [];
+    var cx = W / 2, cy = H / 2, maxR = Math.max(W, H);
+    for (var y = 0; y < sh; y += step) {
+      for (var x = 0; x < sw; x += step) {
+        var i = (y * sw + x) * 4;
+        if (data[i + 3] < 140) continue;
+        var tx = ox + x / dpr, ty = oy + y / dpr;
+        var ang = Math.random() * Math.PI * 2;
+        var r = maxR * (0.55 + Math.random() * 0.6);
+        var dist = Math.hypot(tx - cx, ty - cy) / (logoW / 2);
+        pts.push({
+          tx: tx, ty: ty, size: size,
+          sx: cx + Math.cos(ang) * r, sy: cy + Math.sin(ang) * r,
+          delay: Math.min(dist, 1.6) * 0.32 + Math.random() * 0.22,
+          ph: Math.random() * 6.28,
+          c: Math.random() < 0.05 ? '#FFC107' : 'rgb(' + data[i] + ',' + data[i+1] + ',' + data[i+2] + ')'
+        });
+      }
+    }
+  }
+
+  function easeOutExpo(t) { return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+  var start = performance.now();
+  var running = true;
+
+  function draw(now) {
+    if (!running) return;
+    var t = (now - start) / 1000;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i];
+      var local = Math.min(Math.max((t - p.delay) / 1.4, 0), 1);
+      var e = easeOutExpo(local);
+      var wob = (1 - e) * Math.sin(t * 5 + p.ph) * 14;
+      var x = p.sx + (p.tx - p.sx) * e + wob;
+      var y = p.sy + (p.ty - p.sy) * e - wob * 0.4;
+      ctx.fillStyle = p.c;
+      ctx.globalAlpha = 0.35 + 0.65 * e;
+      ctx.fillRect(x - p.size / 2, y - p.size / 2, p.size, p.size);
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+
+  function boot() {
+    build();
+    requestAnimationFrame(draw);
+    setTimeout(showLogo, REVEAL_AT * 1000);
+    setTimeout(function () { running = false; }, (REVEAL_AT + 0.8) * 1000);
+    setTimeout(finish, EXIT_AT * 1000);
+    window.addEventListener('resize', function () { if (running) build(); });
+  }
+
+  if (logo.complete && logo.naturalWidth) boot();
+  else logo.addEventListener('load', boot);
+  logo.addEventListener('error', function () { showLogo(); setTimeout(finish, 1200); });
 })();
 </script>
 </body>
