@@ -21,6 +21,7 @@
 .amm-services-trial .front{display:block!important;visibility:visible!important;opacity:1!important;flex:1}
 .amm-services-trial .front h3{margin:0;color:#171717;font-size:clamp(19px,2vw,24px);font-weight:750;letter-spacing:-.035em;line-height:1.18}
 .amm-services-trial .front p{margin:11px 0 0;color:#666;font-size:14px;line-height:1.65}
+.amm-services-trial .amm-service-open{appearance:none;border:0;background:transparent;padding:0;color:inherit;font:inherit;font-weight:750;cursor:pointer}.amm-services-trial .amm-service-open:focus-visible{outline:2px solid #d4ad16;outline-offset:4px;border-radius:4px}
 .amm-services-trial .foot{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:15px;border-top:1px solid #ece9df;color:#242424;font-size:13px;font-weight:750}
 .amm-services-trial .go{display:grid;place-items:center;width:32px;height:32px;border:1px solid #e7d88a;border-radius:50%;background:#fffbea;color:#806600;font-size:17px;transition:transform .2s ease,background .2s ease}
 .amm-services-trial .card:hover .go{transform:translate(2px,-2px);background:#ffe36a}
