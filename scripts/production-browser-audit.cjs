@@ -204,7 +204,7 @@ async function verifyZoyaActivation(browser, failures) {
             // Capture the approved homepage design at this viewport for visual review.
       await page.screenshot({ path: path.join(screenshotDir, `${viewport.name}.png`), fullPage: true });
       // Check the current five-division service dialog fits and closes cleanly at every viewport.
-      const firstService = page.locator('#work .amm-service-card[data-service-division="1"]');
+      const firstService = page.locator('#amm-services-exact .sx-card[data-id="1"]');
       if (await firstService.count()) {
         await firstService.click();
         const dialog = page.locator('#amm-service-dialog');
