@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7f5">
+<title>AMM Asset Library — Visual Gallery</title>
+<style>
+:root{color-scheme:light;--ink:#171717;--muted:#737373;--line:#e7e7e4;--paper:#f7f7f5;--yellow:#ffd400}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:34px clamp(18px,5vw,64px) 26px;background:#fff;border-bottom:1px solid var(--line)}
+.top{max-width:1440px;margin:auto}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#777}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.045em;margin:10px 0 8px}.sub{color:var(--muted);margin:0;max-width:680px}
+.toolbar{max-width:1440px;margin:24px auto 18px;padding:0 clamp(18px,5vw,64px);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select{height:42px;border:1px solid #ddd;border-radius:12px;background:#fff;padding:0 13px;color:var(--ink);font:inherit}
+input{flex:1;min-width:190px}select{min-width:160px}.count{margin-left:auto;color:var(--muted);font-size:13px}
+main{max-width:1440px;margin:auto;padding:0 clamp(18px,5vw,64px) 56px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;min-width:0;box-shadow:0 3px 14px #00000006}
+.preview{height:220px;background:#f0f0ed;border-bottom:1px solid var(--line);display:grid;place-items:center;overflow:hidden;position:relative}
+.preview img{width:100%;height:100%;object-fit:contain;padding:12px}.preview iframe{width:100%;height:100%;border:0;background:linear-gradient(135deg,#fafafa,#e9e9e5)}
+.preview video,.preview audio{width:90%;max-height:100%}.filemark{font-size:36px;font-weight:800;color:#777}
+.meta{padding:15px 16px 16px}.kind{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#777;font-weight:800}
+.name{font-size:16px;font-weight:750;margin:5px 0 4px;overflow-wrap:anywhere}.path{font-size:11px;color:#777;overflow-wrap:anywhere;min-height:32px}
+.actions{display:flex;gap:8px;margin-top:13px}.actions a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #ddd;border-radius:10px;padding:7px 11px;color:#222;font-size:12px;font-weight:700}.actions a.primary{background:var(--yellow);border-color:var(--yellow)}
+.empty,.status{padding:28px;border:1px dashed #ccc;border-radius:16px;color:#666;background:#fff}.status{margin:0 0 18px}.hidden{display:none!important}
+footer{padding:22px clamp(18px,5vw,64px);border-top:1px solid var(--line);color:#777;font-size:12px;background:#fff}
+@media(max-width:600px){.count{width:100%;margin:0}.preview{height:195px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="eyebrow">AMM Data Solutions · Digital Asset Library</div><h1>Asset Gallery</h1><p class="sub">Browse the library visually. Preview supported assets, inspect their category, and open the original file when needed.</p></div></header>
+<div class="toolbar"><input id="search" type="search" placeholder="Search assets by name or folder…" aria-label="Search assets"><select id="category" aria-label="Filter by category"><option value="">All categories</option></select><select id="type" aria-label="Filter by file type"><option value="">All file types</option></select><span class="count" id="count">Loading library…</span></div>
+<main><div id="status" class="status" role="status">Connecting to the AMM asset repository…</div><section class="grid" id="grid" aria-live="polite"></section></main>
+<footer>AMM Data Solutions · Visual previews are for inspection. Always check the asset register for ownership, permissions, and approved reuse scope.</footer>
+<script>
+(function(){
+ const owner='wwwab229-cpu',repo='amm-data-solutions-new',branch='main',root='asset-library/';
+ const grid=document.getElementById('grid'),status=document.getElementById('status'),search=document.getElementById('search'),category=document.getElementById('category'),type=document.getElementById('type'),count=document.getElementById('count');
+ const extName=p=>(p.split('/').pop()||p),ext=p=>(p.split('.').pop()||'').toLowerCase();
+ const raw=p=>'https://raw.githubusercontent.com/'+owner+'/'+repo+'/'+branch+'/'+p.split('/').map(encodeURIComponent).join('/');
+ const blob=p=>'https://github.com/'+owner+'/'+repo+'/blob/'+branch+'/'+p.split('/').map(encodeURIComponent).join('/');
+ const group=p=>{const bits=p.slice(root.length).split('/');return bits.length>1?bits.slice(0,-1).join(' / '):'Library root'};
+ const supported=new Set(['png','jpg','jpeg','webp','gif','avif','svg','html','htm','mp4','webm','ogg','mp3','wav','pdf']);
+ const label=e=>({png:'Image',jpg:'Image',jpeg:'Image',webp:'Image',gif:'Animation',avif:'Image',svg:'Vector graphic',html:'HTML preview',htm:'HTML preview',mp4:'Video',webm:'Video',ogg:'Audio / video',mp3:'Audio',wav:'Audio',pdf:'PDF',woff:'Font',woff2:'Font',ttf:'Font',otf:'Font',css:'Stylesheet',js:'Script',json:'Data',md:'Documentation'}[e]||((e||'File').toUpperCase()+' file'));
+ function makePreview(path,e){
+  const box=document.createElement('div');box.className='preview';const url=raw(path);
+  if(['png','jpg','jpeg','webp','gif','avif','svg'].includes(e)){const im=document.createElement('img');im.loading='lazy';im.alt=extName(path);im.src=url;im.onerror=()=>{box.innerHTML='<span class="filemark">Image</span>'};box.append(im)}
+  else if(['html','htm'].includes(e)){const frame=document.createElement('iframe');frame.loading='lazy';frame.title='Isolated preview of '+extName(path);frame.setAttribute('sandbox','allow-scripts');frame.src=url;box.append(frame)}
+  else if(['mp4','webm','ogg'].includes(e)){const v=document.createElement('video');v.controls=true;v.preload='none';v.src=url;box.append(v)}
+  else if(['mp3','wav'].includes(e)){const a=document.createElement('audio');a.controls=true;a.preload='none';a.src=url;box.append(a)}
+  else if(e==='pdf'){const f=document.createElement('iframe');f.loading='lazy';f.title=extName(path);f.src=url;box.append(f)}
+  else {const m=document.createElement('div');m.className='filemark';m.textContent=({woff:'Aa',woff2:'Aa',ttf:'Aa',otf:'Aa',css:'{ }',js:'JS',md:'MD',json:'{}'}[e]||'FILE');box.append(m)}
+  return box;
+ }
+ function card(path){const e=ext(path),c=document.createElement('article');c.className='card';c.dataset.name=(path+' '+label(e)).toLowerCase();c.dataset.category=group(path);c.dataset.type=e;
+  c.append(makePreview(path,e));const meta=document.createElement('div');meta.className='meta';
+  const k=document.createElement('div');k.className='kind';k.textContent=label(e);
+  const n=document.createElement('div');n.className='name';n.textContent=extName(path);
+  const p=document.createElement('div');p.className='path';p.textContent=group(path);
+  const actions=document.createElement('div');actions.className='actions';
+  const open=document.createElement('a');open.href=blob(path);open.target='_blank';open.rel='noopener';open.textContent='Open source';
+  const rawLink=document.createElement('a');rawLink.href=raw(path);rawLink.target='_blank';rawLink.rel='noopener';rawLink.textContent='View file';
+  actions.append(open,rawLink);meta.append(k,n,p,actions);c.append(meta);return c;
+ }
+ function filter(){let shown=0;for(const c of grid.children){const ok=(!search.value||c.dataset.name.includes(search.value.toLowerCase()))&&(!category.value||c.dataset.category===category.value)&&(!type.value||c.dataset.type===type.value);c.classList.toggle('hidden',!ok);if(ok)shown++}count.textContent=shown+' asset'+(shown===1?'':'s')}
+ async function init(){try{const response=await fetch('https://api.github.com/repos/'+owner+'/'+repo+'/git/trees/'+branch+'?recursive=1',{headers:{Accept:'application/vnd.github+json'}});if(!response.ok)throw new Error('GitHub API returned '+response.status+'. Please retry shortly.');const data=await response.json();if(data.truncated)throw new Error('GitHub returned a partial file list.');const files=(data.tree||[]).filter(x=>x.type==='blob'&&x.path.startsWith(root)&&!x.path.endsWith('/')&&!x.path.includes('/documentation/ASSET-REGISTER.md')&&supported.has(ext(x.path))).sort((a,b)=>a.path.localeCompare(b.path));if(!files.length){status.textContent='No previewable assets found yet. Add files under asset-library/ and refresh.';count.textContent='0 assets';return}
+ const cats=[...new Set(files.map(x=>group(x.path)))].sort(),types=[...new Set(files.map(x=>ext(x.path)))].sort();cats.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;category.append(o)});types.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v.toUpperCase();type.append(o)});
+ const frag=document.createDocumentFragment();files.forEach(x=>frag.append(card(x.path)));grid.append(frag);status.classList.add('hidden');filter();
+ }catch(err){status.textContent='Could not load the live library: '+err.message+' Check repository visibility or refresh the page.';count.textContent='Preview unavailable'}}
+ search.addEventListener('input',filter);category.addEventListener('change',filter);type.addEventListener('change',filter);init();
+})();
+</script>
+</body></html>
