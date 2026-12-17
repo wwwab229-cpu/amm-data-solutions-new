@@ -1,68 +1,154 @@
-# AMM Data Solutions — Shared Asset Library
+# AMM Universal Digital Asset Library
 
-A central index for reusable assets, design resources, objects, and reference materials used across AMM websites, client projects, presentations, and digital content.
+**One central source. Add once. Reuse across approved projects.**
 
-## Purpose
+This library is the central catalogue and distribution point for digital assets used by AMM Data Solutions, its clients, and personal projects. Assets can be added over time and reused in separate websites, apps, social channels, presentations, and other digital work.
 
-Use this library to keep approved, reusable materials organised in one predictable place. Add files to the relevant category and update this index when a new asset is uploaded.
+## How it works
 
-## Recommended structure
+1. Add an asset to the correct folder under `/asset-library/`.
+2. Record its purpose, source/owner, licence or permission, allowed scope, and status.
+3. Verify that the file opens and its URL works.
+4. Reuse it in any approved project through a repository-relative path or verified raw GitHub URL.
+5. Pin important production uses to a release tag or commit so future library changes do not unexpectedly alter a live project.
+
+**Add once, document once, verify once, reuse wherever permission and technical compatibility allow.**
+
+## Folder structure
 
 ```text
-assets/
-├── ASSET-LIBRARY.md          # This index and upload guide
-├── shared/
-│   ├── brand/                # Approved AMM brand assets and brand guidelines
-│   ├── logos/                # Logo variants and partner marks
-│   ├── images/               # General photos, backgrounds and textures
-│   ├── icons/                # SVG/PNG icons
-│   ├── illustrations/        # Illustrations and visual elements
-│   ├── objects-3d/           # 3D models, renders and object resources
-│   ├── fonts/                # Licensed font files and font documentation
-│   ├── video/                # Reusable video clips and motion backgrounds
-│   ├── audio/                # Licensed sound effects and audio
-│   ├── documents/            # PDFs, guides, templates and reference docs
-│   └── mockups/              # Device, browser and product mockups
-├── website/                  # AMM main website-only assets
-└── clients/
-    └── CLIENT-NAME/          # Client-approved assets, kept separate by client
+asset-library/
+├── README.md
+├── universal/
+│   ├── images/
+│   ├── backgrounds/
+│   ├── icons/
+│   ├── illustrations/
+│   ├── 3d-models/
+│   ├── animations/
+│   ├── video/
+│   ├── audio/
+│   ├── fonts/
+│   ├── mockups/
+│   ├── templates/
+│   └── ai-generated/
+├── brands/
+│   ├── amm/
+│   ├── clients/CLIENT-NAME/
+│   └── personal/
+├── projects/
+│   ├── amm/PROJECT-NAME/
+│   ├── clients/CLIENT-NAME/PROJECT-NAME/
+│   └── personal/PROJECT-NAME/
+└── documentation/
+    ├── ASSET-REGISTER.md
+    ├── LICENSING.md
+    └── INTEGRATION-GUIDE.md
 ```
 
-Create a category folder only when it is first needed. Do not move or rename existing production files as part of adding new library assets.
+Create category folders when needed. Keep this library separate from the existing production folders.
 
-## Upload rules
+## What belongs where
 
-1. Upload each file to the most relevant folder above.
-2. Use clear, lowercase, hyphen-separated names, e.g. `amm-logo-transparent.png`.
-3. Keep original/high-resolution source files when practical; create optimised web versions separately.
-4. Prefer SVG for simple vector logos/icons, WebP or AVIF for website photos, PNG for transparency, and GLB/GLTF for web-ready 3D objects.
-5. Record the asset name, purpose, source/owner, licence or usage permission, and intended projects in the table below.
-6. Keep client materials inside that client's folder. Do not reuse client-owned material for another project without permission.
-7. Do not upload passwords, API keys, private credentials, personal records, confidential client data, or any material without permission.
-8. Treat files in a website repository as potentially public if deployed. Only put approved, public-safe assets here.
+- `universal/`: assets that can legally and appropriately be reused across multiple projects.
+- `brands/amm/`: official AMM logos, identity files, and approved brand material.
+- `brands/clients/`: client-owned or client-approved brand files, isolated by client.
+- `brands/personal/`: personal identity assets.
+- `projects/`: project-specific source files, exports, and working materials.
+- `documentation/`: registers, licence notes, and integration instructions.
+
+Never put a client's private or exclusive asset in `universal/`. Promote a client asset to universal only with explicit written permission for cross-client reuse.
+
+## Add and name assets
+
+- Use descriptive lowercase, hyphen-separated names, e.g. `hero-background-blue.webp` or `amm-logo-black-yellow.svg`.
+- Avoid vague names such as `final.png`, `new2.png`, or `latest-final-final.png`.
+- Keep original source files where practical; store optimised derivatives separately or in an `optimized/` subfolder.
+- Keep related source files, exports, previews, and usage notes together.
+- Prefer SVG for suitable vector logos/icons, WebP or AVIF for web images, PNG for transparency, GLB/GLTF for web 3D, and WOFF2 for web fonts.
+- Do not upload credentials, passwords, API keys, personal records, confidential client data, or files without permission.
 
 ## Asset register
 
-| Asset | Category/path | Purpose | Source/owner | Usage rights | Status |
-|---|---|---|---|---|---|
-| AMM logo (existing) | `/logos/` | AMM brand identity | AMM Data Solutions | Confirm approved variant before use | Existing |
-| Existing website code assets | `/assets/` | Production website styles/scripts | AMM Data Solutions | Project use | Existing |
+For every important asset, record:
 
-Add one row for every important new reusable asset. For large collections, add a small README inside the relevant category folder instead of listing every file here.
+| Field | Required information |
+|---|---|
+| Asset name | Exact filename |
+| Library path | Full path from repository root |
+| Type/category | Image, icon, 3D, font, video, etc. |
+| Purpose | Intended use |
+| Owner/source | AMM, client, personal, creator, or source URL |
+| Rights | Licence, permission, attribution, restrictions |
+| Allowed scope | Universal, AMM-only, named-client-only, or personal-only |
+| Variants | Source, dimensions, format, colour/theme |
+| Status | Review, approved, deprecated |
+| Version/date | Version or commit and last update |
 
-## Using assets in websites
+Do not label an asset universal or approved until its rights and usage scope are checked.
 
-- Use repository-relative paths where the website and asset are in the same repository, for example `/assets/shared/brand/amm-logo-transparent.png`.
-- For assets shared across separate repositories, use the verified raw GitHub URL or a stable hosted asset URL. Do not guess URLs; verify the file exists first.
-- Optimise large images and 3D files before production use.
-- Check mobile rendering, file size, accessibility text, licensing, and loading behaviour before publishing.
+## Reuse in other projects
 
-## Existing folders
+### Within this repository
 
-- `/logos/` — existing AMM logo files.
-- `/assets/` — existing website CSS/JS and other production assets. Preserve these files and their current references.
-- `/resources/` — existing website resource pages and guides; keep these separate from raw media assets.
+Use a repository-relative path, for example:
 
-## Maintenance
+```html
+<img src="/asset-library/universal/images/sample-image.webp" alt="Descriptive text">
+```
 
-This file is the library's source-of-truth index. Update it whenever the folder structure or an important asset changes. Never replace an existing production asset without checking where it is used first.
+### From another repository or platform
+
+Use the verified raw GitHub URL:
+
+```text
+https://raw.githubusercontent.com/wwwab229-cpu/amm-data-solutions-new/main/asset-library/universal/images/EXACT-FILENAME.webp
+```
+
+This is a URL pattern; replace the path with the exact uploaded filename and verify it exists before use. For production, prefer a release tag or commit-pinned URL instead of `main` when stability matters. A raw URL is a public distribution link, not access control.
+
+### Reuse examples
+
+- Websites/apps: reference the approved image, icon, font, animation, or 3D file by its verified URL.
+- Social posts/presentations: use the approved export within its licence and brand rules.
+- Design tools: import the source where supported and retain the original.
+- AI/design workflows: process assets only when ownership, consent, and usage rights allow it.
+
+## Privacy, access, and rights
+
+This repository may be publicly accessible. Treat every committed file and raw URL as potentially public and shareable.
+
+- Only store public-safe, distributable assets here.
+- Keep confidential, unreleased, personal, and client-restricted files in appropriately access-controlled storage.
+- Record only a safe reference for private assets; do not upload the private file itself.
+- Respect licences, attribution, consent, and client agreements. Never assume that finding an asset online makes it reusable.
+
+## Quality checks before reuse
+
+- Confirm the file exists, opens, and the URL works from the destination project.
+- Check resolution, aspect ratio, transparency, colour profile, and file size.
+- Test mobile and desktop rendering for web assets.
+- Add meaningful alt text for informative images; use empty alt text for decorative images.
+- Check font licences and attribution requirements.
+- Check 3D model scale, textures, format, and performance.
+- Confirm the destination project is within the asset's allowed scope.
+
+## Protect existing production files
+
+These existing folders are not part of the new library and must remain intact:
+
+- `/assets/`: existing AMM website CSS/JS and production assets.
+- `/logos/`: existing AMM logo files.
+- `/resources/`: existing website resource pages and guides.
+
+Do not move these folders into `/asset-library/` or change their existing references during routine library additions.
+
+## Maintenance and change control
+
+- Add new files without disturbing existing assets.
+- Update the relevant register or README when an asset is added, changed, restricted, or deprecated.
+- Prefer a new versioned filename over silently replacing an asset already used by live projects.
+- Before deleting or replacing an asset, search known project references and check for live dependencies.
+- Keep major changes documented and verify important links after each addition.
+
+**Core rule:** one central library, clear permissions, stable links, and controlled reuse across every approved destination.
