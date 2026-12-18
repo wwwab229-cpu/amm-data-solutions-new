@@ -204,19 +204,22 @@ async function verifyZoyaActivation(browser, failures) {
             // Capture the approved homepage design at this viewport for visual review.
       await page.screenshot({ path: path.join(screenshotDir, `${viewport.name}.png`), fullPage: true });
       // Check the current five-division service dialog fits and closes cleanly at every viewport.
-      const firstService = page.locator('#work .amm-service-card[data-service-division="1"]');
+      const firstService = page.locator('#amm-services-exact .sx-card[data-id="1"]');
       if (await firstService.count()) {
         await firstService.click();
-        const dialog = page.locator('#amm-service-dialog');
+        const dialog = page.locator('#amm-sx-dialog');
         const visible = await dialog.isVisible().catch(() => false);
         if (!visible) {
           failures.push(`[${viewport.name}] service details dialog did not open`);
         } else {
-          const detailChecks = await dialog.evaluate(el => ({
-            hasScope: !!el.querySelector('.amm-service-dialog-list:not(.amm-service-dialog-deliverables) li'),
-            hasDeliverables: !!el.querySelector('.amm-service-dialog-deliverables li'),
-            hasFocusedOffer: !!el.querySelector('.amm-service-dialog-offer-link')
-          }));
+          const detailChecks = await dialog.evaluate(el => {
+            const lists = el.querySelectorAll('.sx-cols .sx-list');
+            return {
+              hasScope: !!lists[0]?.querySelector('li'),
+              hasDeliverables: !!lists[1]?.querySelector('li'),
+              hasFocusedOffer: !!el.querySelector('.sx-winfoot a.sx-btn')
+            };
+          });
           if (!detailChecks.hasScope || !detailChecks.hasDeliverables || !detailChecks.hasFocusedOffer) {
             failures.push(`[${viewport.name}] service dialog is missing structured details: ${JSON.stringify(detailChecks)}`);
           }
@@ -229,7 +232,7 @@ async function verifyZoyaActivation(browser, failures) {
           } else {
             console.log(`[${viewport.name}] service details dialog fits viewport: OK`);
           }
-          await page.locator('.amm-service-dialog-close').click();
+          await page.locator('#amm-sx-dialog .sx-close').click();
           await page.waitForTimeout(150);
           if (await dialog.isVisible().catch(() => false)) failures.push(`[${viewport.name}] service details dialog did not close`);
         }
