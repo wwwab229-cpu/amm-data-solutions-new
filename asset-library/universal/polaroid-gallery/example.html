@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universal Polaroid Gallery — Example</title>
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+  <main style="max-width:1100px;margin:48px auto;padding:0 20px">
+    <section class="amm-gallery" data-amm-gallery data-preview-count="4" aria-label="Photo gallery">
+      <div class="amm-gallery__grid">
+        <!-- Replace these neutral demo paths and captions with your own assets. -->
+        <button class="amm-gallery__card" type="button" data-src="images/photo-01.webp" data-full="images/photo-01.webp" data-caption="A moment worth keeping" aria-label="Open photo 1">
+          <span class="amm-gallery__media"><img class="amm-gallery__image" src="images/photo-01.webp" loading="lazy" alt="Describe the first photo"><span class="amm-gallery__fallback" hidden>Image unavailable</span></span>
+          <span class="amm-gallery__caption">A moment worth keeping</span><span class="amm-gallery__number">01</span>
+        </button>
+        <button class="amm-gallery__card" type="button" data-src="images/photo-02.webp" data-full="images/photo-02.webp" data-caption="Thoughtful details" aria-label="Open photo 2">
+          <span class="amm-gallery__media"><img class="amm-gallery__image" src="images/photo-02.webp" loading="lazy" alt="Describe the second photo"><span class="amm-gallery__fallback" hidden>Image unavailable</span></span>
+          <span class="amm-gallery__caption">Thoughtful details</span><span class="amm-gallery__number">02</span>
+        </button>
+        <button class="amm-gallery__card" type="button" data-src="images/photo-03.webp" data-full="images/photo-03.webp" data-caption="Made for the occasion" aria-label="Open photo 3">
+          <span class="amm-gallery__media"><img class="amm-gallery__image" src="images/photo-03.webp" loading="lazy" alt="Describe the third photo"><span class="amm-gallery__fallback" hidden>Image unavailable</span></span>
+          <span class="amm-gallery__caption">Made for the occasion</span><span class="amm-gallery__number">03</span>
+        </button>
+        <button class="amm-gallery__card" type="button" data-src="images/photo-04.webp" data-full="images/photo-04.webp" data-caption="A little inspiration" aria-label="Open photo 4">
+          <span class="amm-gallery__media"><img class="amm-gallery__image" src="images/photo-04.webp" loading="lazy" alt="Describe the fourth photo"><span class="amm-gallery__fallback" hidden>Image unavailable</span></span>
+          <span class="amm-gallery__caption">A little inspiration</span><span class="amm-gallery__number">04</span>
+        </button>
+        <button class="amm-gallery__card" type="button" data-src="images/photo-05.webp" data-full="images/photo-05.webp" data-caption="An extra favourite" aria-label="Open photo 5">
+          <span class="amm-gallery__media"><img class="amm-gallery__image" src="images/photo-05.webp" loading="lazy" alt="Describe the fifth photo"><span class="amm-gallery__fallback" hidden>Image unavailable</span></span>
+          <span class="amm-gallery__caption">An extra favourite</span><span class="amm-gallery__number">05</span>
+        </button>
+      </div>
+      <button class="amm-gallery__toggle" type="button"><span data-amm-gallery-toggle-label>Explore all 5 photos</span><span aria-hidden="true">↓</span></button>
+    </section>
+  </main>
+  <script src="gallery.js" defer></script>
+</body>
+</html>
