@@ -5,8 +5,8 @@
  const cursor=document.getElementById('hero-cursor');
  const subtitle=document.getElementById('hero-subtitle-text');
  if(!title||!box||!cursor||!subtitle)return;
- const heading='What If Work Could Do Itself?';
- const supporting='We use AI, automation and connected tools to reduce repetitive work, improve efficiency and build smarter, more cost-aware ways to get things done.';
+ const heading='We Build Your Business Online.';
+ const supporting='AMM Data Solutions helps businesses establish a strong digital presence, improve online discoverability and manage the technology that supports their growth.';
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  title.style.visibility='visible';
  subtitle.style.visibility='visible';
