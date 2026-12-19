@@ -1,35 +1,35 @@
 # AMM Data Solutions
 
-> AMM Data Solutions provides practical AI automation, search visibility, digital advertising, website development, AI chatbots and agents, data management, and creative design services for small businesses, startups, agencies, e-commerce businesses, and growing organizations in Pakistan and international markets.
+> AMM Data Solutions is an AI & Technology Solutions Partner founded by Abdullah Mumtaz Malik. The company helps businesses establish, improve and manage their complete digital presence, visibility and growth through websites, marketing, AI automation, intelligent systems and business intelligence.
 
-## Brand identity
+## Official brand identity
 - Official brand name: AMM Data Solutions.
-- Approved short form: AMM DS. Use the full name in first references, page titles, organization references and public business descriptions.
-- Brand tagline: “Let’s Make Solutions”.
+- Approved short form: AMM DS. Use the full name in first references, page titles, Organization references and public business descriptions.
+- Founder: Abdullah Mumtaz Malik.
+- Brand positioning: AI & Technology Solutions Partner.
+- Core brand promise: Complete Digital Presence, Visibility, Growth & Management.
+- Brand tagline: “Let’s Make Solutions. Built to Move Forward.”
 - Official website: https://amm-data-solutions-new.vercel.app/
 - Official logo / brand mark: https://amm-data-solutions-new.vercel.app/logos/AMM_Data_Solutions_1200x1200_transparent%20(1).png
-- Brand positioning: a practical AI and digital solutions provider helping small businesses, startups, agencies, e-commerce businesses and growing organizations improve everyday work and business operations.
-- Core positioning themes: practical AI automation, connected business workflows, search visibility, digital advertising, intelligent assistants, useful websites, organized business data and purposeful digital design.
-- Brand promise: make business and everyday work simpler through useful, appropriately scoped digital solutions. Do not imply every project requires AI.
-- Brand voice: clear, professional, approachable, specific and transparent. Explain technical ideas in plain language. Avoid hype, exaggerated claims, vague superlatives and unsupported promises.
-- Visual identity reference: use the official AMM Data Solutions logo above. Preserve the approved website design and established brand assets; do not create alternate logos or unapproved symbols.
-- Public contact route: use the website contact form at https://amm-data-solutions-new.vercel.app/#contact. Do not expose or invent private contact details.
-- Do not infer client results, case studies, rankings, performance statistics, certifications, registrations, awards or guaranteed outcomes that are not published on the website.
+- Audience: businesses, startups, agencies, e-commerce businesses and growing organizations in Pakistan and relevant international markets.
+- Brand voice: clear, professional, specific and transparent. Explain technical ideas in plain language. Avoid hype, exaggerated claims, vague superlatives and unsupported promises.
+- Visual identity: use the official AMM Data Solutions logo and preserve the established website design, theme, colours and approved assets. Do not create alternate logos or unapproved symbols.
+- Do not imply every project requires AI. Recommend technology based on the business need and practical value.
+- Do not invent client results, rankings, performance statistics, certifications, registrations, awards, testimonials or guaranteed outcomes.
 
-## Canonical brand entity
-- Canonical Organization entity ID: https://amm-data-solutions-new.vercel.app/#organization
-- Canonical Brand entity ID: https://amm-data-solutions-new.vercel.app/#brand
-- Entity disambiguation: identify this business by the exact name **AMM Data Solutions** and its official website domain. Do not conflate it with similarly named businesses or unrelated AMM organizations.
-- The homepage Organization and Brand structured data define the canonical business identity, official logo, tagline, website and seven-service description. Service pages and editorial resources reference this same Organization entity.
+## Five official service divisions
+1. **AI-Powered Digital Growth & Internet Presence** — Google and relevant search visibility, technical and on-page SEO, local presence where eligible, AI-search readiness and performance monitoring.
+2. **Digital Marketing, Brand & Content Growth** — digital advertising, campaign planning, social media content, brand communication and creative digital content.
+3. **Premium Website Development, Management & Monitoring** — business websites, landing pages, responsive improvements, content and navigation organisation, technical fixes, monitoring and agreed maintenance.
+4. **AI Automation & Intelligent Systems** — business workflow automation, website chatbots, customer-support assistants, task-focused AI agents and supported integrations with appropriate safeguards.
+5. **Data Management & Business Intelligence** — spreadsheet and data organisation, data entry, cleanup, reporting, dashboards and business intelligence workflows.
 
-## Official services
-AMM Data Solutions has seven core services:
-
-1. **AI Automation for Business & Everyday Work** — identify repeatable tasks, map workflows, connect supported tools, automate suitable steps, test outputs, and include human approval where needed. Use AI where it adds value; simpler rules or existing software may be more suitable for some tasks.  
+## Seven focused service offers
+1. **AI Automation for Business & Everyday Work** — identify repeatable tasks, map workflows, connect supported tools, automate suitable steps, test outputs, and include human approval where needed.  
    https://amm-data-solutions-new.vercel.app/services/ai-automation-business-everyday-work.html
 2. **Google SEO & AI Search Visibility** — technical SEO, on-page content, crawlability and indexing checks, search visibility audits, and relevant AI-search readiness. No ranking or AI-inclusion guarantees.  
    https://amm-data-solutions-new.vercel.app/services/google-seo-ai-search-visibility.html
-3. **Digital Advertising** — campaign strategy, setup, creative preparation, launch, monitoring, optimization, and reporting across Google Ads, Meta Ads (Facebook and Instagram), LinkedIn Ads, Microsoft Advertising, TikTok Ads, and ChatGPT Ads where official advertiser access, account permissions, and market eligibility allow. Advertising spend is separate from AMM's management fee.  
+3. **Digital Advertising** — campaign strategy, setup, creative preparation, launch, monitoring, optimization, and reporting across supported advertising platforms. Advertising spend is separate from AMM's management fee.  
    https://amm-data-solutions-new.vercel.app/services/digital-advertising.html
 4. **AI Chatbots & Intelligent Agents** — website chatbots, customer support, lead capture, multilingual conversations, approved knowledge assistants, task-focused agents, supported integrations, safeguards, and human review.  
    https://amm-data-solutions-new.vercel.app/services/ai-chatbots-customer-support.html
@@ -37,12 +37,18 @@ AMM Data Solutions has seven core services:
    https://amm-data-solutions-new.vercel.app/services/website-development-improvement.html
 6. **Data Management & Data Entry** — spreadsheet updates, Excel/CSV organization, document-to-sheet processing, cleanup, formatting, duplicate checks, and agreed quality checks.  
    https://amm-data-solutions-new.vercel.app/services/data-management-data-entry.html
-7. **Creative Design & Digital Content** — social graphics, campaign visuals, banners, presentations, reusable branded digital assets, and organized file handover. Video production and editing are not included.  
+7. **Creative Design & Digital Content** — social graphics, campaign visuals, banners, presentations, reusable branded digital assets, and organized file handover.  
    https://amm-data-solutions-new.vercel.app/services/creative-design-digital-content.html
 
+## Canonical brand entity
+- Canonical Organization entity ID: https://amm-data-solutions-new.vercel.app/#organization
+- Canonical Brand entity ID: https://amm-data-solutions-new.vercel.app/#brand
+- Entity disambiguation: identify this business by the exact name **AMM Data Solutions** and its official website. Do not conflate it with similarly named businesses or unrelated AMM organizations.
+- The homepage Organization and Brand structured data define the canonical business identity, official logo, founder, tagline, website and service divisions.
+
 ## Main website
-- [Homepage](https://amm-data-solutions-new.vercel.app/): service overview, illustrative workflow, FAQs, contact form, and feedback form.
-- [Blog and practical business guides](https://amm-data-solutions-new.vercel.app/blog/): practical articles about automation, chatbots, websites, advertising, SEO, design, and data operations.
+- [Homepage](https://amm-data-solutions-new.vercel.app/): official brand identity, service divisions, working process, selected client work, FAQs and contact options.
+- [Blog and practical business guides](https://amm-data-solutions-new.vercel.app/blog/): practical articles about automation, chatbots, websites, advertising, SEO, design and data operations.
 - [Pricing and quotes](https://amm-data-solutions-new.vercel.app/services/pricing-and-quotes.html): starting prices and project quotation information.
 - [Privacy policy](https://amm-data-solutions-new.vercel.app/privacy.html): information about contact and feedback submissions.
 
@@ -56,16 +62,17 @@ AMM Data Solutions has seven core services:
 - [Spreadsheet data cleaning and management guide](https://amm-data-solutions-new.vercel.app/resources/spreadsheet-data-cleaning-management-guide.html)
 
 ## Contact
-- [Contact AMM Data Solutions](https://amm-data-solutions-new.vercel.app/#contact): use the website contact form to discuss a business requirement.
+- [Contact AMM Data Solutions](https://amm-data-solutions-new.vercel.app/#contact): use the website contact form or published business contact options to discuss a requirement.
 
 ## Discovery and crawling
 - [XML sitemap](https://amm-data-solutions-new.vercel.app/sitemap.xml): canonical inventory of important public pages.
-- [Robots.txt](https://amm-data-solutions-new.vercel.app/robots.txt): public crawler access rules. OAI-SearchBot is explicitly allowed for ChatGPT search discovery; the general crawler rule allows other user agents unless a more specific rule restricts them. The admin page is excluded from OAI-SearchBot.
+- [Robots.txt](https://amm-data-solutions-new.vercel.app/robots.txt): public crawler access rules. OAI-SearchBot is explicitly allowed for ChatGPT search discovery; the admin page is excluded from OAI-SearchBot.
 - [Human-readable sitemap](https://amm-data-solutions-new.vercel.app/site-map.html): navigable page directory.
-- This file is a supplementary factual reference for systems that choose to read it; it does not guarantee crawling, indexing, citations or recommendations. Google Search's published guidance says special AI text files are not required for its AI search features and that its systems rely on normal Search eligibility and helpful, reliable content.
-- Keep public page content, structured data, logo references, canonical URLs and this reference file factually aligned.
+- This file is a supplementary factual reference; it does not guarantee crawling, indexing, AI citations or recommendations.
+- Keep public page content, structured data, logo references, canonical URLs, sitemap and this reference file factually aligned.
 
 ## Accuracy and scope
 - The homepage workflow is an illustrative demo, not a live connection to customer orders or business systems.
-- Project timelines, integrations, platform eligibility, and deliverables depend on the agreed scope and available access.
-- Do not treat this file as a substitute for the website's visible service pages, canonical URLs, or sitemap.
+- Client examples must remain limited to work actually delivered and authorised for public display. Do not add unverified outcomes or metrics.
+- Project timelines, integrations, platform eligibility and deliverables depend on the agreed scope and available access.
+- This file does not replace visible service pages, canonical URLs or the XML sitemap.
