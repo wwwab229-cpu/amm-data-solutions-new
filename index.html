@@ -103,6 +103,34 @@
 @media(max-width:700px){.amm-identity-hero{padding:42px 0 20px}.amm-identity-hero-inner{grid-template-columns:1fr;gap:22px}.amm-identity-eyebrow{margin-bottom:18px;font-size:9px;letter-spacing:.12em}.amm-identity-hero h1{max-width:560px;font-size:clamp(2.75rem,12vw,4.35rem);line-height:1.01;letter-spacing:-.07em}.amm-identity-lede{margin-top:20px;font-size:15px;line-height:1.75}.amm-identity-actions{gap:9px;margin-top:23px}.amm-identity-primary,.amm-identity-secondary{min-height:48px;padding:12px 14px;font-size:11px;gap:10px}.amm-identity-note{font-size:11px}.amm-identity-visual{min-height:330px;margin:0 -4px}.amm-orbit-one{width:230px;height:230px}.amm-orbit-two{width:310px;height:310px}.amm-identity-core{width:132px;height:132px}.amm-core-mark{width:34px;height:34px;font-size:11px}.amm-identity-core strong{font-size:13px}.amm-identity-core small{font-size:8px}.amm-identity-node{min-width:124px;padding:10px 11px}.amm-identity-node b{font-size:11px}.amm-identity-node small{font-size:9px}.amm-node-right{right:0}.amm-node-top{top:0}.amm-node-bottom{bottom:0}.amm-identity-visual-caption{bottom:-13px;font-size:7px}.amm-identity-proofline{gap:9px 12px;margin-top:20px;padding-top:15px;font-size:8px;letter-spacing:.08em}.amm-identity-proofline i{width:3px;height:3px}.amm-identity-about{padding:52px 0}.amm-about-topline{font-size:8px;letter-spacing:.1em}.amm-about-grid{grid-template-columns:1fr;gap:15px;padding:32px 0}.amm-about-heading h2{font-size:clamp(2rem,9vw,3rem);line-height:1.08}.amm-about-story{padding-top:0}.amm-about-story p{font-size:13px;line-height:1.8}.amm-about-bottom{grid-template-columns:1fr}.amm-about-bottom>div{padding:16px 0}.amm-about-bottom>div+div{border-left:0;border-top:1px solid #deded8;padding-left:0}.amm-founder-line{font-size:10px;gap:8px}}
 @media(max-width:380px){.amm-identity-primary,.amm-identity-secondary{width:100%}.amm-identity-visual{min-height:305px}.amm-identity-node{min-width:116px}.amm-node-right{right:-2px}}
 @media(prefers-reduced-motion:reduce){.amm-identity-primary,.amm-identity-secondary{transition:none}}
+
+/* Restore the previous contained hero-box presentation while keeping the new brand message and content. */
+.amm-identity-hero{
+  max-width:1280px;
+  margin:28px auto 0;
+  padding:clamp(42px,5.2vw,68px) clamp(20px,3.2vw,42px) 24px;
+  border:1px solid #eee2bd;
+  border-radius:34px;
+  background:linear-gradient(118deg,#fff 0%,#fffdf5 55%,#fff4c9 100%);
+  box-shadow:0 18px 54px -38px rgba(91,70,12,.28),0 2px 8px rgba(30,25,10,.035);
+}
+.amm-identity-hero:before{
+  right:-180px;
+  top:-340px;
+  border-color:#e8c64b45;
+  box-shadow:0 0 0 48px #f6df8a12,0 0 0 98px #f6df8a0c;
+}
+.amm-identity-proofline{margin-top:24px}
+@media(max-width:700px){
+  .amm-identity-hero{
+    width:calc(100% - 20px);
+    margin:12px auto 0;
+    padding:30px 16px 18px;
+    border-radius:23px;
+  }
+  .amm-identity-hero:before{right:-270px;top:-350px}
+}
+
 </style>
 <link rel="stylesheet" href="/assets/amm-five-services.css">
 <style>
