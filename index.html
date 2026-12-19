@@ -191,6 +191,84 @@ dialog.amm-service-dialog[open]{position:fixed!important;inset:0!important;margi
 
 
 
+<style>
+
+.amm-identity-hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(52px,7vw,94px) 0 28px;background:linear-gradient(112deg,#fff 0%,#fff 56%,#fff9e8 100%);color:#111}
+.amm-identity-hero:before{content:"";position:absolute;z-index:-1;width:620px;height:620px;right:-220px;top:-300px;border:1px solid #e8c64b55;border-radius:50%;box-shadow:0 0 0 48px #f6df8a16,0 0 0 98px #f6df8a12}
+.amm-identity-hero-inner{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);gap:clamp(34px,6vw,86px);align-items:center}
+.amm-identity-copy{position:relative;z-index:2;max-width:690px}
+.amm-identity-eyebrow{display:flex;align-items:center;gap:11px;margin:0 0 25px;color:#66500a;font-size:11px;font-weight:800;letter-spacing:.16em;line-height:1.5}
+.amm-identity-eyebrow span{width:28px;height:3px;background:#e8bf27;flex:none}
+.amm-identity-hero h1{max-width:720px;margin:0;color:#111;font-family:"Manrope","DM Sans",Arial,sans-serif;font-size:clamp(3.2rem,6.4vw,6.1rem);font-weight:800;letter-spacing:-.075em;line-height:.99;text-wrap:balance}
+.amm-identity-hero h1 span{position:relative;display:inline-block;color:#111;white-space:nowrap}
+.amm-identity-hero h1 span:after{content:"";position:absolute;z-index:-1;left:0;right:-.035em;bottom:.03em;height:.25em;background:#ffd83d}
+.amm-identity-lede{max-width:590px;margin:27px 0 0;color:#454545;font-size:clamp(1rem,1.3vw,1.13rem);line-height:1.85;letter-spacing:-.012em}
+.amm-identity-actions{display:flex;align-items:center;flex-wrap:wrap;gap:13px;margin-top:31px}
+.amm-identity-primary,.amm-identity-secondary{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:52px;padding:14px 20px;border-radius:5px;font-size:13px;font-weight:800;text-decoration:none;transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.amm-identity-primary{background:#171717;color:#fff;border:1px solid #171717}.amm-identity-primary span{color:#ffd83d;font-size:18px}
+.amm-identity-primary:hover{transform:translateY(-2px);background:#333}
+.amm-identity-secondary{border:1px solid #d9d4c7;color:#171717;background:#fff}.amm-identity-secondary:hover{transform:translateY(-2px);border-color:#c49c16;background:#fffdf4}
+.amm-identity-note{margin:19px 0 0;color:#777;font-size:12px;line-height:1.6;letter-spacing:.015em}
+.amm-identity-visual{position:relative;min-height:420px;display:grid;place-items:center;isolation:isolate}
+.amm-identity-orbit{position:absolute;left:50%;top:47%;border:1px solid #e6c64f70;border-radius:50%;transform:translate(-50%,-50%)}
+.amm-orbit-one{width:320px;height:320px}.amm-orbit-two{width:430px;height:430px;border-style:dashed;border-color:#d9d5c8}
+.amm-identity-core{position:relative;z-index:2;width:180px;height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid #e8dcae;border-radius:50%;background:linear-gradient(145deg,#fff 0%,#fff9e7 100%);box-shadow:0 18px 55px #8e74251c,0 0 0 12px #fff9}
+.amm-core-mark{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:#171717;color:#ffd83d;font-size:13px;font-weight:900;letter-spacing:-.04em}
+.amm-identity-core strong{font-family:"Manrope",sans-serif;font-size:16px;letter-spacing:-.04em}.amm-identity-core small{max-width:125px;color:#777;font-size:9px;line-height:1.4;text-align:center}
+.amm-identity-node{position:absolute;z-index:3;display:flex;flex-direction:column;gap:4px;min-width:160px;padding:14px 16px;border:1px solid #e9e3d2;border-radius:7px;background:#fff;box-shadow:0 12px 34px #28200d12}
+.amm-identity-node span{color:#a17c08;font-size:9px;font-weight:850;letter-spacing:.12em}.amm-identity-node b{color:#171717;font-family:"Manrope",sans-serif;font-size:13px;letter-spacing:-.025em}.amm-identity-node small{color:#777;font-size:10px}
+.amm-node-top{top:0;left:50%;transform:translateX(-50%)}.amm-node-right{right:-2px;top:48%;transform:translateY(-50%)}.amm-node-bottom{bottom:6px;left:50%;transform:translateX(-50%)}
+.amm-identity-visual-caption{position:absolute;right:0;bottom:-2px;color:#8c8060;font-size:8px;font-weight:800;letter-spacing:.15em;text-align:right}
+.amm-identity-proofline{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:17px;margin-top:28px;padding:18px 12px 0;border-top:1px solid #e9e3d5;color:#615b4d;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.amm-identity-proofline i,.amm-founder-line i{width:4px;height:4px;border-radius:50%;background:#d2a91c}
+.amm-identity-about{padding:clamp(58px,8vw,104px) 0;background:#f7f7f5;color:#171717}
+.amm-about-topline{display:flex;justify-content:space-between;gap:18px;padding-bottom:17px;border-bottom:1px solid #deded8;color:#756b4e;font-size:10px;font-weight:850;letter-spacing:.14em}
+.amm-about-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(35px,7vw,100px);padding:clamp(38px,6vw,72px) 0}
+.amm-about-kicker{margin:0 0 18px;color:#9a780c;font-size:10px;font-weight:850;letter-spacing:.15em}
+.amm-about-heading h2{max-width:620px;margin:0;color:#171717;font-family:"Manrope","DM Sans",sans-serif;font-size:clamp(2.15rem,4.2vw,4rem);font-weight:800;letter-spacing:-.065em;line-height:1.07;text-wrap:balance}
+.amm-about-heading h2 em{font-style:normal;text-decoration:underline;text-decoration-color:#e8c544;text-decoration-thickness:5px;text-underline-offset:7px}
+.amm-about-story{padding-top:26px}.amm-about-story p{margin:0 0 17px;color:#555;font-size:14px;line-height:1.85}
+.amm-about-story .amm-about-lede{color:#222;font-size:clamp(1.02rem,1.4vw,1.18rem);font-weight:600;line-height:1.75}
+.amm-about-link{display:inline-flex;align-items:center;gap:18px;margin-top:9px;padding-bottom:7px;border-bottom:1px solid #b18a13;color:#171717;font-size:12px;font-weight:850;text-decoration:none}.amm-about-link span{color:#9a780c;font-size:17px}
+.amm-about-bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #deded8;border-bottom:1px solid #deded8}
+.amm-about-bottom>div{display:grid;grid-template-columns:35px 1fr;column-gap:12px;padding:23px 18px 23px 0}.amm-about-bottom>div+div{border-left:1px solid #deded8;padding-left:22px}
+.amm-about-index{grid-row:span 2;color:#a17c08;font-size:10px;font-weight:850;letter-spacing:.1em}
+.amm-about-bottom strong{color:#222;font-family:"Manrope",sans-serif;font-size:13px;letter-spacing:-.025em}.amm-about-bottom small{margin-top:5px;color:#777;font-size:11px;line-height:1.6}
+.amm-founder-line{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:23px 0 0;color:#666;font-size:11px}.amm-founder-line>span{color:#9a780c;font-size:9px;font-weight:850;letter-spacing:.13em}.amm-founder-line strong{color:#171717;font-weight:800}
+@media(max-width:900px){.amm-identity-hero-inner{grid-template-columns:minmax(0,1fr) minmax(290px,.82fr);gap:28px}.amm-identity-visual{min-height:370px}.amm-orbit-one{width:270px;height:270px}.amm-orbit-two{width:360px;height:360px}.amm-identity-node{min-width:140px;padding:12px}.amm-identity-core{width:155px;height:155px}}
+@media(max-width:700px){.amm-identity-hero{padding:42px 0 20px}.amm-identity-hero-inner{grid-template-columns:1fr;gap:22px}.amm-identity-eyebrow{margin-bottom:18px;font-size:9px;letter-spacing:.12em}.amm-identity-hero h1{max-width:560px;font-size:clamp(2.75rem,12vw,4.35rem);line-height:1.01;letter-spacing:-.07em}.amm-identity-lede{margin-top:20px;font-size:15px;line-height:1.75}.amm-identity-actions{gap:9px;margin-top:23px}.amm-identity-primary,.amm-identity-secondary{min-height:48px;padding:12px 14px;font-size:11px;gap:10px}.amm-identity-note{font-size:11px}.amm-identity-visual{min-height:330px;margin:0 -4px}.amm-orbit-one{width:230px;height:230px}.amm-orbit-two{width:310px;height:310px}.amm-identity-core{width:132px;height:132px}.amm-core-mark{width:34px;height:34px;font-size:11px}.amm-identity-core strong{font-size:13px}.amm-identity-core small{font-size:8px}.amm-identity-node{min-width:124px;padding:10px 11px}.amm-identity-node b{font-size:11px}.amm-identity-node small{font-size:9px}.amm-node-right{right:0}.amm-node-top{top:0}.amm-node-bottom{bottom:0}.amm-identity-visual-caption{bottom:-13px;font-size:7px}.amm-identity-proofline{gap:9px 12px;margin-top:20px;padding-top:15px;font-size:8px;letter-spacing:.08em}.amm-identity-proofline i{width:3px;height:3px}.amm-identity-about{padding:52px 0}.amm-about-topline{font-size:8px;letter-spacing:.1em}.amm-about-grid{grid-template-columns:1fr;gap:15px;padding:32px 0}.amm-about-heading h2{font-size:clamp(2rem,9vw,3rem);line-height:1.08}.amm-about-story{padding-top:0}.amm-about-story p{font-size:13px;line-height:1.8}.amm-about-bottom{grid-template-columns:1fr}.amm-about-bottom>div{padding:16px 0}.amm-about-bottom>div+div{border-left:0;border-top:1px solid #deded8;padding-left:0}.amm-founder-line{font-size:10px;gap:8px}}
+@media(max-width:380px){.amm-identity-primary,.amm-identity-secondary{width:100%}.amm-identity-visual{min-height:305px}.amm-identity-node{min-width:116px}.amm-node-right{right:-2px}}
+@media(prefers-reduced-motion:reduce){.amm-identity-primary,.amm-identity-secondary{transition:none}}
+
+/* Restore the previous contained hero-box presentation while keeping the new brand message and content. */
+.amm-identity-hero{
+  max-width:1280px;
+  margin:28px auto 0;
+  padding:clamp(42px,5.2vw,68px) clamp(20px,3.2vw,42px) 24px;
+  border:1px solid #eee2bd;
+  border-radius:34px;
+  background:linear-gradient(118deg,#fff 0%,#fffdf5 55%,#fff4c9 100%);
+  box-shadow:0 18px 54px -38px rgba(91,70,12,.28),0 2px 8px rgba(30,25,10,.035);
+}
+.amm-identity-hero:before{
+  right:-180px;
+  top:-340px;
+  border-color:#e8c64b45;
+  box-shadow:0 0 0 48px #f6df8a12,0 0 0 98px #f6df8a0c;
+}
+.amm-identity-proofline{margin-top:24px}
+@media(max-width:700px){
+  .amm-identity-hero{
+    width:calc(100% - 20px);
+    margin:12px auto 0;
+    padding:30px 16px 18px;
+    border-radius:23px;
+  }
+  .amm-identity-hero:before{right:-270px;top:-350px}
+}
+
+
+</style>
 </head>
 <body>
 
@@ -221,16 +299,24 @@ dialog.amm-service-dialog[open]{position:fixed!important;inset:0!important;margi
 </div>
 </div>
 <!-- 4. ABOUT -->
-<section id="about" style="padding:clamp(28px,4vw,48px) 0">
+<section id="about" class="amm-identity-about" aria-labelledby="amm-about-title">
   <div class="wrap">
-    <div class="max-w-4xl mx-auto text-center">
-      <p class="about-kicker text-xs font-bold uppercase tracking-widest mb-3" style="display:inline-block;padding:.35em .65em .4em;background:#FFD83D !important;color:#000000 !important;opacity:1;filter:none;font-weight:800;border-radius:.08em;box-shadow:0 .08em 0 #e8b91b">About AMM Data Solutions</p>
-      <h2 class="mb-4" style="color:#111111">Digital, AI &amp; Technology Solutions Partner</h2>
-      <p class="text-base md:text-lg leading-relaxed" style="color:#111111">Tell us about your business. AMM Data Solutions will help establish, develop and manage its complete digital presence—so customers can discover what you offer, understand your business, connect with you and engage through the right digital channels.</p>
-      <p class="mt-3 text-sm md:text-base leading-relaxed" style="color:#111111">We bring together online presence, search visibility, professional websites, digital marketing, content, AI-powered systems and business data under one coordinated approach. We first understand your business, then identify the right combination of solutions to support its goals.</p>
-      <p class="mt-3 text-sm md:text-base leading-relaxed" style="color:#111111"><strong>Powered by AI. Delivered with Expertise.</strong> AI supports research, analysis and delivery, while human review, verification and quality control remain part of the process.</p>
-      <p class="about-founder mt-5 text-sm leading-relaxed" style="color:#111111"><strong>Founded by Abdullah Mumtaz Malik</strong>, AMM Data Solutions is built around a practical approach: understand the business first, choose technology with purpose, and deliver solutions that can be managed and improved over time.</p>
+    <div class="amm-about-topline"><span>ABOUT AMM DATA SOLUTIONS</span><span>01 / WHO WE ARE</span></div>
+    <div class="amm-about-grid">
+      <div class="amm-about-heading"><p class="amm-about-kicker">A PARTNER FOR YOUR DIGITAL FUTURE</p><h2 id="amm-about-title">Your business deserves more than a website. <em>It needs a connected digital presence.</em></h2></div>
+      <div class="amm-about-story">
+        <p class="amm-about-lede">Tell us about your business. AMM Data Solutions will build, establish and manage its digital presence—connecting your website, search visibility, marketing and AI-powered technology so customers can discover what you offer and connect with you.</p>
+        <p>As your Digital, AI &amp; Technology Solutions Partner, AMM Data Solutions brings together digital growth, online visibility, professional websites, marketing, content, intelligent automation and business data. We understand your business first, then select and coordinate the right solutions around its goals.</p>
+        <p>Powered by AI. Delivered with Expertise. We use AI to support research, analysis, planning and delivery—not as a substitute for judgement. Human review, verification and quality control remain part of the process.</p>
+        <a class="amm-about-link" href="#contact">Tell Us About Your Business <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
+    <div class="amm-about-bottom">
+      <div><span class="amm-about-index">01</span><strong>Understand the business</strong><small>Goals, audience and current digital presence</small></div>
+      <div><span class="amm-about-index">02</span><strong>Choose the right solutions</strong><small>Research-led digital, AI and technology planning</small></div>
+      <div><span class="amm-about-index">03</span><strong>Build, improve and manage</strong><small>Practical implementation with ongoing refinement</small></div>
+    </div>
+    <p class="amm-founder-line"><span>FOUNDED BY</span> <strong>Abdullah Mumtaz Malik</strong> <i></i> Founder, AMM Data Solutions</p>
   </div>
 </section>
 <!-- SERVICES -->
