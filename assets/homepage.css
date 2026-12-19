@@ -1361,3 +1361,41 @@ p,li{font-kerning:normal}
   opacity:1!important;
   visibility:visible!important;
 }
+
+
+/* AMM Data Solutions — premium typography refinement for the existing hero and About sections.
+   Typography only: preserve the existing layout, spacing, colours, backgrounds and components. */
+#hero-title,
+#about h2,
+.hero-support-line {
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  font-kerning: normal;
+}
+#hero-subtitle,
+.hero-support-copy,
+#about p {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 400;
+  letter-spacing: -.01em;
+  line-height: 1.8;
+}
+.hero-support-line {
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+#about .about-kicker {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+#about .about-founder {
+  font-weight: 400;
+  letter-spacing: -.005em;
+}
+#about .about-founder strong {
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
