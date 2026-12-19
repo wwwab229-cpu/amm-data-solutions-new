@@ -41,7 +41,7 @@ footer{padding:22px clamp(18px,5vw,64px);border-top:1px solid var(--line);color:
  const raw=p=>'https://raw.githubusercontent.com/'+owner+'/'+repo+'/'+branch+'/'+p.split('/').map(encodeURIComponent).join('/');
  const blob=p=>'https://github.com/'+owner+'/'+repo+'/blob/'+branch+'/'+p.split('/').map(encodeURIComponent).join('/');
  const group=p=>{const bits=p.slice(root.length).split('/');return bits.length>1?bits.slice(0,-1).join(' / '):'Library root'};
- const supported=new Set(['png','jpg','jpeg','webp','gif','avif','svg','html','htm','mp4','webm','ogg','mp3','wav','pdf']);
+ const supported=new Set(['png','jpg','jpeg','webp','gif','avif','svg','html','htm','mp4','webm','ogg','mp3','wav','pdf','css','js','md','json','txt']);
  const label=e=>({png:'Image',jpg:'Image',jpeg:'Image',webp:'Image',gif:'Animation',avif:'Image',svg:'Vector graphic',html:'HTML preview',htm:'HTML preview',mp4:'Video',webm:'Video',ogg:'Audio / video',mp3:'Audio',wav:'Audio',pdf:'PDF',woff:'Font',woff2:'Font',ttf:'Font',otf:'Font',css:'Stylesheet',js:'Script',json:'Data',md:'Documentation'}[e]||((e||'File').toUpperCase()+' file'));
  function makePreview(path,e){
   const box=document.createElement('div');box.className='preview';const url=raw(path);
