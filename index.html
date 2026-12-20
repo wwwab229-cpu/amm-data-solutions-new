@@ -57,9 +57,6 @@
 <link rel="stylesheet" href="/assets/homepage.css?v=premium-type-1">
 
 
-
-
-
 <link rel="stylesheet" href="/assets/amm-five-services.css">
 <style>
 /* Keep the native service detail dialog precisely centered in the viewport. */
@@ -273,7 +270,122 @@ dialog.amm-service-dialog[open]{position:fixed!important;inset:0!important;margi
 
 </style>
 
-
+<style id="amm-about-design">
+  #about.amm-about {
+    --ink: #0a0a0a;
+    --white: #ffffff;
+    --purple: #6d28d9;
+    --purple-light: #a78bfa;
+    --lime: #a3e635;
+    --yellow: #facc15;
+    --gray-900: #18181b;
+    --gray-600: #52525b;
+    --gray-200: #e4e4e7;
+    --gray-50: #fafafa;
+    background: var(--white);
+    padding: 112px 24px;
+    position: relative;
+    overflow: hidden;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  #about .amm-about__container { max-width: 1120px; margin: 0 auto; position: relative; z-index: 1; }
+  #about .amm-about__header { max-width: 760px; margin: 0 0 72px; }
+  #about .amm-about__eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--purple); margin-bottom: 24px;
+  }
+  #about .amm-about__eyebrow::before {
+    content: ""; width: 28px; height: 2px; background: linear-gradient(90deg, var(--purple), var(--lime)); border-radius: 2px;
+  }
+  #about .amm-about__title {
+    font-size: clamp(36px, 5vw, 56px); line-height: 1.08; color: var(--ink); margin: 0 0 24px;
+    font-weight: 800; letter-spacing: -.03em;
+  }
+  #about .amm-about__intro {
+    font-size: clamp(17px, 2vw, 19px); line-height: 1.75; color: var(--gray-600); margin: 0; max-width: 680px;
+  }
+  #about .amm-about__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  #about .amm-card {
+    position: relative; background: var(--white); border: 1px solid var(--gray-200); border-radius: 16px;
+    padding: 36px; box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+    transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease; overflow: hidden;
+  }
+  #about .amm-card::before {
+    content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 0;
+    background: linear-gradient(90deg, var(--purple), var(--lime)); transition: width .6s ease;
+  }
+  #about .amm-card:hover {
+    transform: translateY(-4px); border-color: rgba(109, 40, 217, .25);
+    box-shadow: 0 20px 40px -12px rgba(109, 40, 217, .18);
+  }
+  #about .amm-card:hover::before { width: 100%; }
+  #about .amm-card--wide { grid-column: 1 / -1; }
+  #about .amm-card__icon {
+    font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--purple); margin-bottom: 20px;
+    display: inline-block; padding-bottom: 6px; border-bottom: 1px solid var(--gray-200);
+  }
+  #about .amm-card h3 {
+    font-size: 21px; color: var(--ink); margin: 0 0 14px; font-weight: 700; letter-spacing: -.01em;
+  }
+  #about .amm-card p { margin: 0; line-height: 1.75; font-size: 16px; color: var(--gray-600); }
+  #about .amm-principles { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  #about .amm-principles li {
+    position: relative; padding: 14px 16px 14px 20px; line-height: 1.55; font-size: 15.5px;
+    color: var(--gray-600); background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 10px;
+  }
+  #about .amm-principles li::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    border-radius: 3px 0 0 3px; background: var(--purple);
+  }
+  #about .amm-principles li:nth-child(2)::before { background: var(--lime); }
+  #about .amm-principles li:nth-child(3)::before { background: var(--yellow); }
+  #about .amm-principles span { font-weight: 700; color: var(--ink); }
+  #about .amm-founder {
+    margin-top: 24px; position: relative; background: var(--ink); color: var(--white); border-radius: 16px;
+    padding: 40px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; overflow: hidden;
+  }
+  #about .amm-founder::after {
+    content: ""; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(109, 40, 217, .55), transparent 70%);
+    animation: amm-drift 12s ease-in-out infinite alternate; pointer-events: none;
+  }
+  #about .amm-founder__avatar {
+    flex-shrink: 0; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 700; font-size: 22px; letter-spacing: .02em; color: var(--white);
+    background: linear-gradient(135deg, var(--purple), #4c1d95); border: 1px solid rgba(255, 255, 255, .15);
+    position: relative; z-index: 1;
+  }
+  #about .amm-founder > div:last-child { position: relative; z-index: 1; }
+  #about .amm-founder__label {
+    margin: 0 0 6px; font-size: 12px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .14em; color: #ffffff;
+  }
+  #about .amm-founder__name {
+    margin: 0 0 10px; font-size: 22px; font-weight: 700; color: #ffffff; letter-spacing: -.01em;
+  }
+  #about .amm-founder__text { margin: 0; line-height: 1.75; font-size: 15px; color: #ffffff; max-width: 640px; }
+  #about .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  #about .reveal.is-visible { opacity: 1; transform: none; }
+  @keyframes amm-drift { from { transform: translate(0, 0); } to { transform: translate(-30px, 24px); } }
+  @media (max-width: 760px) {
+    #about.amm-about { padding: 72px 18px; }
+    #about .amm-about__header { margin-bottom: 48px; }
+    #about .amm-about__grid { grid-template-columns: 1fr; gap: 20px; }
+    #about .amm-card, #about .amm-founder { padding: 26px; }
+    #about .amm-founder { text-align: center; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #about .amm-founder::after { animation: none; }
+    #about .reveal { opacity: 1; transform: none; transition: none; }
+    #about .amm-card, #about .amm-card::before { transition: none; }
+  }
+</style>
 </head>
 <body>
 
@@ -442,13 +554,13 @@ dialog.amm-service-dialog[open]{position:fixed!important;inset:0!important;margi
 </style>
 <section id="amm-services-exact" aria-labelledby="amm-sx-title">
 <div class="sx-wrap">
-<header class="sx-head"><div><span class="sx-eyebrow">Our service divisions</span><h2 id="amm-sx-title">Five divisions.<br><em>One partner.</em></h2></div><p class="sx-lede">Explore a division to see its services and deliverables.</p></header>
+<header class="sx-head"><div><span class="sx-eyebrow">Our service divisions</span><h2 id="amm-sx-title">Five divisions.<br><em>One partner.</em></h2></div><p class="sx-lede">Select a division to open its full scope, typical deliverables and focused services in a dedicated window.</p></header>
 <div class="sx-grid" id="amm-sx-grid">
-<div class="sx-card sx-w2" data-id="1" tabindex="0" role="button" aria-haspopup="dialog" style="--d:0"><span class="sx-spot"></span><div class="sx-meta"><span class="sx-num">01</span><span class="sx-cat">Search and visibility</span></div><div class="sx-art"><i class="sx-blob a"></i><i class="sx-blob b"></i><i class="sx-blob c"></i><svg viewBox="0 0 300 180" aria-hidden="true"><g class="sx-bars" fill="url(#sxP)"><rect x="58" y="100" width="24" height="50" rx="9"/><rect x="98" y="70" width="24" height="80" rx="9"/><rect x="138" y="86" width="24" height="64" rx="9" fill="url(#sxL)"/><rect x="178" y="48" width="24" height="102" rx="9"/><rect x="218" y="25" width="24" height="125" rx="9" fill="url(#sxY)"/></g><path class="sx-trend" d="M70 95L110 75 150 82 190 49 230 30" fill="none" stroke="#65a30d" stroke-width="4" stroke-linecap="round"/><circle class="sx-ping" cx="230" cy="30" r="8" fill="none" stroke="#a3e635" stroke-width="3"/><g class="sx-float"><rect x="28" y="15" width="118" height="27" rx="13" fill="#facc15"/><text x="87" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a">Search growth</text></g></svg></div><h3>AI-Powered Digital Growth &amp; Internet Presence</h3><p class="sx-front">Help customers find your business on Google and AI search.</p><div class="sx-foot"><span>View details</span><span class="sx-go">↗</span></div></div>
-<div class="sx-card sx-w2" data-id="2" tabindex="0" role="button" aria-haspopup="dialog" style="--d:1"><span class="sx-spot"></span><div class="sx-meta"><span class="sx-num">02</span><span class="sx-cat">Brand and campaigns</span></div><div class="sx-art"><i class="sx-blob a"></i><i class="sx-blob b"></i><i class="sx-blob c"></i><svg viewBox="0 0 300 180" aria-hidden="true"><g class="sx-float"><rect x="92" y="8" width="112" height="164" rx="22" fill="#1e1b3a"/><rect x="99" y="18" width="98" height="144" rx="16" fill="#fff"/><rect x="106" y="28" width="84" height="64" rx="12" fill="url(#sxP)"/><text x="114" y="45" font-size="10" font-weight="700" fill="#fff">Brand post</text><circle cx="170" cy="112" r="9" fill="url(#sxY)"/><rect x="106" y="122" width="54" height="6" rx="3" fill="#e7e2f5"/><rect x="106" y="135" width="40" height="6" rx="3" fill="#e7e2f5"/><rect x="106" y="146" width="84" height="12" rx="6" fill="url(#sxL)"/></g><g class="sx-float delay"><circle cx="250" cy="42" r="20" fill="url(#sxY)"/><text x="250" y="49" font-size="18" text-anchor="middle" fill="#1e1b3a">♥</text><rect x="12" y="60" width="76" height="55" rx="12" fill="#fff" stroke="#e9e5f3"/><rect x="23" y="75" width="54" height="6" rx="3" fill="#d8cff1"/><rect x="23" y="88" width="42" height="6" rx="3" fill="#d8cff1"/></g></svg></div><h3>Digital Marketing, Brand &amp; Content Growth</h3><p class="sx-front">Create content and campaigns that keep your brand visible.</p><div class="sx-foot"><span>View details</span><span class="sx-go">↗</span></div></div>
-<div class="sx-card sx-w2" data-id="3" tabindex="0" role="button" aria-haspopup="dialog" style="--d:2"><span class="sx-spot"></span><div class="sx-meta"><span class="sx-num">03</span><span class="sx-cat">Websites</span></div><div class="sx-art"><i class="sx-blob a"></i><i class="sx-blob b"></i><i class="sx-blob c"></i><svg viewBox="0 0 300 180" aria-hidden="true"><g class="sx-float"><rect x="35" y="22" width="230" height="140" rx="15" fill="#fff" stroke="#e9e5f3"/><circle cx="53" cy="36" r="4" fill="#ddd6f0"/><circle cx="65" cy="36" r="4" fill="#ddd6f0"/><circle cx="77" cy="36" r="4" fill="#facc15"/><rect x="90" y="30" width="120" height="12" rx="6" fill="#f4f2fb"/><rect x="49" y="49" width="202" height="66" rx="12" fill="#f1ebff"/><text x="65" y="69" font-size="11" font-weight="800" fill="#4c1d95">Your business, clearly</text><rect x="65" y="78" width="120" height="5" rx="2" fill="#b9a4fb"/><rect x="65" y="91" width="68" height="16" rx="8" fill="url(#sxY)"/><rect x="49" y="125" width="150" height="6" rx="3" fill="#ece9f5"/><rect x="49" y="137" width="110" height="6" rx="3" fill="#ece9f5"/></g><rect x="211" y="8" width="78" height="25" rx="12" fill="url(#sxL)"/><text x="250" y="25" text-anchor="middle" font-size="10" font-weight="700" fill="#1e1b3a">Mobile ready</text></svg></div><h3>Premium Website Development, Management &amp; Monitoring</h3><p class="sx-front">Build clear, mobile-friendly websites that generate enquiries.</p><div class="sx-foot"><span>View details</span><span class="sx-go">↗</span></div></div>
-<div class="sx-card sx-w3" data-id="4" tabindex="0" role="button" aria-haspopup="dialog" style="--d:3"><span class="sx-spot"></span><div class="sx-meta"><span class="sx-num">04</span><span class="sx-cat">Automation and AI</span></div><div class="sx-art"><i class="sx-blob a"></i><i class="sx-blob b"></i><i class="sx-blob c"></i><svg viewBox="0 0 300 180" aria-hidden="true"><path d="M60 90Q105 30 150 44T240 90M60 90Q96 150 150 140T240 90" fill="none" stroke="#b9a4fb" stroke-width="2" stroke-dasharray="4 6"><animate attributeName="stroke-dashoffset" from="0" to="-20" dur="1.4s" repeatCount="indefinite"/></path><g class="sx-float"><circle cx="60" cy="90" r="24" fill="url(#sxP)"/><circle cx="150" cy="44" r="26" fill="url(#sxY)"/><circle cx="240" cy="90" r="24" fill="url(#sxL)"/><circle cx="150" cy="140" r="22" fill="#1e1b3a"/><circle cx="150" cy="140" r="5" fill="#a3e635"/></g><g font-size="10" font-weight="700" fill="#1e1b3a" text-anchor="middle"><text x="60" y="128">Enquiry</text><text x="150" y="12">AI assistant</text><text x="240" y="128">Reply sent</text><text x="150" y="174">Team approval</text></g><circle r="5" fill="#facc15"><animateMotion dur="3.6s" repeatCount="indefinite" path="M60 90Q105 30 150 44Q195 30 240 90"/></circle></svg></div><h3>AI Automation &amp; Intelligent Systems</h3><p class="sx-front">Connect tools, automate routine work and support customers with AI.</p><div class="sx-foot"><span>View details</span><span class="sx-go">↗</span></div></div>
-<div class="sx-card sx-w3" data-id="5" tabindex="0" role="button" aria-haspopup="dialog" style="--d:4"><span class="sx-spot"></span><div class="sx-meta"><span class="sx-num">05</span><span class="sx-cat">Data and reporting</span></div><div class="sx-art"><i class="sx-blob a"></i><i class="sx-blob b"></i><i class="sx-blob c"></i><svg viewBox="0 0 300 180" aria-hidden="true"><g class="sx-float"><ellipse cx="85" cy="58" rx="34" ry="11" fill="#a98bff"/><path d="M51 58v60q34 22 68 0V58" fill="url(#sxP)"/><ellipse cx="85" cy="118" rx="34" ry="11" fill="#6d28d9"/><ellipse cx="132" cy="90" rx="28" ry="9" fill="#d9f99d"/><path d="M104 90v42q28 18 56 0V90" fill="url(#sxL)"/><ellipse cx="132" cy="132" rx="28" ry="9" fill="#a3e635"/></g><g class="sx-float delay"><rect x="175" y="30" width="110" height="116" rx="15" fill="#fff" stroke="#e9e5f3"/><text x="187" y="47" font-size="10" font-weight="800" fill="#1e1b3a">Monthly report</text><g class="sx-bars"><rect x="187" y="92" width="14" height="34" rx="5" fill="url(#sxP)"/><rect x="207" y="76" width="14" height="50" rx="5" fill="url(#sxP)"/><rect x="227" y="84" width="14" height="42" rx="5" fill="url(#sxL)"/><rect x="247" y="63" width="14" height="63" rx="5" fill="url(#sxY)"/></g></g></svg></div><h3>Data Management &amp; Business Intelligence</h3><p class="sx-front">Organise business data and turn it into useful reports.</p><div class="sx-foot"><span>View details</span><span class="sx-go">↗</span></div></div>
+<div class="sx-card sx-w2" data-id="1" tabindex="0" role="button" aria-haspopup="dialog" style="--d:0"><span class="sx-spot"></span><div class="sx-meta"><span class="sx-num">01</span><span class="sx-cat">Search and visibility</span></div><div class="sx-art"><i class="sx-blob a"></i><i class="sx-blob b"></i><i class="sx-blob c"></i><svg viewBox="0 0 300 180" aria-hidden="true"><g class="sx-bars" fill="url(#sxP)"><rect x="58" y="100" width="24" height="50" rx="9"/><rect x="98" y="70" width="24" height="80" rx="9"/><rect x="138" y="86" width="24" height="64" rx="9" fill="url(#sxL)"/><rect x="178" y="48" width="24" height="102" rx="9"/><rect x="218" y="25" width="24" height="125" rx="9" fill="url(#sxY)"/></g><path class="sx-trend" d="M70 95L110 75 150 82 190 49 230 30" fill="none" stroke="#65a30d" stroke-width="4" stroke-linecap="round"/><circle class="sx-ping" cx="230" cy="30" r="8" fill="none" stroke="#a3e635" stroke-width="3"/><g class="sx-float"><rect x="28" y="15" width="118" height="27" rx="13" fill="#facc15"/><text x="87" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a">Search growth</text></g></svg></div><h3>AI-Powered Digital Growth &amp; Internet Presence</h3><p class="sx-front">Improve how customers discover your business across Google, local search and AI-powered search platforms.</p><div class="sx-foot"><span>View details</span><span class="sx-go">↗</span></div></div>
+<div class="sx-card sx-w2" data-id="2" tabindex="0" role="button" aria-haspopup="dialog" style="--d:1"><span class="sx-spot"></span><div class="sx-meta"><span class="sx-num">02</span><span class="sx-cat">Brand and campaigns</span></div><div class="sx-art"><i class="sx-blob a"></i><i class="sx-blob b"></i><i class="sx-blob c"></i><svg viewBox="0 0 300 180" aria-hidden="true"><g class="sx-float"><rect x="92" y="8" width="112" height="164" rx="22" fill="#1e1b3a"/><rect x="99" y="18" width="98" height="144" rx="16" fill="#fff"/><rect x="106" y="28" width="84" height="64" rx="12" fill="url(#sxP)"/><text x="114" y="45" font-size="10" font-weight="700" fill="#fff">Brand post</text><circle cx="170" cy="112" r="9" fill="url(#sxY)"/><rect x="106" y="122" width="54" height="6" rx="3" fill="#e7e2f5"/><rect x="106" y="135" width="40" height="6" rx="3" fill="#e7e2f5"/><rect x="106" y="146" width="84" height="12" rx="6" fill="url(#sxL)"/></g><g class="sx-float delay"><circle cx="250" cy="42" r="20" fill="url(#sxY)"/><text x="250" y="49" font-size="18" text-anchor="middle" fill="#1e1b3a">♥</text><rect x="12" y="60" width="76" height="55" rx="12" fill="#fff" stroke="#e9e5f3"/><rect x="23" y="75" width="54" height="6" rx="3" fill="#d8cff1"/><rect x="23" y="88" width="42" height="6" rx="3" fill="#d8cff1"/></g></svg></div><h3>Digital Marketing, Brand &amp; Content Growth</h3><p class="sx-front">Build a consistent brand presence through creative content, digital campaigns and audience-focused marketing.</p><div class="sx-foot"><span>View details</span><span class="sx-go">↗</span></div></div>
+<div class="sx-card sx-w2" data-id="3" tabindex="0" role="button" aria-haspopup="dialog" style="--d:2"><span class="sx-spot"></span><div class="sx-meta"><span class="sx-num">03</span><span class="sx-cat">Websites</span></div><div class="sx-art"><i class="sx-blob a"></i><i class="sx-blob b"></i><i class="sx-blob c"></i><svg viewBox="0 0 300 180" aria-hidden="true"><g class="sx-float"><rect x="35" y="22" width="230" height="140" rx="15" fill="#fff" stroke="#e9e5f3"/><circle cx="53" cy="36" r="4" fill="#ddd6f0"/><circle cx="65" cy="36" r="4" fill="#ddd6f0"/><circle cx="77" cy="36" r="4" fill="#facc15"/><rect x="90" y="30" width="120" height="12" rx="6" fill="#f4f2fb"/><rect x="49" y="49" width="202" height="66" rx="12" fill="#f1ebff"/><text x="65" y="69" font-size="11" font-weight="800" fill="#4c1d95">Your business, clearly</text><rect x="65" y="78" width="120" height="5" rx="2" fill="#b9a4fb"/><rect x="65" y="91" width="68" height="16" rx="8" fill="url(#sxY)"/><rect x="49" y="125" width="150" height="6" rx="3" fill="#ece9f5"/><rect x="49" y="137" width="110" height="6" rx="3" fill="#ece9f5"/></g><rect x="211" y="8" width="78" height="25" rx="12" fill="url(#sxL)"/><text x="250" y="25" text-anchor="middle" font-size="10" font-weight="700" fill="#1e1b3a">Mobile ready</text></svg></div><h3>Premium Website Development, Management &amp; Monitoring</h3><p class="sx-front">Build professional, responsive websites that communicate your business clearly and turn visitor interest into enquiries.</p><div class="sx-foot"><span>View details</span><span class="sx-go">↗</span></div></div>
+<div class="sx-card sx-w3" data-id="4" tabindex="0" role="button" aria-haspopup="dialog" style="--d:3"><span class="sx-spot"></span><div class="sx-meta"><span class="sx-num">04</span><span class="sx-cat">Automation and AI</span></div><div class="sx-art"><i class="sx-blob a"></i><i class="sx-blob b"></i><i class="sx-blob c"></i><svg viewBox="0 0 300 180" aria-hidden="true"><path d="M60 90Q105 30 150 44T240 90M60 90Q96 150 150 140T240 90" fill="none" stroke="#b9a4fb" stroke-width="2" stroke-dasharray="4 6"><animate attributeName="stroke-dashoffset" from="0" to="-20" dur="1.4s" repeatCount="indefinite"/></path><g class="sx-float"><circle cx="60" cy="90" r="24" fill="url(#sxP)"/><circle cx="150" cy="44" r="26" fill="url(#sxY)"/><circle cx="240" cy="90" r="24" fill="url(#sxL)"/><circle cx="150" cy="140" r="22" fill="#1e1b3a"/><circle cx="150" cy="140" r="5" fill="#a3e635"/></g><g font-size="10" font-weight="700" fill="#1e1b3a" text-anchor="middle"><text x="60" y="128">Enquiry</text><text x="150" y="12">AI assistant</text><text x="240" y="128">Reply sent</text><text x="150" y="174">Team approval</text></g><circle r="5" fill="#facc15"><animateMotion dur="3.6s" repeatCount="indefinite" path="M60 90Q105 30 150 44Q195 30 240 90"/></circle></svg></div><h3>AI Automation &amp; Intelligent Systems</h3><p class="sx-front">Connect business tools, simplify repetitive tasks and introduce practical AI systems for customer and team workflows.</p><div class="sx-foot"><span>View details</span><span class="sx-go">↗</span></div></div>
+<div class="sx-card sx-w3" data-id="5" tabindex="0" role="button" aria-haspopup="dialog" style="--d:4"><span class="sx-spot"></span><div class="sx-meta"><span class="sx-num">05</span><span class="sx-cat">Data and reporting</span></div><div class="sx-art"><i class="sx-blob a"></i><i class="sx-blob b"></i><i class="sx-blob c"></i><svg viewBox="0 0 300 180" aria-hidden="true"><g class="sx-float"><ellipse cx="85" cy="58" rx="34" ry="11" fill="#a98bff"/><path d="M51 58v60q34 22 68 0V58" fill="url(#sxP)"/><ellipse cx="85" cy="118" rx="34" ry="11" fill="#6d28d9"/><ellipse cx="132" cy="90" rx="28" ry="9" fill="#d9f99d"/><path d="M104 90v42q28 18 56 0V90" fill="url(#sxL)"/><ellipse cx="132" cy="132" rx="28" ry="9" fill="#a3e635"/></g><g class="sx-float delay"><rect x="175" y="30" width="110" height="116" rx="15" fill="#fff" stroke="#e9e5f3"/><text x="187" y="47" font-size="10" font-weight="800" fill="#1e1b3a">Monthly report</text><g class="sx-bars"><rect x="187" y="92" width="14" height="34" rx="5" fill="url(#sxP)"/><rect x="207" y="76" width="14" height="50" rx="5" fill="url(#sxP)"/><rect x="227" y="84" width="14" height="42" rx="5" fill="url(#sxL)"/><rect x="247" y="63" width="14" height="63" rx="5" fill="url(#sxY)"/></g></g></svg></div><h3>Data Management &amp; Business Intelligence</h3><p class="sx-front">Organise business information, improve data workflows and transform structured records into useful reports and insights.</p><div class="sx-foot"><span>View details</span><span class="sx-go">↗</span></div></div>
 </div>
 <div class="sx-bottom"><p><b>Ready to start with one division?</b> We define the right scope based on your goals.</p><a class="sx-cta" href="#contact">Book a consultation&nbsp; ↗</a></div>
 </div>
@@ -457,11 +569,11 @@ dialog.amm-service-dialog[open]{position:fixed!important;inset:0!important;margi
 <script>
 (()=>{const root=document.getElementById('amm-services-exact');if(!root||root.dataset.ready)return;root.dataset.ready='1';
 const D={
-1:{title:'AI-Powered Digital Growth & Internet Presence',front:'Help customers find your business on Google and AI search.',work:['Technical SEO and website health','Keyword research and search intent analysis','On-page SEO and service-page improvements','Google Business Profile optimisation','Local search visibility','AI Search Visibility and content readiness','Google Search Console performance monitoring'],deliv:['SEO audit and improvement plan','Technical and on-page SEO updates','Keyword and page-targeting recommendations','Google Business Profile improvements','Search performance reports'],focus:[['Google SEO & AI Search Visibility','/services/google-seo-ai-search-visibility.html']]},
-2:{title:'Digital Marketing, Brand & Content Growth',front:'Create content and campaigns that keep your brand visible.',work:['Digital advertising strategy','Campaign planning and setup','Social media content creation','Brand graphics and promotional designs','Creative advertising assets','Content calendars and publishing support','Campaign performance analysis'],deliv:['Campaign strategy','Approved advertising creatives','Social media content packs','Captions and publishing plans','Campaign performance summaries'],focus:[['Digital Advertising','/services/digital-advertising.html'],['Creative Design & Digital Content','/services/creative-design-digital-content.html']]},
-3:{title:'Premium Website Development, Management & Monitoring',front:'Build clear, mobile-friendly websites that generate enquiries.',work:['Custom website development','Website redesign and improvements','Mobile and tablet responsiveness','Business and service pages','Contact forms and WhatsApp integration','Technical SEO foundations','Website analytics and monitoring','Ongoing maintenance and support'],deliv:['Developed website or agreed improvements','Responsive website pages','Working enquiry forms and integrations','Technical and usability checks','Website handover and support documentation'],focus:[['Website Development & Improvement','/services/website-development-improvement.html']]},
-4:{title:'AI Automation & Intelligent Systems',front:'Connect tools, automate routine work and support customers with AI.',work:['Business workflow automation','App and platform integrations','AI-powered customer support','AI chatbots and intelligent agents','Automated notifications and reporting','AI-assisted information processing','Human approval and monitoring workflows'],deliv:['Workflow analysis and automation plan','Configured automation systems','Chatbot or intelligent assistant setup','Connected applications and integrations','Testing and documentation','Optional ongoing monitoring'],focus:[['AI Automation','/services/ai-automation-business-everyday-work.html'],['AI Chatbots & Intelligent Agents','/services/ai-chatbots-customer-support.html']]},
-5:{title:'Data Management & Business Intelligence',front:'Organise business data and turn it into useful reports.',work:['Data entry and spreadsheet management','Data cleaning and standardisation','Record organisation','Business data processing','Reporting and data summaries','Dashboard development','Data quality checks','Business intelligence support'],deliv:['Clean and structured datasets','Organised spreadsheets and templates','Business reports','Dashboard views','Data-quality documentation','Final handover files'],focus:[['Data Management & Data Entry','/services/data-management-data-entry.html']]}};
+1:{title:'AI-Powered Digital Growth & Internet Presence',front:'Improve how customers discover your business across Google, local search and AI-powered search platforms.',work:['Technical SEO and website health','Keyword research and search intent analysis','On-page SEO and service-page improvements','Google Business Profile optimisation','Local search visibility','AI Search Visibility and content readiness','Google Search Console performance monitoring'],deliv:['SEO audit and improvement plan','Technical and on-page SEO updates','Keyword and page-targeting recommendations','Google Business Profile improvements','Search performance reports'],focus:[['Google SEO & AI Search Visibility','/services/google-seo-ai-search-visibility.html']]},
+2:{title:'Digital Marketing, Brand & Content Growth',front:'Build a consistent brand presence through creative content, digital campaigns and audience-focused marketing.',work:['Digital advertising strategy','Campaign planning and setup','Social media content creation','Brand graphics and promotional designs','Creative advertising assets','Content calendars and publishing support','Campaign performance analysis'],deliv:['Campaign strategy','Approved advertising creatives','Social media content packs','Captions and publishing plans','Campaign performance summaries'],focus:[['Digital Advertising','/services/digital-advertising.html'],['Creative Design & Digital Content','/services/creative-design-digital-content.html']]},
+3:{title:'Premium Website Development, Management & Monitoring',front:'Build professional, responsive websites that communicate your business clearly and turn visitor interest into enquiries.',work:['Custom website development','Website redesign and improvements','Mobile and tablet responsiveness','Business and service pages','Contact forms and WhatsApp integration','Technical SEO foundations','Website analytics and monitoring','Ongoing maintenance and support'],deliv:['Developed website or agreed improvements','Responsive website pages','Working enquiry forms and integrations','Technical and usability checks','Website handover and support documentation'],focus:[['Website Development & Improvement','/services/website-development-improvement.html']]},
+4:{title:'AI Automation & Intelligent Systems',front:'Connect business tools, simplify repetitive tasks and introduce practical AI systems for customer and team workflows.',work:['Business workflow automation','App and platform integrations','AI-powered customer support','AI chatbots and intelligent agents','Automated notifications and reporting','AI-assisted information processing','Human approval and monitoring workflows'],deliv:['Workflow analysis and automation plan','Configured automation systems','Chatbot or intelligent assistant setup','Connected applications and integrations','Testing and documentation','Optional ongoing monitoring'],focus:[['AI Automation','/services/ai-automation-business-everyday-work.html'],['AI Chatbots & Intelligent Agents','/services/ai-chatbots-customer-support.html']]},
+5:{title:'Data Management & Business Intelligence',front:'Organise business information, improve data workflows and transform structured records into useful reports and insights.',work:['Data entry and spreadsheet management','Data cleaning and standardisation','Record organisation','Business data processing','Reporting and data summaries','Dashboard development','Data quality checks','Business intelligence support'],deliv:['Clean and structured datasets','Organised spreadsheets and templates','Business reports','Dashboard views','Data-quality documentation','Final handover files'],focus:[['Data Management & Data Entry','/services/data-management-data-entry.html']]}};
 const dialog=root.querySelector('dialog'),body=root.querySelector('#amm-sx-dialog-body'),art=root.querySelector('#amm-sx-dialog-art');let last=null;
 const scene=(id)=>root.querySelector('.sx-card[data-id="'+id+'"] .sx-art').innerHTML;
 function open(card){last=card;const d=D[card.dataset.id];art.innerHTML=scene(card.dataset.id);body.innerHTML='<span class="sx-num">'+String(card.dataset.id).padStart(2,'0')+' / 05</span><h3 id="amm-sx-dialog-title">'+d.title+'</h3><p class="sx-front">'+d.front+'</p><div class="sx-cols"><div><p class="sx-label">What we can work on</p><ul class="sx-list">'+d.work.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div><p class="sx-label">Typical deliverables</p><ul class="sx-list">'+d.deliv.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div><div class="sx-winfoot"><span class="sx-label">Focused services</span>'+d.focus.map(x=>'<a class="sx-btn" href="'+x[1]+'">'+x[0]+' ↗</a>').join('')+'<a class="sx-btn solid" href="#contact">Book a consultation ↗</a></div>';dialog.showModal();root.querySelector('.sx-close').focus()}
@@ -539,13 +651,13 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
     <div class="amm-process-heading">
       <span class="amm-process-eyebrow">HOW WE WORK</span>
       <h2>From Idea to <span class="v">Impact</span></h2>
-      <p>Clear scope. Agreed deliverables. Regular updates.</p>
+      <p>A practical process with clear scope, agreed deliverables and regular communication.</p>
     </div>
     <ol class="amm-process-list">
-      <li class="amm-process-step"><span class="amm-process-number">01</span><div><h3>Discover</h3><p>We understand your business and goals.</p></div></li>
-      <li class="amm-process-step"><span class="amm-process-number">02</span><div><h3>Design</h3><p>We agree on the plan and deliverables.</p></div></li>
-      <li class="amm-process-step"><span class="amm-process-number">03</span><div><h3>Build</h3><p>We build and test the solution.</p></div></li>
-      <li class="amm-process-step"><span class="amm-process-number">04</span><div><h3>Support</h3><p>We hand over the work and agreed support.</p></div></li>
+      <li class="amm-process-step"><span class="amm-process-number">01</span><div><h3>Discover</h3><p>We learn about your business, audience and the outcome you need.</p></div></li>
+      <li class="amm-process-step"><span class="amm-process-number">02</span><div><h3>Design</h3><p>We define the scope, approach and deliverables before work begins.</p></div></li>
+      <li class="amm-process-step"><span class="amm-process-number">03</span><div><h3>Build</h3><p>We build, configure and test the agreed solution.</p></div></li>
+      <li class="amm-process-step"><span class="amm-process-number">04</span><div><h3>Support</h3><p>We hand over the work and provide the support agreed for your project.</p></div></li>
     </ol>
   </div>
 </section>
@@ -559,24 +671,24 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
     <div class="amm-client-showcase-head" style="margin-bottom:25px">
       <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:#8a6a00">OUR CLIENTS</p>
       <h2 style="margin:0;color:#191b35">Work Delivered for Businesses</h2>
-      <p class="mt-3" style="max-width:600px;color:var(--muted);line-height:1.7">A selection of completed client projects.</p>
+      <p class="mt-3" style="max-width:600px;color:var(--muted);line-height:1.7">Selected examples of work completed by AMM Data Solutions, with each project described by the service delivered.</p>
     </div>
     <div class="amm-client-track-viewport" aria-label="Completed client projects">
       <div class="amm-client-track">
         <article class="amm-client-preview-card">
           <span class="amm-client-preview-label">DATA MANAGEMENT</span>
           <h3>Meer Agency</h3>
-          <p>Data handling for 100+ records.</p>
+          <p>Data management and handling for a dataset covering 100+ people.</p>
         </article>
         <article class="amm-client-preview-card">
           <span class="amm-client-preview-label">WEBSITE DEVELOPMENT</span>
           <h3>Abbas Fireworks</h3>
-          <p>Website and online presence for an event services business.</p>
+          <p>Website development and online presence for an event-celebration services business.</p>
         </article>
         <article class="amm-client-preview-card">
           <span class="amm-client-preview-label">WEBSITE DEVELOPMENT</span>
           <h3>Shaheen Valet</h3>
-          <p>Website development and management.</p>
+          <p>Website development and ongoing management.</p>
         </article>
       </div>
     </div>
@@ -667,8 +779,8 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 <section id="contact" style="padding-top:0"><div class="wrap grid md:grid-cols-2 gap-8">
 <div class="flex flex-col items-start">
 <h2>Let’s Start a Conversation</h2>
-<p class="mt-3 max-w-md" style="color:#111111">Tell us what your business needs. We’ll review your brief and reply with clear next steps. Before work begins, we clarify the scope, deliverables, timeline and pricing.</p>
-<p class="mt-3 max-w-md text-sm leading-relaxed" style="color:#111111">Your project may include a website, search, marketing, content or automation.</p>
+<p class="mt-3 max-w-md" style="color:#111111">Tell us about your business, what you want to improve and what you want the result to look like. We’ll review your requirements and respond with practical next steps. Before work begins, we clarify the scope, deliverables, timeline and pricing.</p>
+<p class="mt-3 max-w-md text-sm leading-relaxed" style="color:#111111">Depending on the brief, the work may involve a new website, improvements to an existing site, search visibility, digital campaigns, creative content or connected workflows.</p>
 <details id="contact-email-details" class="mt-5">
 <summary class="btn btn-l cursor-pointer list-none">Show email address <span aria-hidden="true">↗</span></summary>
 <div class="card mt-3 p-4">
@@ -753,7 +865,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 </style>
 
 
-<script src="/assets/homepage.js?v=restore-previous-hero-20261220-1" defer></script>
+<script src="/assets/homepage.js?v=hero-typewriter-20261114-2" defer></script>
 <script src="/assets/service-divisions.js?v=1" defer></script>
 
 <!-- Remove only the floating Ask AMM launcher/widget; service content remains untouched. -->
