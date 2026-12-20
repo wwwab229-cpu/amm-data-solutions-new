@@ -5,8 +5,8 @@
  const cursor=document.getElementById('hero-cursor');
  const subtitle=document.getElementById('hero-subtitle-text');
  if(!title||!box||!cursor||!subtitle)return;
- const heading='What If Work Could Do Itself?';
- const supporting='We use AI, automation and connected tools to reduce repetitive work, improve efficiency and build smarter, more cost-aware ways to get things done.';
+ const heading="Tell Us About Your Business. We'll Build Its Digital Future.";
+ const supporting="You focus on running your business. AMM Data Solutions helps you establish, develop and manage its online presence. From your business website and Google visibility to digital marketing, content and AI-powered systems, we help identify and implement the solutions your business needs. You don't need to know the technology. Just tell us about your business.";
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  title.style.visibility='visible';
  subtitle.style.visibility='visible';
