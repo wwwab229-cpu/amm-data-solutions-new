@@ -1,0 +1,44 @@
+/* About section refinement: restrained layout, readable copy and correctly sized founder portrait. */
+.amm-about{padding:clamp(54px,6.5vw,82px) 0!important;background:#f7f7f5!important}
+.amm-about__container{width:min(1120px,calc(100% - 40px))!important;margin:0 auto!important}
+.amm-about__header{max-width:800px!important;margin:0 auto 34px!important;text-align:center!important}
+.amm-about__eyebrow{font-size:11px!important;letter-spacing:.12em!important;line-height:1.6!important}
+.amm-about__title{font-size:clamp(2rem,4vw,3rem)!important;line-height:1.1!important}
+.amm-about__intro{max-width:740px!important;margin:16px auto 0!important;font-size:clamp(.96rem,1.25vw,1.06rem)!important;line-height:1.72!important;color:#626262!important}
+.amm-about__grid{gap:16px!important}
+.amm-about .amm-card{padding:clamp(21px,2.7vw,28px)!important;border-radius:18px!important}
+.amm-about .amm-card__icon{width:34px!important;height:34px!important;margin-bottom:15px!important;border-radius:9px!important}
+.amm-about .amm-card h3{margin-bottom:9px!important;font-size:clamp(1.06rem,1.5vw,1.2rem)!important;line-height:1.3!important}
+.amm-about .amm-card p,.amm-about .amm-principles li{font-size:.91rem!important;line-height:1.68!important}
+.amm-about .amm-principles{gap:9px!important}
+.amm-about .amm-founder{
+ display:flex!important;align-items:center!important;gap:17px!important;
+ max-width:850px!important;margin:22px auto 0!important;padding:19px 22px!important;
+ border-radius:18px!important;background:#171717!important;border:1px solid #292929!important;
+}
+.amm-about .amm-founder__avatar{
+ display:block!important;flex:0 0 64px!important;width:64px!important;height:64px!important;
+ overflow:hidden!important;border-radius:50%!important;background:#333!important;
+}
+.amm-about .amm-founder__avatar img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important}
+.amm-about .amm-founder__details{min-width:0!important}
+.amm-about .amm-founder__label{margin:0 0 3px!important;color:#e7c84d!important;font-size:.68rem!important;letter-spacing:.11em!important}
+.amm-about .amm-founder__name{margin:0!important;color:#fff!important;font-size:1.08rem!important;line-height:1.35!important}
+.amm-about .amm-founder__text{margin:6px 0 0!important;color:#e1e1e1!important;font-size:.86rem!important;line-height:1.65!important}
+@media(max-width:640px){
+ .amm-about{padding:43px 0!important}
+ .amm-about__container{width:calc(100% - 36px)!important}
+ .amm-about__header{margin:0 0 24px!important;text-align:left!important}
+ .amm-about__eyebrow{font-size:9px!important;letter-spacing:.09em!important}
+ .amm-about__title{font-size:clamp(1.8rem,7.7vw,2.35rem)!important}
+ .amm-about__intro{margin-top:12px!important;font-size:.92rem!important;line-height:1.68!important}
+ .amm-about__grid{grid-template-columns:minmax(0,1fr)!important;gap:11px!important}
+ .amm-about .amm-card,.amm-about .amm-card--wide{grid-column:auto!important;padding:19px!important;border-radius:15px!important}
+ .amm-about .amm-card__icon{margin-bottom:12px!important}
+ .amm-about .amm-card p,.amm-about .amm-principles li{font-size:.88rem!important;line-height:1.62!important}
+ .amm-about .amm-founder{align-items:flex-start!important;gap:12px!important;margin-top:15px!important;padding:17px 15px!important;border-radius:15px!important}
+ .amm-about .amm-founder__avatar{flex-basis:52px!important;width:52px!important;height:52px!important}
+ .amm-about .amm-founder__name{font-size:1rem!important}
+ .amm-about .amm-founder__text{font-size:.82rem!important;line-height:1.58!important}
+}
+@media(prefers-reduced-motion:reduce){.amm-about .amm-card{transition:none!important}}
