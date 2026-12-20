@@ -5,8 +5,8 @@
  const cursor=document.getElementById('hero-cursor');
  const subtitle=document.getElementById('hero-subtitle-text');
  if(!title||!box||!cursor||!subtitle)return;
- const heading="Tell Us About Your Business. We'll Build Its Digital Future.";
- const supporting="You focus on running your business. AMM Data Solutions helps you establish, develop and manage its online presence. From your business website and Google visibility to digital marketing, content and AI-powered systems, we help identify and implement the solutions your business needs. You don't need to know the technology. Just tell us about your business.";
+ const heading="We Build Your Business Online.";
+ const supporting="Tell Us About Your Business. We'll Build Its Digital Future.";
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  title.style.visibility='visible';
  subtitle.style.visibility='visible';
