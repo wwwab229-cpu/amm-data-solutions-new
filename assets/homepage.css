@@ -1464,3 +1464,5 @@ html.js .amm-about .reveal.in{opacity:1;transform:none}
  .amm-about__founder-portrait{justify-self:start;width:min(100%,360px)}
 }
 @media(prefers-reduced-motion:reduce){html.js .amm-about .reveal{transition:none;opacity:1;transform:none}}
+
+/* About section production deployment refresh — visual rules unchanged. */
