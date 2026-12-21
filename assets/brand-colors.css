@@ -1,6 +1,6 @@
-/* AMM approved palette (site-wide): yellow/black/white base; purple for links and eyebrows; lime on dark only. Hero untouched. */
-html body .btn:not(.btn-l):not(.secondary):not(.hero *),html body .btn-p,html body .amm-service-cta,html body a.btn:not(.btn-l):not(.secondary):not(.hero *){background:#FFD83D!important;color:#111111!important;border-color:transparent!important;box-shadow:none!important}
-html body .btn:not(.btn-l):not(.secondary):not(.hero *):hover,html body .btn-p:hover,html body .amm-service-cta:hover,html body a.btn:not(.btn-l):not(.secondary):not(.hero *):hover{background:#111111!important;color:#FFD83D!important}
+/* AMM approved palette (site-wide): yellow/black/white base; purple for links and eyebrows; lime on dark only. Homepage hero box untouched. */
+html body .btn:not(.btn-l):not(.secondary):not(.hero.grain *),html body .btn-p,html body .amm-service-cta,html body a.btn:not(.btn-l):not(.secondary):not(.hero.grain *){background:#FFD83D!important;color:#111111!important;border-color:transparent!important;box-shadow:none!important}
+html body .btn:not(.btn-l):not(.secondary):not(.hero.grain *):hover,html body .btn-p:hover,html body .amm-service-cta:hover,html body a.btn:not(.btn-l):not(.secondary):not(.hero.grain *):hover{background:#111111!important;color:#FFD83D!important}
 html body .count-pill{background:#ffffff;color:#111111;border:1px solid #111111}
 html body .count-pill strong{color:#5B2EE8}
 html body .top a.back{background:#ffffff;color:#111111;border:1px solid #111111}
