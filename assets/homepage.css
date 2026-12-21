@@ -1794,30 +1794,35 @@ html.js .amm-about--experience .reveal.in{opacity:1;transform:none}
   }
 }
 
-/* AMM About - light clean finish matching the site (white, ink, AMM yellow highlight) */
-.amm-about.amm-about--experience{--amm-gold:#d5b43f;--amm-gold-soft:#8b6b09;--amm-ink:#fbfaf6;--amm-paper:#171717;background:#fbfaf6;color:#171717}
-.amm-about--experience .amm-about__compact-panel{background:#ffffff;border:1px solid #deded8;border-radius:14px;box-shadow:0 18px 48px rgba(23,23,23,.07),inset 0 1px 0 #ffffff}
-.amm-about--experience .amm-about__compact-panel:before{border-color:rgba(213,180,63,.22)}
-.amm-about--experience .amm-about__eyebrow{color:#8b6b09}
-.amm-about--experience .amm-about__eyebrow:before,.amm-about--experience .amm-about__eyebrow:after{background:#d5b43f}
-.amm-about--experience .amm-about__compact-story .amm-about__title{color:#171717}
-.amm-about--experience .amm-about__compact-story .amm-about__title em{font-style:normal;color:#111111;background:#FFD83D;padding:.04em .14em .08em;border-radius:.08em;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:0 .08em 0 #e8b91b}
-.amm-about--experience .amm-about__compact-intro{color:#555555}
-.amm-about--experience .amm-about__compact-points article{border-top-color:#deded8}
-.amm-about--experience .amm-about__compact-points article>b{color:#a17c08}
-.amm-about--experience .amm-about__compact-points article strong{color:#171717}
-.amm-about--experience .amm-about__compact-points article span{color:#555555}
-.amm-about--experience .amm-about__compact-profile{border:1px solid #f2dc79;background:#fffdf3;border-radius:8px}
-.amm-about--experience .amm-about__compact-profile-head{border-bottom-color:#eadfb0}
-.amm-about--experience .amm-about__compact-profile-head span{color:#8b6b09}
-.amm-about--experience .amm-about__compact-profile-head b{color:#777777}
-.amm-about--experience .amm-about__compact-profile-row{border-bottom-color:#eadfb0}
-.amm-about--experience .amm-about__compact-profile-row small,.amm-about--experience .amm-about__compact-founder small{color:#8b6b09}
-.amm-about--experience .amm-about__compact-profile-row strong,.amm-about--experience .amm-about__compact-founder strong{color:#171717}
-.amm-about--experience .amm-about__compact-founder span{color:#666666}
-.amm-about--experience .amm-about__compact-founder img{border:2px solid #e8c544;border-radius:6px}
-.amm-about--experience .amm-about__compact-capabilities{border-top-color:#eadfb0}
-.amm-about--experience .amm-about__compact-cap-title span{color:#8b6b09}
-.amm-about--experience .amm-about__compact-cap-title strong{color:#171717}
-.amm-about--experience .amm-about__compact-cap-list span{color:#333333;border:1px solid #e6d28a;background:#fffcec;border-radius:4px}
-.amm-about--experience .amm-about__compact-cap-list span:hover{background:#fff4c2}
+/* AMM About - matches the full site design system (purple/navy/lime, white cards, Manrope headings) */
+.amm-about.amm-about--experience{background:#FAFAFF;color:#1e1b3a;--amm-gold:#facc15;--amm-gold-soft:#5B2EE8}
+.amm-about.amm-about--experience .amm-about__container{width:min(1160px,calc(100% - 48px))}
+.amm-about.amm-about--experience .amm-about__compact-panel{background:#ffffff;border:1px solid #e9e5f3;border-radius:28px;padding:clamp(28px,4.2vw,56px);box-shadow:0 1px 2px #14172b0d,0 12px 32px -12px #14172b26}
+.amm-about.amm-about--experience .amm-about__compact-panel:before{border-color:#f1edfb}
+.amm-about.amm-about--experience .amm-about__eyebrow{color:#5B2EE8;font-size:12px;font-weight:700;letter-spacing:.14em;margin-bottom:18px}
+.amm-about.amm-about--experience .amm-about__eyebrow:before{content:"";width:26px;height:3px;border-radius:3px;background:linear-gradient(90deg,#facc15,#D6F25B)}
+.amm-about.amm-about--experience .amm-about__eyebrow:after{display:none}
+.amm-about.amm-about--experience .amm-about__compact-story .amm-about__title{color:#1e1b3a;font-size:clamp(2.2rem,4.4vw,3.8rem);line-height:1.04;letter-spacing:-.035em}
+.amm-about.amm-about--experience .amm-about__compact-story .amm-about__title em{font-style:normal;background:linear-gradient(90deg,#5B2EE8,#8b5cf6 55%,#65a30d);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0;border-radius:0;box-shadow:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.amm-about.amm-about--experience .amm-about__compact-intro{color:#585D78;font-size:clamp(.98rem,1.2vw,1.06rem);line-height:1.7;margin:18px 0 26px}
+.amm-about.amm-about--experience .amm-about__compact-points{gap:0}
+.amm-about.amm-about--experience .amm-about__compact-points article{border-top:1px solid #e9e5f3;padding:16px 0;grid-template-columns:44px minmax(0,1fr)}
+.amm-about.amm-about--experience .amm-about__compact-points article:last-child{border-bottom:1px solid #e9e5f3}
+.amm-about.amm-about--experience .amm-about__compact-points article>b{color:#5B2EE8;font-size:.8rem;font-weight:800;letter-spacing:.04em;padding-top:3px}
+.amm-about.amm-about--experience .amm-about__compact-points article strong{color:#1e1b3a;font-family:"Manrope","DM Sans",sans-serif;font-size:1rem;font-weight:700;letter-spacing:-.01em}
+.amm-about.amm-about--experience .amm-about__compact-points article span{color:#585D78;font-size:.9rem;line-height:1.6}
+.amm-about.amm-about--experience .amm-about__compact-profile{background:#14172B;border:1px solid #14172B;border-radius:22px;padding:24px;box-shadow:0 22px 44px -22px rgba(20,23,43,.55)}
+.amm-about.amm-about--experience .amm-about__compact-profile-head{border-bottom:1px solid rgba(255,255,255,.14)}
+.amm-about.amm-about--experience .amm-about__compact-profile-head span{color:#D6F25B}
+.amm-about.amm-about--experience .amm-about__compact-profile-head b{color:#a9adc4}
+.amm-about.amm-about--experience .amm-about__compact-profile-row{border-bottom:1px solid rgba(255,255,255,.1)}
+.amm-about.amm-about--experience .amm-about__compact-profile-row small,.amm-about.amm-about--experience .amm-about__compact-founder small{color:#BFD9FF}
+.amm-about.amm-about--experience .amm-about__compact-profile-row strong,.amm-about.amm-about--experience .amm-about__compact-founder strong{color:#ffffff;font-family:"Manrope","DM Sans",sans-serif}
+.amm-about.amm-about--experience .amm-about__compact-founder span{color:#c7cbe0}
+.amm-about.amm-about--experience .amm-about__compact-founder img{border:2px solid #D6F25B;border-radius:14px}
+.amm-about.amm-about--experience .amm-about__compact-capabilities{border-top:1px solid #e9e5f3}
+.amm-about.amm-about--experience .amm-about__compact-cap-title span{color:#5B2EE8}
+.amm-about.amm-about--experience .amm-about__compact-cap-title strong{color:#1e1b3a;font-family:"Manrope","DM Sans",sans-serif;font-size:1.02rem}
+.amm-about.amm-about--experience .amm-about__compact-cap-list span{color:#3b3762;background:#f6f2ff;border:1px solid #e0d6fb;border-radius:999px;padding:9px 14px;font-size:.76rem;font-weight:600}
+.amm-about.amm-about--experience .amm-about__compact-cap-list span:hover{border-color:#c4b5fd;background:#efe9ff}
+@media(max-width:700px){.amm-about.amm-about--experience .amm-about__compact-panel{border-radius:22px;padding:24px 20px}.amm-about.amm-about--experience .amm-about__compact-profile{border-radius:18px}}
