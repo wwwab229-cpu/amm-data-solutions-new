@@ -1913,6 +1913,6 @@ html.js .amm-about--experience .reveal.in{opacity:1;transform:none}
 .amm-client-showcase .amm-clients-all{background:#FFD83D;color:#111111}
 .amm-client-showcase .amm-clients-all:hover{background:#111111;color:#FFD83D}
 
-/* approved color correction - text on yellow CTA must be black (higher specificity) */
-html body #amm-services-exact a.sx-cta,html body #amm-services-exact a.sx-cta *{color:#111111!important}
-html body #amm-services-exact a.sx-cta:hover,html body #amm-services-exact a.sx-cta:hover *{color:#FFD83D!important}
+/* approved color correction - dialog consultation link: yellow with black text */
+html body dialog#amm-sx-dialog a.sx-cta,html body #amm-sx-dialog a.sx-cta{background:#FFD83D!important;color:#111111!important;border-color:#111111!important}
+html body dialog#amm-sx-dialog a.sx-cta:hover,html body #amm-sx-dialog a.sx-cta:hover{background:#111111!important;color:#FFD83D!important}
