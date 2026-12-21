@@ -1826,3 +1826,28 @@ html.js .amm-about--experience .reveal.in{opacity:1;transform:none}
 .amm-about.amm-about--experience .amm-about__compact-cap-list span{color:#3b3762;background:#f6f2ff;border:1px solid #e0d6fb;border-radius:999px;padding:9px 14px;font-size:.76rem;font-weight:600}
 .amm-about.amm-about--experience .amm-about__compact-cap-list span:hover{border-color:#c4b5fd;background:#efe9ff}
 @media(max-width:700px){.amm-about.amm-about--experience .amm-about__compact-panel{border-radius:22px;padding:24px 20px}.amm-about.amm-about--experience .amm-about__compact-profile{border-radius:18px}}
+
+/* AMM About - compact, flat, professional polish (no shadows/borders on panel, points in a grid) */
+.amm-about.amm-about--experience{padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(40px,5vw,64px)}
+.amm-about.amm-about--experience .amm-about__compact-panel{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0}
+.amm-about.amm-about--experience .amm-about__compact-panel:before,.amm-about.amm-about--experience .amm-about__compact-panel:after{display:none;content:none}
+.amm-about.amm-about--experience .amm-about__compact-main{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(28px,4vw,56px);align-items:start}
+.amm-about.amm-about--experience .amm-about__compact-story{max-width:none}
+.amm-about.amm-about--experience .amm-about__compact-story .amm-about__title{font-size:clamp(2rem,3.6vw,3rem);line-height:1.08}
+.amm-about.amm-about--experience .amm-about__compact-intro{margin:14px 0 22px;max-width:560px}
+.amm-about.amm-about--experience .amm-about__compact-points{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.amm-about.amm-about--experience .amm-about__compact-points article{border:0;padding:0;grid-template-columns:1fr;gap:6px}
+.amm-about.amm-about--experience .amm-about__compact-points article:last-child{border:0}
+.amm-about.amm-about--experience .amm-about__compact-points article>b{padding-top:0}
+.amm-about.amm-about--experience .amm-about__compact-points article strong{font-size:.95rem}
+.amm-about.amm-about--experience .amm-about__compact-points article span{font-size:.86rem;line-height:1.55}
+.amm-about.amm-about--experience .amm-about__compact-profile{box-shadow:none;border:0;border-radius:18px;padding:20px 22px}
+.amm-about.amm-about--experience .amm-about__compact-profile-head{padding-bottom:12px}
+.amm-about.amm-about--experience .amm-about__compact-profile-row{padding:10px 0}
+.amm-about.amm-about--experience .amm-about__compact-founder{padding-top:12px}
+.amm-about.amm-about--experience .amm-about__compact-founder img{width:52px;height:62px;flex:0 0 52px}
+.amm-about.amm-about--experience .amm-about__compact-capabilities{border:0;margin-top:22px;padding-top:0;grid-template-columns:minmax(160px,.6fr) minmax(0,1.6fr);gap:18px}
+.amm-about.amm-about--experience .amm-about__compact-cap-list{gap:8px}
+.amm-about.amm-about--experience .amm-about__compact-cap-list span{box-shadow:none;border:0;background:#f1ecff;padding:7px 12px}
+@media(max-width:900px){.amm-about.amm-about--experience .amm-about__compact-main{grid-template-columns:1fr;gap:26px}.amm-about.amm-about--experience .amm-about__compact-capabilities{grid-template-columns:1fr;gap:12px}}
+@media(max-width:640px){.amm-about.amm-about--experience{padding-top:36px;padding-bottom:36px}.amm-about.amm-about--experience .amm-about__compact-points{grid-template-columns:1fr;gap:16px}.amm-about.amm-about--experience .amm-about__compact-story .amm-about__title{font-size:clamp(1.85rem,8vw,2.4rem)}.amm-about.amm-about--experience .amm-about__compact-profile{padding:18px}}
