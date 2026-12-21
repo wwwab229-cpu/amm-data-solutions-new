@@ -1894,3 +1894,21 @@ html.js .amm-about--experience .reveal.in{opacity:1;transform:none}
 .amm-client-showcase .amm-clients-more{margin-top:22px;text-align:center}
 .amm-client-showcase .amm-clients-all{display:inline-flex;align-items:center;padding:12px 22px;border-radius:999px;background:#5B2EE8;color:#fff;font-size:.9rem;font-weight:700;text-decoration:none;transition:background .25s}
 .amm-client-showcase .amm-clients-all:hover{background:#111111;color:#fff}
+
+/* AMM approved color correction: yellow/black/white base; purple for links and eyebrows; lime on dark only */
+.btn-p,.amm-service-cta,.btn:not(.btn-l):not(.secondary):not(.hero *){background:#FFD83D!important;color:#111111!important;box-shadow:none!important}
+.btn-p:hover,.amm-service-cta:hover,.btn:not(.btn-l):not(.secondary):not(.hero *):hover{background:#111111!important;color:#FFD83D!important}
+.feedback-pill[aria-pressed="true"]{background:#FFD83D;border-color:#111111;color:#111111}
+.feedback-pill:hover{border-color:#111111}
+#amm-services-exact .sx-cta{background:#FFD83D;color:#111111!important}
+#amm-services-exact .sx-cta:hover{background:#111111;color:#FFD83D!important}
+#amm-services-exact .sx-card:hover .sx-go{background:#FFD83D;color:#111111}
+#amm-services-exact .sx-head h2 em,.amm-about.amm-about--experience .amm-about__compact-story .amm-about__title em{font-style:normal;background:#FFD83D;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#111111;color:#111111;padding:0 .12em;border-radius:.08em;box-shadow:none}
+.amm-about.amm-about--experience .amm-about__cta{background:#FFD83D;color:#111111}
+.amm-about.amm-about--experience .amm-about__cta:hover{background:#111111;color:#FFD83D}
+.amm-about.amm-about--experience .amm-about__cta--ghost{background:#ffffff;color:#111111;border:1px solid #111111}
+.amm-about.amm-about--experience .amm-about__cta--ghost:hover{background:#111111;color:#ffffff}
+.amm-about.amm-about--experience .amm-about__cta--whatsapp{background:#25D366;color:#ffffff}
+.amm-about.amm-about--experience .amm-about__cta--whatsapp:hover{background:#1ebe5d;color:#ffffff}
+.amm-client-showcase .amm-clients-all{background:#FFD83D;color:#111111}
+.amm-client-showcase .amm-clients-all:hover{background:#111111;color:#FFD83D}
