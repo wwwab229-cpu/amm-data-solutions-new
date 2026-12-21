@@ -1913,7 +1913,6 @@ html.js .amm-about--experience .reveal.in{opacity:1;transform:none}
 .amm-client-showcase .amm-clients-all{background:#FFD83D;color:#111111}
 .amm-client-showcase .amm-clients-all:hover{background:#111111;color:#FFD83D}
 
-/* approved color correction - enforce on elements that still had !important purple */
-#amm-services-exact .sx-cta{background:#FFD83D!important;color:#111111!important}
-#amm-services-exact .sx-cta:hover{background:#111111!important;color:#FFD83D!important}
-.amm-about.amm-about--experience .amm-about__cta:not(.amm-about__cta--whatsapp):not(.amm-about__cta--ghost){background:#FFD83D!important;color:#111111!important}
+/* approved color correction - text on yellow CTA must be black (higher specificity) */
+html body #amm-services-exact a.sx-cta,html body #amm-services-exact a.sx-cta *{color:#111111!important}
+html body #amm-services-exact a.sx-cta:hover,html body #amm-services-exact a.sx-cta:hover *{color:#FFD83D!important}
