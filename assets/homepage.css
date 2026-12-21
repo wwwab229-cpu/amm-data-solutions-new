@@ -1504,7 +1504,7 @@ html.js .amm-about .reveal.in{opacity:1;transform:none}
 .amm-about--experience .amm-about__section-heading{display:flex;justify-content:space-between;align-items:end;gap:36px;margin-bottom:30px}
 .amm-about--experience .amm-about__section-kicker{display:block;margin:0 0 14px;color:var(--amm-gold-soft);font-size:.63rem;font-weight:800;letter-spacing:.16em}
 .amm-about--experience .amm-about__section-heading h3,.amm-about--experience .amm-about__method-title h3{margin:0;color:#f4f2ec;font-family:"Manrope",sans-serif;font-size:clamp(1.7rem,3vw,2.55rem);font-weight:700;letter-spacing:-.055em;line-height:1.1}
-.amm-about--experience .amm-about__section-heading>p{max-width:390px;margin:0;color:#aead a5;font-size:.84rem;line-height:1.8}
+.amm-about--experience .amm-about__section-heading>p{max-width:390px;margin:0;color:#adaba5;font-size:.84rem;line-height:1.8}
 .amm-about--experience .amm-about__capability-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.15);border-bottom:1px solid rgba(255,255,255,.15)}
 .amm-about--experience .amm-about__capability{position:relative;display:flex;flex-direction:column;min-height:286px;padding:22px 18px 18px;border-right:1px solid rgba(255,255,255,.13);transition:background .3s ease,transform .3s ease}
 .amm-about--experience .amm-about__capability:last-child{border-right:0}
