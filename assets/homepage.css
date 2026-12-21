@@ -1851,3 +1851,19 @@ html.js .amm-about--experience .reveal.in{opacity:1;transform:none}
 .amm-about.amm-about--experience .amm-about__compact-cap-list span{box-shadow:none;border:0;background:#f1ecff;padding:7px 12px}
 @media(max-width:900px){.amm-about.amm-about--experience .amm-about__compact-main{grid-template-columns:1fr;gap:26px}.amm-about.amm-about--experience .amm-about__compact-capabilities{grid-template-columns:1fr;gap:12px}}
 @media(max-width:640px){.amm-about.amm-about--experience{padding-top:36px;padding-bottom:36px}.amm-about.amm-about--experience .amm-about__compact-points{grid-template-columns:1fr;gap:16px}.amm-about.amm-about--experience .amm-about__compact-story .amm-about__title{font-size:clamp(1.85rem,8vw,2.4rem)}.amm-about.amm-about--experience .amm-about__compact-profile{padding:18px}}
+
+/* AMM About - engagement additions (steps row, CTAs, gentle entrance) */
+.amm-about.amm-about--experience .amm-about__steps{display:flex;flex-wrap:wrap;gap:10px 18px;margin:22px 0 0;padding:0;list-style:none}
+.amm-about.amm-about--experience .amm-about__steps span{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;font-weight:600;color:#1e1b3a}
+.amm-about.amm-about--experience .amm-about__steps b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#D6F25B;color:#14172B;font-size:.72rem;font-weight:800}
+.amm-about.amm-about--experience .amm-about__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.amm-about.amm-about--experience .amm-about__cta{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:999px;background:#5B2EE8;color:#ffffff;font-size:.9rem;font-weight:700;text-decoration:none;transition:background .25s,transform .25s}
+.amm-about.amm-about--experience .amm-about__cta:hover{background:#14172B;transform:translateY(-1px)}
+.amm-about.amm-about--experience .amm-about__cta--ghost{background:#f1ecff;color:#5B2EE8}
+.amm-about.amm-about--experience .amm-about__cta--ghost:hover{background:#e6dcff;color:#5B2EE8}
+.amm-about.amm-about--experience .amm-about__cta:focus-visible{outline:2px solid #5B2EE8;outline-offset:3px}
+@keyframes amm-about-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.amm-about.amm-about--experience .amm-about__compact-story,.amm-about.amm-about--experience .amm-about__compact-profile{animation:amm-about-rise .7s cubic-bezier(.22,.8,.24,1) both}
+.amm-about.amm-about--experience .amm-about__compact-profile{animation-delay:.12s}
+@media(prefers-reduced-motion:reduce){.amm-about.amm-about--experience .amm-about__compact-story,.amm-about.amm-about--experience .amm-about__compact-profile{animation:none}}
+@media(max-width:640px){.amm-about.amm-about--experience .amm-about__cta{flex:1 1 auto}}
