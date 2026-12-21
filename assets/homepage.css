@@ -1749,3 +1749,47 @@ html.js .amm-about--experience .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
  .amm-about__compact-panel *{animation:none!important;transition:none!important}
 }
+
+
+/* AMM About — black and gold company-profile finish */
+.amm-about--experience .amm-about__compact-panel{
+  background:
+    radial-gradient(ellipse at 92% 3%,rgba(215,184,94,.09),transparent 34%),
+    linear-gradient(145deg,#171816 0%,#10110f 58%,#191812 100%);
+  border:1px solid rgba(215,184,94,.62);
+  box-shadow:0 24px 64px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.045);
+}
+.amm-about--experience .amm-about__compact-panel:before{
+  border-color:rgba(215,184,94,.18);
+}
+.amm-about__compact-points article{
+  border-top-color:rgba(215,184,94,.25);
+}
+.amm-about__compact-profile{
+  border-color:rgba(215,184,94,.55);
+  border-radius:8px;
+  background:linear-gradient(150deg,rgba(215,184,94,.075),rgba(255,255,255,.018));
+}
+.amm-about__compact-profile-head,
+.amm-about__compact-profile-row{
+  border-bottom-color:rgba(215,184,94,.24);
+}
+.amm-about__compact-founder img{
+  border-color:rgba(215,184,94,.72);
+  border-radius:4px;
+}
+.amm-about__compact-capabilities{
+  border-top-color:rgba(215,184,94,.38);
+}
+.amm-about__compact-cap-list span{
+  border-color:rgba(215,184,94,.32);
+  border-radius:3px;
+  background:rgba(215,184,94,.035);
+}
+@media(hover:hover){
+  .amm-about__compact-cap-list span{transition:border-color .2s ease,background .2s ease}
+  .amm-about__compact-cap-list span:hover{
+    border-color:rgba(215,184,94,.72);
+    background:rgba(215,184,94,.085);
+  }
+}
