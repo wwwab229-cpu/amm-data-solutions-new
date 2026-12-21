@@ -14,3 +14,7 @@
 .amm-legal-links button{padding:0;border:0;background:none;font:inherit;cursor:pointer}
 @media(max-width:520px){.amm-cookie-banner{left:10px;bottom:10px;width:calc(100vw - 20px);padding:15px;border-radius:14px}.amm-cookie-actions button{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){.amm-cookie-banner *{scroll-behavior:auto!important;transition:none!important}}
+
+/* footer links stay reachable above the floating consent banner */
+@media (max-width:640px){.amm-site-footer{padding-bottom:calc(210px + env(safe-area-inset-bottom,0px))}}
+@media (min-width:641px){.amm-site-footer{padding-bottom:150px}}
