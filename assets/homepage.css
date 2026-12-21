@@ -1616,3 +1616,45 @@ html.js .amm-about--experience .reveal.in{opacity:1;transform:none}
  html.js .amm-about--experience .reveal{transition:none;opacity:1;transform:none}
  .amm-about--experience .amm-about__capability,.amm-about--experience .amm-about__portrait-frame img{transition:none}
 }
+
+
+/* Single highlighted About panel — unified layout */
+.amm-about--experience .amm-about__panel{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:clamp(30px,5.2vw,72px);
+  border:1px solid rgba(215,184,94,.48);
+  border-radius:18px;
+  background:
+    radial-gradient(ellipse at 92% 2%,rgba(215,184,94,.105),transparent 31%),
+    linear-gradient(145deg,rgba(39,40,35,.98),rgba(25,26,24,.99) 58%,rgba(32,31,26,.98));
+  box-shadow:0 28px 80px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.045);
+}
+.amm-about--experience .amm-about__panel:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:12px;
+  border:1px solid rgba(255,255,255,.045);
+  border-radius:11px;
+  pointer-events:none;
+}
+.amm-about--experience .amm-about__hero{min-height:420px}
+.amm-about--experience .amm-about__promise{margin-top:clamp(42px,5vw,68px)}
+.amm-about--experience .amm-about__capabilities,
+.amm-about--experience .amm-about__ai,
+.amm-about--experience .amm-about__method,
+.amm-about--experience .amm-about__founder{position:relative}
+@media(max-width:980px){
+  .amm-about--experience .amm-about__panel{padding:clamp(26px,4.5vw,46px)}
+}
+@media(max-width:640px){
+  .amm-about--experience .amm-about__panel{
+    padding:25px 19px 30px;
+    border-radius:14px;
+  }
+  .amm-about--experience .amm-about__panel:before{inset:7px;border-radius:9px}
+  .amm-about--experience .amm-about__hero{min-height:0}
+  .amm-about--experience .amm-about__promise{margin-top:38px}
+}
