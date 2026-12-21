@@ -1890,3 +1890,7 @@ html.js .amm-about--experience .reveal.in{opacity:1;transform:none}
 .amm-client-showcase a:focus-visible{outline:2px solid #5B2EE8;outline-offset:3px}
 @media(max-width:900px){.amm-client-showcase .amm-clients-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.amm-client-showcase .amm-clients-wrap{width:calc(100% - 28px)}.amm-client-showcase .amm-clients-grid{gap:10px}.amm-client-showcase .amm-client-logo,.amm-client-showcase .amm-client-name{min-height:104px;padding:14px}}
+/* See all clients button under the strip */
+.amm-client-showcase .amm-clients-more{margin-top:22px;text-align:center}
+.amm-client-showcase .amm-clients-all{display:inline-flex;align-items:center;padding:12px 22px;border-radius:999px;background:#5B2EE8;color:#fff;font-size:.9rem;font-weight:700;text-decoration:none;transition:background .25s}
+.amm-client-showcase .amm-clients-all:hover{background:#14172B;color:#fff}

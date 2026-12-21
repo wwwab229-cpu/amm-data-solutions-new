@@ -1,0 +1,40 @@
+{
+  "clients": [
+    {
+      "id": "shaheen-valet",
+      "name": "Shaheen Valet",
+      "category": "Website",
+      "description": "Website development and management.",
+      "website": "https://shaheen-valet.vercel.app",
+      "logo": "/assets/clients/shaheen-valet.webp",
+      "featured": true
+    },
+    {
+      "id": "creamy-ever-after",
+      "name": "Creamy Ever After",
+      "category": "Website",
+      "description": "Website development and online presence.",
+      "website": "https://creamy-ever-after.vercel.app",
+      "logo": "/assets/clients/creamy-ever-after.webp",
+      "featured": true
+    },
+    {
+      "id": "abbas-fireworks",
+      "name": "Abbas Fireworks",
+      "category": "Website",
+      "description": "Website and online presence for an event services business.",
+      "website": "https://abbas-fireworks-4pfy.vercel.app",
+      "logo": null,
+      "featured": true
+    },
+    {
+      "id": "meer-agency",
+      "name": "Meer Agency",
+      "category": "Data",
+      "description": "Data handling for 100+ records.",
+      "website": null,
+      "logo": null,
+      "featured": true
+    }
+  ]
+}
