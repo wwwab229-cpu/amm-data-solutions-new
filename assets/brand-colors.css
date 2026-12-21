@@ -1,0 +1,8 @@
+/* AMM approved palette (site-wide): yellow/black/white base; purple for links and eyebrows; lime on dark only. Hero untouched. */
+.btn:not(.btn-l):not(.secondary):not(.hero *),.btn-p,.amm-service-cta{background:#FFD83D!important;color:#111111!important;border-color:transparent!important;box-shadow:none!important}
+.btn:not(.btn-l):not(.secondary):not(.hero *):hover,.btn-p:hover,.amm-service-cta:hover{background:#111111!important;color:#FFD83D!important}
+body .count-pill{background:#ffffff;color:#111111;border:1px solid #111111}
+body .count-pill strong{color:#5B2EE8}
+body .top a.back{background:#ffffff;color:#111111;border:1px solid #111111}
+body .top a.back:hover{background:#111111;color:#FFD83D}
+body .logo{background:#ffffff}
