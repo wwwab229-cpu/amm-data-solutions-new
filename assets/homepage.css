@@ -1917,6 +1917,6 @@ html.js .amm-about--experience .reveal.in{opacity:1;transform:none}
 html body dialog#amm-sx-dialog a.sx-cta,html body #amm-sx-dialog a.sx-cta{background:#FFD83D!important;color:#111111!important;border-color:#111111!important}
 html body dialog#amm-sx-dialog a.sx-cta:hover,html body #amm-sx-dialog a.sx-cta:hover{background:#111111!important;color:#FFD83D!important}
 
-/* approved color correction - every services consultation CTA: yellow bg, black text */
-html body a.sx-cta{background:#FFD83D!important;color:#111111!important;border-color:transparent!important}
-html body a.sx-cta:hover{background:#111111!important;color:#FFD83D!important}
+/* approved color correction - services consultation CTA beats inline-style white (higher specificity) */
+html body #amm-services-exact a.sx-cta{background:#FFD83D!important;color:#111111!important;border-color:transparent!important}
+html body #amm-services-exact a.sx-cta:hover{background:#111111!important;color:#FFD83D!important}
