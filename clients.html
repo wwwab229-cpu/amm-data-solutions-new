@@ -15,8 +15,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(1160px,calc(100% - 48px));margin:0 auto;padding:22px 0}
-.top a.brand{display:flex;align-items:center;text-decoration:none}
-.top a.brand img{height:40px;width:auto}
+.top a.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Manrope",sans-serif;font-weight:800;color:var(--ink)}
+.top a.brand img{width:36px;height:36px}
 .top a.back{font-size:14px;font-weight:700;color:var(--primary);text-decoration:none;padding:10px 16px;border-radius:999px;background:var(--lav)}
 main{width:min(1160px,calc(100% - 48px));margin:0 auto;padding:24px 0 72px}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--primary)}
@@ -44,58 +44,41 @@ h1{margin:12px 0 8px;font-family:"Manrope",sans-serif;font-size:clamp(2rem,4vw,3
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/"><img src="/assets/brand/amm-logo.webp" alt="AMM Data Solutions" width="360" height="181"></a>
+  <a class="brand" href="/"><img src="/logos/amm-brand-mark-128.webp" alt="" width="36" height="36">AMM Data Solutions</a>
   <a class="back" href="/">Back to home</a>
 </header>
 <main>
   <span class="eyebrow">Our clients</span>
   <h1>Work delivered for businesses</h1>
   <p class="lede">A selection of completed client projects, with a short description and a link to each live website.</p>
-  <div class="filters" id="filters" role="group" aria-label="Filter clients by category"></div>
   <div class="grid" id="grid" aria-live="polite"><p class="empty">Loading clients...</p></div>
 </main>
 <script>
 (function () {
   var grid = document.getElementById('grid');
-  var filters = document.getElementById('filters');
   fetch('/assets/clients/clients.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('load'); return r.json(); })
     .then(function (data) {
       var list = data.clients || [];
-      var cats = ['All'].concat(Array.from(new Set(list.map(function (c) { return c.category; }))));
-      function render(cat) {
-        grid.textContent = '';
-        list.filter(function (c) { return cat === 'All' || c.category === cat; }).forEach(function (c) {
-          var el = document.createElement(c.website ? 'a' : 'div');
-          el.className = 'card';
-          if (c.website) { el.href = c.website; el.target = '_blank'; el.rel = 'noopener'; }
-          var logo = document.createElement('div');
-          logo.className = 'logo' + (c.logo ? '' : ' none');
-          if (c.logo) {
-            var img = document.createElement('img');
-            img.src = c.logo; img.alt = c.name + ' logo'; img.loading = 'lazy'; img.decoding = 'async';
-            logo.appendChild(img);
-          } else { logo.textContent = c.name; }
-          var cat2 = document.createElement('span'); cat2.className = 'cat'; cat2.textContent = c.category;
-          var name = document.createElement('h2'); name.className = 'name'; name.textContent = c.name;
-          var desc = document.createElement('p'); desc.className = 'desc'; desc.textContent = c.description;
-          el.appendChild(logo); el.appendChild(cat2); el.appendChild(name); el.appendChild(desc);
-          if (c.website) { var v = document.createElement('span'); v.className = 'visit'; v.textContent = 'Visit website \u2192'; el.appendChild(v); }
-          grid.appendChild(el);
-        });
-        if (!grid.children.length) { grid.innerHTML = '<p class="empty">No clients in this category yet.</p>'; }
-      }
-      filters.textContent = '';
-      cats.forEach(function (cat) {
-        var b = document.createElement('button');
-        b.type = 'button'; b.textContent = cat; b.setAttribute('aria-pressed', cat === 'All' ? 'true' : 'false');
-        b.addEventListener('click', function () {
-          Array.from(filters.children).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-          b.setAttribute('aria-pressed', 'true'); render(cat);
-        });
-        filters.appendChild(b);
+      grid.textContent = '';
+      list.forEach(function (c) {
+        var el = document.createElement(c.website ? 'a' : 'div');
+        el.className = 'card';
+        if (c.website) { el.href = c.website; el.target = '_blank'; el.rel = 'noopener'; }
+        var logo = document.createElement('div');
+        logo.className = 'logo' + (c.logo ? '' : ' none');
+        if (c.logo) {
+          var img = document.createElement('img');
+          img.src = c.logo; img.alt = c.name + ' logo'; img.loading = 'lazy'; img.decoding = 'async';
+          logo.appendChild(img);
+        } else { logo.textContent = c.name; }
+        var name = document.createElement('h2'); name.className = 'name'; name.textContent = c.name;
+        var desc = document.createElement('p'); desc.className = 'desc'; desc.textContent = c.description;
+        el.appendChild(logo); el.appendChild(name); el.appendChild(desc);
+        if (c.website) { var v = document.createElement('span'); v.className = 'visit'; v.textContent = 'Visit website \u2192'; el.appendChild(v); }
+        grid.appendChild(el);
       });
-      render('All');
+      if (!list.length) { grid.innerHTML = '<p class="empty">Clients will appear here soon.</p>'; }
     })
     .catch(function () { grid.innerHTML = '<p class="empty">Clients list is not available right now.</p>'; });
 })();
