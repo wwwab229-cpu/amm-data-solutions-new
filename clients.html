@@ -35,6 +35,7 @@ h1{margin:12px 0 8px;font-family:"Manrope",sans-serif;font-size:clamp(2rem,4vw,3
 .logo.none{font-family:"Manrope",sans-serif;font-size:1.4rem;font-weight:800;color:var(--primary)}
 .cat{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--primary)}
 .name{margin:0;font-family:"Manrope",sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.01em}
+.svc{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5B2EE8}
 .desc{margin:0;color:var(--muted);font-size:.92rem;line-height:1.55}
 .visit{margin-top:auto;font-size:13px;font-weight:700;color:var(--primary)}
 .empty{color:var(--muted)}
@@ -43,7 +44,7 @@ h1{margin:12px 0 8px;font-family:"Manrope",sans-serif;font-size:clamp(2rem,4vw,3
 
 /* two clients per row, product-style cards */
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.card{padding:18px;border-radius:24px;background:#fff}
+.card{padding:18px;border-radius:24px;background:#fff;border:1.5px solid #FFD83D}
 .logo{height:160px;border-radius:18px;background:#f5f2ff;padding:18px;justify-content:center}
 .logo img{max-height:120px}
 .logo.none{font-size:1.2rem}
@@ -87,7 +88,7 @@ h1{margin:12px 0 8px;font-family:"Manrope",sans-serif;font-size:clamp(2rem,4vw,3
         } else { logo.textContent = c.name; }
         var name = document.createElement('h2'); name.className = 'name'; name.textContent = c.name;
         var desc = document.createElement('p'); desc.className = 'desc'; desc.textContent = c.description;
-        el.appendChild(logo); el.appendChild(name); el.appendChild(desc);
+        var svc = document.createElement('span'); svc.className = 'svc'; svc.textContent = c.services || ''; el.appendChild(logo); el.appendChild(name); el.appendChild(svc); el.appendChild(desc);
         if (c.website) { var v = document.createElement('span'); v.className = 'visit'; v.textContent = 'Visit website \u2192'; el.appendChild(v); }
         grid.appendChild(el);
       });

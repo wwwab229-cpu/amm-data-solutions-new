@@ -1932,3 +1932,7 @@ html body #amm-services-exact a.sx-cta:hover{background:#111111!important;color:
 /* clients: names black, service line grey under every card */
 html body .amm-client-showcase .amm-client-name-title{color:#111111!important;font-family:"Manrope","DM Sans",sans-serif;font-size:1rem;font-weight:800}
 html body .amm-client-showcase .amm-client-meta small,html body .amm-client-showcase .amm-client-name small{color:#585D78;font-size:.84rem;display:block}
+
+/* clients home strip: yellow card borders; service line only (details live on clients page) */
+html body .amm-client-showcase .amm-client-logo,html body .amm-client-showcase .amm-client-name{border:1.5px solid #FFD83D}
+html body .amm-client-showcase .amm-client-logo:hover,html body .amm-client-showcase .amm-client-name:hover{border-color:#111111}

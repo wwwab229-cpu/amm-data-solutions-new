@@ -7,7 +7,8 @@
       "description": "Website development and management.",
       "website": "https://shaheen-valet.vercel.app",
       "logo": "/assets/clients/shaheen-valet.webp",
-      "featured": true
+      "featured": true,
+      "services": "Website development"
     },
     {
       "id": "creamy-ever-after",
@@ -16,7 +17,8 @@
       "description": "Website development and online presence.",
       "website": "https://creamy-ever-after.vercel.app",
       "logo": "/assets/clients/creamy-ever-after.webp",
-      "featured": true
+      "featured": true,
+      "services": "Website development"
     },
     {
       "id": "abbas-fireworks",
@@ -25,7 +27,8 @@
       "description": "Website and online presence for an event services business.",
       "website": "https://abbas-fireworks-4pfy.vercel.app",
       "logo": null,
-      "featured": true
+      "featured": true,
+      "services": "Website development"
     },
     {
       "id": "meer-agency",
@@ -34,7 +37,8 @@
       "description": "Data handling for 100+ records.",
       "website": null,
       "logo": null,
-      "featured": true
+      "featured": true,
+      "services": "Data management"
     }
   ]
 }
