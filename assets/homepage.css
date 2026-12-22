@@ -1920,3 +1920,11 @@ html body dialog#amm-sx-dialog a.sx-cta:hover,html body #amm-sx-dialog a.sx-cta:
 /* approved color correction - services consultation CTA beats inline-style white (higher specificity) */
 html body #amm-services-exact a.sx-cta{background:#FFD83D!important;color:#111111!important;border-color:transparent!important}
 html body #amm-services-exact a.sx-cta:hover{background:#111111!important;color:#FFD83D!important}
+
+/* clients strip: logo cards show name + logo at equal size, top aligned */
+.amm-client-showcase .amm-client-logo{justify-content:flex-start;align-items:flex-start;min-height:150px}
+.amm-client-showcase .amm-client-logo-img{height:76px;width:100%;justify-content:flex-start}
+.amm-client-showcase .amm-client-logo-img img{max-height:76px;max-width:76px;width:76px;height:76px;object-fit:contain;border-radius:12px}
+.amm-client-showcase .amm-client-logo .amm-client-name-title{display:block;font-size:1rem;line-height:1.3;color:#5B2EE8}
+.amm-client-showcase .amm-client-logo .amm-client-meta small{margin-top:2px}
+@media(max-width:480px){.amm-client-showcase .amm-client-logo{min-height:140px}.amm-client-showcase .amm-client-logo-img img{width:64px;height:64px;max-width:64px;max-height:64px}}
