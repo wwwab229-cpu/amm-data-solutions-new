@@ -37,7 +37,7 @@ for (const file of walk(root).filter(file => file.endsWith('.html'))) {
     if (footerAt >= 0) html = html.slice(0, footerAt) + legalLinks + html.slice(footerAt);
     else html = html.replace('</body>', legalLinks + '\n</body>');
   }
-  if (!html.includes('/assets/brand-colors.css')) html = html.replace('</head>', '  <link rel="stylesheet" href="/assets/brand-colors.css">\n</head>');
+  if (!html.includes('/assets/brand-colors.css')) html = html.replace('</head>', '  <link rel="stylesheet" href="/assets/brand-colors.css?v=wa2">\n</head>');
   fs.writeFileSync(file, html);
 }
 console.log('Privacy consent controls and legal links prepared for public HTML pages.');
