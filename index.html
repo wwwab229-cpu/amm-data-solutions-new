@@ -274,6 +274,47 @@ dialog.amm-service-dialog[open]{position:fixed!important;inset:0!important;margi
 </style>
 
 
+<style>
+.amm-sw-wrap{display:flex;justify-content:center;margin:28px auto 0;padding:0 16px}
+.amm-sw{width:230px;max-width:calc(100vw - 32px);border-radius:999px;overflow:hidden;color:#111;
+  background:rgba(255,255,255,.25);backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);
+  border:1px solid rgba(255,255,255,.6);box-shadow:0 10px 30px rgba(31,38,135,.16), inset 0 1px 0 rgba(255,255,255,.7);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  transition:width .55s cubic-bezier(.2,.8,.2,1),border-radius .55s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.amm-sw.open{width:300px;border-radius:24px}
+.amm-sw-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px 8px 10px;
+  background:transparent;border:0;cursor:pointer;color:#111;font:700 .95rem system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em}
+.amm-sw-head:focus-visible{outline:3px solid #128C7E;outline-offset:-3px;border-radius:999px}
+.amm-sw-left{display:flex;align-items:center;gap:10px;min-width:0}
+.amm-sw-mini{display:flex;align-items:center;max-width:90px;overflow:hidden;transition:max-width .4s ease,opacity .3s ease}
+.amm-sw-mini span{width:30px;height:30px;flex:0 0 auto;margin-left:-8px;border-radius:50%;background:#fff;
+  border:2px solid rgba(255,255,255,.95);box-shadow:0 2px 6px rgba(0,0,0,.14);display:grid;place-items:center;overflow:hidden}
+.amm-sw-mini span:first-child{margin-left:0}
+.amm-sw-mini svg{width:22px;height:22px;display:block}
+.amm-sw.open .amm-sw-mini{max-width:0;opacity:0}
+.amm-sw-chev{display:inline-block;font-size:.8rem;transition:transform .4s ease}
+.amm-sw.open .amm-sw-chev{transform:rotate(180deg)}
+.amm-sw-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1)}
+.amm-sw-body-in{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .55s}
+.amm-sw.open .amm-sw-body{grid-template-rows:1fr}
+.amm-sw.open .amm-sw-body-in{visibility:visible;transition:visibility 0s}
+.amm-sw-inner{padding:2px 14px 14px}
+.amm-sw-grid{display:grid;grid-template-columns:repeat(4,52px);justify-content:center;gap:10px}
+.amm-sw-tile{cursor:pointer;position:relative;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;text-decoration:none;
+  background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.amm-sw-tile svg{width:26px;height:26px;display:block;transition:transform .3s ease}
+.amm-sw-tile:hover,.amm-sw-tile:focus-visible{transform:translateY(-4px) scale(1.08);border-color:var(--c);
+  box-shadow:0 10px 22px -4px var(--c),0 0 0 3px rgba(255,255,255,.6);outline:none}
+.amm-sw-tile:hover svg,.amm-sw-tile:focus-visible svg{transform:rotate(-8deg)}
+.amm-sw-tile:focus-visible{box-shadow:0 0 0 3px #FFD400}
+.amm-sw.open .amm-sw-tile{animation:amm-sw-in .4s ease backwards;animation-delay:calc(var(--i) * 40ms + 120ms)}
+.amm-sw-caption{height:30px;margin-top:10px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600;color:#333;letter-spacing:.02em;text-align:center}
+.amm-sw-caption span{opacity:0;transform:translateY(4px);transition:opacity .25s ease,transform .25s ease}
+.amm-sw-caption span.show{opacity:1;transform:none}
+@keyframes amm-sw-in{from{opacity:0;transform:translateY(-6px) scale(.85)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.amm-sw,.amm-sw *{transition:none!important;animation:none!important}.amm-sw-body-in{visibility:visible}}
+</style>
 </head>
 <body>
 
@@ -325,7 +366,7 @@ dialog.amm-service-dialog[open]{position:fixed!important;inset:0!important;margi
             <div class="amm-about__actions">
               <a class="amm-about__cta" href="#contact">Get in touch</a>
               <a class="amm-about__cta amm-about__cta--whatsapp" href="https://wa.me/923494805519" target="_blank" rel="noopener" aria-label="Chat with AMM Data Solutions on WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 3C8.83 3 3 8.83 3 16c0 2.3.61 4.55 1.77 6.54L3 29l6.62-1.73A12.94 12.94 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3Zm0 23.5c-1.95 0-3.86-.53-5.52-1.54l-.4-.24-3.9 1.02 1.04-3.8-.25-.42A10.5 10.5 0 1 1 16 26.5Z"/><path fill="currentColor" d="M21.9 20.6c-.25.7-1.46 1.34-2.02 1.42-.52.08-1.18.12-1.9-.1-.44-.14-1-.32-1.73-.64-3.04-1.32-5.02-4.4-5.17-4.6-.15-.2-1.24-1.65-1.24-3.14s.78-2.2 1.06-2.5c.28-.3.6-.37.8-.37h.58c.18 0 .43-.07.67.51.25.6.84 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.75 1.24 1.6 2.01 1.1.98 2.02 1.28 2.32 1.43.3.15.47.13.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.28.1 1.76.83 2.06.98.3.15.5.23.57.36.07.13.07.74-.18 1.44Z"/></svg><span>WhatsApp us</span></a>
-            </div>
+            </div><div class="amm-sw-wrap"><div class="amm-sw" data-amm-sw role="group" aria-label="AMM Data Solutions social media"><button class="amm-sw-head" type="button" aria-expanded="false" aria-controls="amm-sw-body"><span class="amm-sw-left"><span class="amm-sw-mini" aria-hidden="true"><span><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#1877F2"/><path d="M26.5 38V26.3h4l.6-4.6h-4.6v-2.9c0-1.3.4-2.2 2.3-2.2H31V13.5c-.4-.1-1.8-.2-3.4-.2-3.4 0-5.7 2.1-5.7 5.9v3.3h-3.8v4.6h3.8V38z" fill="#fff"/></svg></span><span><svg viewBox="0 0 48 48"><defs><linearGradient id="amm-sw-ig-mini" x1="0" y1="48" x2="48" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FDC830"/><stop offset=".5" stop-color="#E4405F"/><stop offset="1" stop-color="#833AB4"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="12" fill="url(#amm-sw-ig-mini)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32.5" cy="15.5" r="1.8" fill="#fff"/></svg></span><span><svg viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="8" fill="#0A66C2"/><rect x="10" y="19" width="5.2" height="19" fill="#fff"/><circle cx="12.6" cy="12.8" r="3.1" fill="#fff"/><path d="M20 19h5v2.6c.8-1.5 2.7-3 5.6-3 5.9 0 7 3.9 7 9V38h-5.2v-9.2c0-2.2 0-5-3-5s-3.5 2.4-3.5 4.8V38H20z" fill="#fff"/></svg></span></span><span>Follow Us</span></span><span class="amm-sw-chev" aria-hidden="true">&#9662;</span></button><div class="amm-sw-body" id="amm-sw-body"><div class="amm-sw-body-in"><div class="amm-sw-inner"><div class="amm-sw-grid"><a class="amm-sw-tile" style="--c:#1877F2;--i:0" href="https://facebook.com/ammdatasolutions" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#1877F2"/><path d="M26.5 38V26.3h4l.6-4.6h-4.6v-2.9c0-1.3.4-2.2 2.3-2.2H31V13.5c-.4-.1-1.8-.2-3.4-.2-3.4 0-5.7 2.1-5.7 5.9v3.3h-3.8v4.6h3.8V38z" fill="#fff"/></svg></a><a class="amm-sw-tile" style="--c:#E4405F;--i:1" href="https://instagram.com/ammdatasolutions" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="amm-sw-ig" x1="0" y1="48" x2="48" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FDC830"/><stop offset=".5" stop-color="#E4405F"/><stop offset="1" stop-color="#833AB4"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="12" fill="url(#amm-sw-ig)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32.5" cy="15.5" r="1.8" fill="#fff"/></svg></a><a class="amm-sw-tile" style="--c:#0A66C2;--i:2" href="https://linkedin.com/company/ammdatasolutions" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="8" fill="#0A66C2"/><rect x="10" y="19" width="5.2" height="19" fill="#fff"/><circle cx="12.6" cy="12.8" r="3.1" fill="#fff"/><path d="M20 19h5v2.6c.8-1.5 2.7-3 5.6-3 5.9 0 7 3.9 7 9V38h-5.2v-9.2c0-2.2 0-5-3-5s-3.5 2.4-3.5 4.8V38H20z" fill="#fff"/></svg></a><a class="amm-sw-tile" style="--c:#FF0000;--i:3" href="https://youtube.com/@AMMDataSolutions" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="9" width="46" height="30" rx="9" fill="#FF0000"/><path d="M19.5 17.5v13l11-6.5z" fill="#fff"/></svg></a><a class="amm-sw-tile" style="--c:#000000;--i:4" href="https://tiktok.com/@ammdatasolutions" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 4h6c.4 5.2 3.6 8.6 8.5 9v6.2c-3.2.1-6-.9-8.5-2.6v12.5c0 6.5-5 11.9-11.4 11.9S9.2 36.2 9.2 29.8c0-6.5 5.2-11.7 11.6-11.7.6 0 1.2 0 1.8.1v6.4c-.6-.2-1.2-.3-1.8-.3-2.9 0-5.2 2.3-5.2 5.5s2.3 5.6 5.2 5.6c3 0 5.6-2.4 5.6-5.8z" fill="#000"/></svg></a><a class="amm-sw-tile" style="--c:#000000;--i:5" href="https://x.com/ammdatasolutions" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 12l24 24M36 12L12 36" stroke="#000" stroke-width="5" stroke-linecap="round"/></svg></a><a class="amm-sw-tile" style="--c:#000000;--i:6" href="https://threads.net/@ammdatasolutions" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="#000"/><text x="24" y="33" font-size="28" font-family="Arial,sans-serif" font-weight="700" fill="#fff" text-anchor="middle">@</text></svg></a><a class="amm-sw-tile" style="--c:#E60023;--i:7" href="https://pinterest.com/ammdatasolutions" target="_blank" rel="noopener" aria-label="Pinterest"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#E60023"/><text x="24" y="33" font-size="28" font-family="Arial,sans-serif" font-weight="700" fill="#fff" text-anchor="middle">P</text></svg></a><a class="amm-sw-tile" style="--c:#FFC400;--i:8" href="https://snapchat.com/add/ammdatasolutions" target="_blank" rel="noopener" aria-label="Snapchat"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="#FFFC00"/><path d="M24 10c-4.6 0-7.4 3.3-7.4 7.5v2.4c-.9.4-2.2.8-2.2 1.9 0 .8 1.2 1.2 2.4 1.5-.6 1.4-1.7 2.8-3.6 3.6-.3.1-.4.5-.2.8.8 1.1 3 1.7 4.1 2 .2.6.6 1.4 1.6 1.4 1.2 0 2.1-1 4.3-1 2.2 0 3.1 1 4.3 1 1 0 1.4-.8 1.6-1.4 1.1-.3 3.3-.9 4.1-2 .2-.3 0-.7-.2-.8-1.9-.8-3-2.2-3.6-3.6 1.2-.3 2.4-.7 2.4-1.5 0-1.1-1.3-1.5-2.2-1.9v-2.4C31.4 13.3 28.6 10 24 10z" fill="#fff" stroke="#000" stroke-width="1"/></svg></a><a class="amm-sw-tile" style="--c:#26A5E4;--i:9" href="https://t.me/ammdatasolutions" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#26A5E4"/><path d="M10.5 23.3l21.8-8.4c1-.4 2 .2 1.6 1.8l-3.7 17.5c-.3 1.2-1 1.5-2 .9l-5.6-4.1-2.7 2.6c-.3.3-.6.6-1.2.6l.4-5.7 10.4-9.4c.5-.4-.1-.7-.7-.3L15.2 26.6l-5.5-1.7c-1.2-.4-1.2-1.2.2-1.6z" fill="#fff"/></svg></a><a class="amm-sw-tile" style="--c:#4285F4;--i:10" href="https://www.google.com/maps/search/?api=1&query=AMM+Data+Solutions" target="_blank" rel="noopener" aria-label="Google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></a><a class="amm-sw-tile" style="--c:#25D366;--i:11" href="https://wa.me/923494805519" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#25D366"/><path d="M24 11.5a12.5 12.5 0 0 0-10.8 18.8L11.7 36.5l6.4-1.6A12.5 12.5 0 1 0 24 11.5z" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/><path d="M19.5 19.5c.3-.7.8-.7 1.1-.7h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.8c-.1.2-.2.3 0 .6.5.9 1.4 2 2.5 2.6.3.2.5.1.7-.1l.7-.9c.2-.2.4-.3.7-.2l1.8.9c.3.1.5.2.5.5 0 .4-.2 1.3-.9 1.8-.6.5-1.5.6-2.7.2-1.5-.5-3.4-1.6-4.8-3.4-1-1.3-1.8-2.9-1.7-4.2.1-1 .5-1.5 1.1-1.9z" fill="#fff"/></svg></a></div><div class="amm-sw-caption" aria-live="polite"><span>Hover over a platform to see its name</span></div></div></div></div></div></div>
         </div>
         <aside class="amm-about__compact-profile" aria-label="AMM Data Solutions profile">
           <div class="amm-about__compact-profile-head"><span>PARTNER PROFILE</span><b>AMM / 01</b></div>
@@ -790,5 +831,33 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 })();
 </script>
 
+<script>
+(function(){
+  var boxes=document.querySelectorAll('[data-amm-sw]');
+  boxes.forEach(function(box){
+    var head=box.querySelector('.amm-sw-head');
+    var cap=box.querySelector('.amm-sw-caption span');
+    var idle='Hover over a platform to see its name';
+    box._setOpen=function(open){box.classList.toggle('open',open);head.setAttribute('aria-expanded',String(open));};
+    head.addEventListener('click',function(){box._setOpen(!box.classList.contains('open'));});
+    box.querySelectorAll('.amm-sw-tile').forEach(function(tile){
+      function show(){cap.textContent=tile.getAttribute('aria-label');cap.classList.add('show');}
+      function hide(){cap.classList.remove('show');setTimeout(function(){if(!cap.classList.contains('show'))cap.textContent=idle;},200);}
+      tile.addEventListener('mouseenter',show);tile.addEventListener('focus',show);
+      tile.addEventListener('mouseleave',hide);tile.addEventListener('blur',hide);
+    });
+  });
+  document.addEventListener('pointerdown',function(e){
+    var path=e.composedPath?e.composedPath():[];
+    boxes.forEach(function(box){
+      var inside=path.length?path.indexOf(box)!==-1:box.contains(e.target);
+      if(box.classList.contains('open')&&!inside){box._setOpen(false);}
+    });
+  },true);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){boxes.forEach(function(box){if(box.classList.contains('open'))box._setOpen(false);});}
+  });
+})();
+</script>
 </body>
 </html>
