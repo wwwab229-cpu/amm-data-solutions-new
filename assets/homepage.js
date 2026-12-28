@@ -5,8 +5,8 @@
  const cursor=document.getElementById('hero-cursor');
  const subtitle=document.getElementById('hero-subtitle-text');
  if(!title||!box||!cursor||!subtitle)return;
- const heading='We Build Your Business Online.';
- const supporting='AMM Data Solutions helps businesses establish a strong digital presence, improve online discoverability and manage the technology that supports their growth.';
+const heading='We Build Your Business Online.';
+const supporting='A business growth and development partner helping you establish, grow, manage and continuously improve your digital presence. We don\'t just help businesses go digital. We help them grow, evolve and stay ready for what\'s next.';
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  title.style.visibility='visible';
  subtitle.style.visibility='visible';
