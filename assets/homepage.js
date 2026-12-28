@@ -26,7 +26,7 @@ const supporting='A business growth and development partner helping you establis
  }
  function typeSupporting(){
   subtitle.textContent=supporting.slice(0,++j);
-  if(j<supporting.length)setTimeout(typeSupporting,13);
+  if(j<supporting.length)setTimeout(typeSupporting,4);
  }
  setTimeout(typeHeading,260);
 })();
