@@ -79,12 +79,15 @@
       "gallerySlots": 3,
       "gallery": [
         {
+          "src": "/assets/clients/abbas-fireworks/Screenshot_20261229-140642%7E2.jpg",
           "title": "Homepage"
         },
         {
+          "src": "/assets/clients/abbas-fireworks/Screenshot_20261229-133425.png",
           "title": "Google Business Profile"
         },
         {
+          "src": "/assets/clients/abbas-fireworks/Screenshot_20261229-135609%7E2.jpg",
           "title": "Search performance (SEO)"
         }
       ]
