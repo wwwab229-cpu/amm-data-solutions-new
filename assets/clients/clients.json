@@ -8,7 +8,11 @@
       "website": "https://shaheen-valet.vercel.app",
       "logo": "/assets/clients/shaheen-valet.webp",
       "featured": true,
-      "services": "Website development"
+      "services": "Website development",
+      "highlights": [
+        "Website development and ongoing management",
+        "Website remake and improvement project"
+      ]
     },
     {
       "id": "creamy-ever-after",
@@ -20,7 +24,11 @@
       "featured": true,
       "services": "Website development",
       "gallerySlots": 4,
-      "gallery": []
+      "gallery": [],
+      "highlights": [
+        "Website development",
+        "Online presence for the brand"
+      ]
     },
     {
       "id": "abbas-fireworks",
@@ -30,7 +38,11 @@
       "website": "https://abbas-fireworks-4pfy.vercel.app",
       "logo": null,
       "featured": true,
-      "services": "Website development"
+      "services": "Website development",
+      "highlights": [
+        "Website development",
+        "Online presence for an event services business"
+      ]
     },
     {
       "id": "meer-agency",
@@ -40,7 +52,10 @@
       "website": null,
       "logo": null,
       "featured": true,
-      "services": "Data management"
+      "services": "Data management",
+      "highlights": [
+        "Data handling for 100+ records"
+      ]
     }
   ]
 }
