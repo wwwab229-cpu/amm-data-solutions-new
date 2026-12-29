@@ -18,7 +18,7 @@ const supporting='A business growth and development partner helping you establis
  let i=0,j=0;
  function typeHeading(){
   title.textContent=heading.slice(0,++i);
-  if(i<heading.length){setTimeout(typeHeading,58);return;}
+  if(i<heading.length){setTimeout(typeHeading,36);return;}
   cursor.style.display='none';
   box.classList.remove('hero-typing-active');
   box.classList.add('hero-typing-done');
