@@ -93,11 +93,17 @@ footer{padding-left:20px;padding-right:20px}
       var img = document.createElement('img');
       img.src = c.logo; img.alt = c.name + ' logo'; img.loading = 'lazy'; img.decoding = 'async';
       logo.appendChild(img);
-    } else { logo.textContent = c.name; }
+    } else {
+      logo.style.cssText = 'display:flex;align-items:center;justify-content:center;height:120px';
+      var mono = document.createElement('span');
+      mono.textContent = (c.name || '').split(' ').map(function (w) { return w.charAt(0); }).slice(0, 2).join('').toUpperCase();
+      mono.style.cssText = 'width:72px;height:72px;border-radius:50%;background:#f6f2ff;color:#5B2EE8;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.25rem';
+      logo.appendChild(mono);
+    }
     var name = document.createElement('h2'); name.className = 'name'; name.textContent = c.name;
     var svc = document.createElement('span'); svc.className = 'svc'; svc.textContent = c.services || '';
     var desc = document.createElement('p'); desc.className = 'desc'; desc.textContent = c.description || '';
-    if (c.logo) el.appendChild(logo);
+    el.appendChild(logo);
     el.appendChild(name); el.appendChild(svc); el.appendChild(desc);
     var btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'btn btn-l';
