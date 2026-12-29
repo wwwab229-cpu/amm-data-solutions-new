@@ -4,8 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Client Portfolio | AMM Data Solutions</title>
-<meta name="description" content="Selected client projects by AMM Data Solutions: websites, data management and digital presence work for Pakistani businesses, with links to live sites.">
 <link rel="canonical" href="https://amm-data-solutions-new.vercel.app/clients.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AMM Data Solutions">
+<meta property="og:title" content="Client Portfolio | AMM Data Solutions">
+<meta property="og:description" content="Selected client projects by AMM Data Solutions: websites, data management and digital presence work, with links to live sites.">
+<meta property="og:url" content="https://amm-data-solutions-new.vercel.app/clients.html">
+<meta property="og:image" content="https://amm-data-solutions-new.vercel.app/assets/clients/shaheen-valet.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Client Portfolio | AMM Data Solutions">
+<meta name="twitter:image" content="https://amm-data-solutions-new.vercel.app/assets/clients/shaheen-valet.webp">
+
+<meta name="description" content="Selected client projects by AMM Data Solutions: websites, data management and digital presence work for Pakistani businesses, with links to live sites.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -100,6 +110,22 @@ h1{margin:12px 0 8px;font-family:"Manrope",sans-serif;font-size:clamp(2rem,4vw,3
       c.highlights.forEach(function (h) { var li = document.createElement('li'); li.textContent = h; ul.appendChild(li); });
       el.appendChild(ul);
     }
+    if (Array.isArray(c.results) && c.results.length) {
+      var rs = document.createElement('div'); rs.className = 'desc';
+      var rh = document.createElement('strong'); rh.textContent = 'Results';
+      var rul = document.createElement('ul');
+      c.results.forEach(function (r) { var li = document.createElement('li'); li.textContent = r; rul.appendChild(li); });
+      rs.appendChild(rh); rs.appendChild(rul); el.appendChild(rs);
+    }
+    if (Array.isArray(c.gallery) && c.gallery.length) {
+      var gal = document.createElement('div'); gal.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px';
+      c.gallery.forEach(function (src) {
+        var gi = document.createElement('img'); gi.src = src; gi.alt = c.name + ' project screenshot';
+        gi.loading = 'lazy'; gi.decoding = 'async'; gi.style.cssText = 'width:100%;height:auto;border-radius:8px;border:1px solid #eee';
+        gal.appendChild(gi);
+      });
+      el.appendChild(gal);
+    }
     if (c.website) { var v = document.createElement('span'); v.className = 'visit'; v.textContent = 'Visit website \u2192'; el.appendChild(v); }
     return el;
   }
@@ -125,6 +151,34 @@ h1{margin:12px 0 8px;font-family:"Manrope",sans-serif;font-size:clamp(2rem,4vw,3
     });
   }
 
+  (function buildShare() {
+    var page = 'https://amm-data-solutions-new.vercel.app/clients.html';
+    var title = 'AMM Data Solutions: Client Portfolio';
+    var wrap = document.createElement('div');
+    wrap.id = 'share';
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', 'Share this portfolio');
+    wrap.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px';
+    var label = document.createElement('span'); label.textContent = 'Share:'; label.style.cssText = 'font-weight:600';
+    wrap.appendChild(label);
+    var btn = 'border:1px solid #d9d4e8;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111;text-decoration:none';
+    var wa = document.createElement('a');
+    wa.href = 'https://wa.me/?text=' + encodeURIComponent(title + ' ' + page);
+    wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = 'WhatsApp'; wa.style.cssText = btn;
+    var li = document.createElement('a');
+    li.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(page);
+    li.target = '_blank'; li.rel = 'noopener'; li.textContent = 'LinkedIn'; li.style.cssText = btn;
+    var cp = document.createElement('button');
+    cp.type = 'button'; cp.textContent = 'Copy link'; cp.style.cssText = btn;
+    cp.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(page).then(function () { cp.textContent = 'Link copied'; });
+      }
+    });
+    wrap.appendChild(wa); wrap.appendChild(li); wrap.appendChild(cp);
+    var bar = document.getElementById('filters');
+    if (bar && bar.parentNode) bar.parentNode.insertBefore(wrap, bar);
+  })();
   fetch('/assets/clients/clients.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('load'); return r.json(); })
     .then(function (data) {
