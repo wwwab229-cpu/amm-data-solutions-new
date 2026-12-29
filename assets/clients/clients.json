@@ -90,6 +90,18 @@
       "services": "Data management",
       "highlights": [
         "Data handling for 100+ records"
+      ],
+      "gallerySlots": 3,
+      "gallery": [
+        {
+          "title": "Google Sheet: data entry"
+        },
+        {
+          "title": "Google Sheet: data cleaning"
+        },
+        {
+          "title": "Google Sheet: final output"
+        }
       ]
     }
   ]
