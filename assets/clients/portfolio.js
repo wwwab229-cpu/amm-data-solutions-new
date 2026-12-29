@@ -12,6 +12,7 @@
     '.amm-pf-glass p{line-height:1.6;margin:0 0 12px}',
     '.amm-pf-glass ul{padding-left:20px;line-height:1.7;margin:0 0 12px}',
     '.amm-pf-gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}',
+    '.amm-pf-cap{font-size:.88rem;font-weight:600;color:#111;margin:6px 2px 0;line-height:1.35}',
     '.amm-pf-slot{display:flex;align-items:center;justify-content:center;text-align:center;aspect-ratio:4/3;border-radius:10px;border:1.5px dashed rgba(91,46,232,.55);background:rgba(255,255,255,.35);color:#5B2EE8;font-size:.85rem;font-weight:600;padding:8px}',
     '.amm-pf-gal img{width:100%;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,.6)}'
   ].join('');
@@ -80,13 +81,21 @@
     if (slots > 0) {
       var gal = el('div', 'amm-pf-gal');
       for (var i = 0; i < slots; i++) {
-        if (items[i]) {
+        var it = items[i];
+        var src = it ? (typeof it === 'string' ? it : it.src) : '';
+        var ttl = (it && typeof it === 'object' && it.title) ? it.title : '';
+        var fig = el('figure');
+        fig.style.margin = '0';
+        if (src) {
           var img = el('img');
-          img.src = items[i]; img.alt = c.name + ' project screenshot ' + (i + 1); img.loading = 'lazy'; img.decoding = 'async';
-          gal.appendChild(img);
+          img.src = src; img.alt = ttl || (c.name + ' screenshot ' + (i + 1));
+          img.loading = 'lazy'; img.decoding = 'async';
+          fig.appendChild(img);
         } else {
-          gal.appendChild(el('div', 'amm-pf-slot', 'Screenshot ' + (i + 1) + ' – coming soon'));
+          fig.appendChild(el('div', 'amm-pf-slot', 'Screenshot ' + (i + 1) + ' – coming soon'));
         }
+        if (ttl) fig.appendChild(el('figcaption', 'amm-pf-cap', ttl));
+        gal.appendChild(fig);
       }
       glass.appendChild(gal);
     }
