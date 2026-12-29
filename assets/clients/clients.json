@@ -10,8 +10,23 @@
       "featured": true,
       "services": "Website development",
       "highlights": [
-        "Website development and ongoing management",
+        "Website design, build and management",
         "Website remake and improvement project"
+      ],
+      "gallerySlots": 4,
+      "gallery": [
+        {
+          "title": "Homepage"
+        },
+        {
+          "title": "Services or booking page"
+        },
+        {
+          "title": "Mobile view"
+        },
+        {
+          "title": "Contact page"
+        }
       ]
     },
     {
@@ -29,18 +44,19 @@
           "title": "Homepage"
         },
         {
-          "title": "Services page"
+          "title": "Inner page"
         },
         {
-          "title": "Mobile view"
+          "title": "Google Business Profile"
         },
         {
-          "title": "Contact and enquiry"
+          "title": "Google search results (SEO)"
         }
       ],
       "highlights": [
-        "Website development",
-        "Online presence for the brand"
+        "Website design, build and management",
+        "Google Business Profile setup",
+        "SEO"
       ]
     },
     {
@@ -53,10 +69,11 @@
       "featured": true,
       "services": "Website development",
       "highlights": [
-        "Website development",
-        "Online presence for an event services business"
+        "Website design, build and management",
+        "Google Business Profile setup and SEO",
+        "Meta ads design, running, strategy and management"
       ],
-      "gallerySlots": 4,
+      "gallerySlots": 6,
       "gallery": [
         {
           "title": "Homepage"
@@ -65,10 +82,16 @@
           "title": "Services page"
         },
         {
-          "title": "Mobile view"
+          "title": "Google Business Profile"
         },
         {
-          "title": "Enquiry form"
+          "title": "Google search results (SEO)"
+        },
+        {
+          "title": "Meta ad creative"
+        },
+        {
+          "title": "Meta ads results"
         }
       ]
     },
