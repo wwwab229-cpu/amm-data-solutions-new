@@ -76,25 +76,16 @@
         "Google Business Profile setup and SEO",
         "Meta ads design, running, strategy and management"
       ],
-      "gallerySlots": 6,
+      "gallerySlots": 3,
       "gallery": [
         {
           "title": "Homepage"
-        },
-        {
-          "title": "Services page"
         },
         {
           "title": "Google Business Profile"
         },
         {
           "title": "Search performance (SEO)"
-        },
-        {
-          "title": "Meta ad creative"
-        },
-        {
-          "title": "Meta ads results"
         }
       ]
     },
