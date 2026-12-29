@@ -24,7 +24,20 @@
       "featured": true,
       "services": "Website development",
       "gallerySlots": 4,
-      "gallery": [],
+      "gallery": [
+        {
+          "title": "Homepage"
+        },
+        {
+          "title": "Services page"
+        },
+        {
+          "title": "Mobile view"
+        },
+        {
+          "title": "Contact and enquiry"
+        }
+      ],
       "highlights": [
         "Website development",
         "Online presence for the brand"
