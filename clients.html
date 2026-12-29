@@ -91,9 +91,8 @@ h1{margin:12px 0 8px;font-family:"Manrope",sans-serif;font-size:clamp(2rem,4vw,3
   }
 
   function card(c) {
-    var el = document.createElement(c.website ? 'a' : 'div');
+    var el = document.createElement('div');
     el.className = 'card';
-    if (c.website) { el.href = c.website; el.target = '_blank'; el.rel = 'noopener'; }
     var logo = document.createElement('div');
     logo.className = 'logo' + (c.logo ? '' : ' none');
     if (c.logo) {
@@ -126,7 +125,9 @@ h1{margin:12px 0 8px;font-family:"Manrope",sans-serif;font-size:clamp(2rem,4vw,3
       });
       el.appendChild(gal);
     }
-    if (c.website) { var v = document.createElement('span'); v.className = 'visit'; v.textContent = 'Visit website \u2192'; el.appendChild(v); }
+    var dbtn = document.createElement('button'); dbtn.type = 'button'; dbtn.className = 'amm-pf-btn';
+    dbtn.setAttribute('data-client-id', c.id); dbtn.textContent = 'See all details'; el.appendChild(dbtn);
+    if (c.website) { var v = document.createElement('a'); v.className = 'visit'; v.href = c.website; v.target = '_blank'; v.rel = 'noopener'; v.textContent = 'Visit website \u2192'; el.appendChild(v); }
     return el;
   }
 
@@ -189,5 +190,6 @@ h1{margin:12px 0 8px;font-family:"Manrope",sans-serif;font-size:clamp(2rem,4vw,3
     .catch(function () { grid.innerHTML = '<p class="empty">Clients list is not available right now.</p>'; });
 })();
 </script>
+<script src="/assets/clients/portfolio.js" defer></script>
 </body>
 </html>
