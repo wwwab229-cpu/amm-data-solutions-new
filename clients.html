@@ -62,7 +62,8 @@ h1{margin:12px 0 8px;font-family:"Manrope",sans-serif;font-size:clamp(2rem,4vw,3
 .count-pill{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;padding:10px 18px;border-radius:999px;background:#f1ecff;color:#1e1b3a;font-size:14px;font-weight:600}
 .count-pill strong{font-family:"Manrope",sans-serif;font-size:1.25rem;font-weight:800;color:#5B2EE8}
 @media(max-width:560px){.grid{gap:12px}.card{padding:12px;border-radius:18px}.logo{height:112px;padding:12px}.logo img{max-height:84px}.name{font-size:.98rem}.desc{font-size:.82rem}.visit{font-size:12px}}
-:root{--lime:#D6F25B;--navy:#111111}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;min-height:44px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px)}.btn-p{background:#5B2EE8;color:#fff}.btn-l{background:#D6F25B;color:#111111}
+:root{--lime:#D6F25B;--navy:#111111}.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px;padding:12px 20px;min-height:44px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px)}.btn-p{background:#5B2EE8;color:#fff}.btn-l{background:#D6F25B;color:#111111}
+footer{padding-left:20px;padding-right:20px}
 </style>
 </head>
 <body>
@@ -81,7 +82,7 @@ h1{margin:12px 0 8px;font-family:"Manrope",sans-serif;font-size:clamp(2rem,4vw,3
 (function () {
   var grid = document.getElementById('grid');
   var countEl = document.getElementById('count');
-  var BTN = 'border:0;font:inherit;font-size:1rem;cursor:pointer;white-space:nowrap';
+  var BTN = 'border:0;font:inherit;font-size:1rem;cursor:pointer;white-space:nowrap;justify-content:center;text-align:center;width:100%';
 
   function card(c) {
     var el = document.createElement('div');
@@ -96,12 +97,8 @@ h1{margin:12px 0 8px;font-family:"Manrope",sans-serif;font-size:clamp(2rem,4vw,3
     var name = document.createElement('h2'); name.className = 'name'; name.textContent = c.name;
     var svc = document.createElement('span'); svc.className = 'svc'; svc.textContent = c.services || '';
     var desc = document.createElement('p'); desc.className = 'desc'; desc.textContent = c.description || '';
-    el.appendChild(logo); el.appendChild(name); el.appendChild(svc); el.appendChild(desc);
-    if (Array.isArray(c.highlights) && c.highlights.length) {
-      var ul = document.createElement('ul'); ul.className = 'desc';
-      c.highlights.forEach(function (h) { var li = document.createElement('li'); li.textContent = h; ul.appendChild(li); });
-      el.appendChild(ul);
-    }
+    if (c.logo) el.appendChild(logo);
+    el.appendChild(name); el.appendChild(svc); el.appendChild(desc);
     var btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'btn btn-l';
     btn.setAttribute('data-client-id', c.id);
