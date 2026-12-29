@@ -89,7 +89,7 @@
       }
       glass.appendChild(gal);
     }
-    var hasDetail = (c.highlights && c.highlights.length) || (c.results && c.results.length) || (c.gallery && c.gallery.length);
+    var hasDetail = (c.highlights && c.highlights.length) || (c.results && c.results.length) || (c.gallery && c.gallery.length) || c.gallerySlots;
     if (!hasDetail) {
       glass.appendChild(el('p', '', 'Detailed case study for this project is being prepared.'));
     }
