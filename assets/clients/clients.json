@@ -13,21 +13,8 @@
         "Website design, build and management",
         "Website remake and improvement project"
       ],
-      "gallerySlots": 4,
-      "gallery": [
-        {
-          "title": "Homepage"
-        },
-        {
-          "title": "Services or booking page"
-        },
-        {
-          "title": "Mobile view"
-        },
-        {
-          "title": "Contact page"
-        }
-      ]
+      "gallerySlots": 0,
+      "gallery": []
     },
     {
       "id": "creamy-ever-after",
