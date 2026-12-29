@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Our Clients | AMM Data Solutions</title>
-<meta name="description" content="Clients and completed projects by AMM Data Solutions: websites, data management and online presence for businesses.">
+<title>Client Portfolio | AMM Data Solutions</title>
+<meta name="description" content="Selected client projects by AMM Data Solutions: websites, data management and digital presence work for Pakistani businesses, with links to live sites.">
 <link rel="canonical" href="https://amm-data-solutions-new.vercel.app/clients.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,39 +60,77 @@ h1{margin:12px 0 8px;font-family:"Manrope",sans-serif;font-size:clamp(2rem,4vw,3
   <a class="back" href="/">Back to home</a>
 </header>
 <main>
-  <span class="eyebrow">Our clients</span>
+  <span class="eyebrow">Client portfolio</span>
   <h1>Work delivered for businesses</h1>
   <p class="lede">A selection of completed client projects, with a short description and a link to each live website.</p>
   <div class="count-pill" aria-live="polite"><strong id="count">0</strong><span>total clients</span></div>
-  <div class="grid" id="grid" aria-live="polite"><p class="empty">Loading clients...</p></div>
+  <div id="filters" role="group" aria-label="Filter projects by category" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px"></div>
+<div class="grid" id="grid" aria-live="polite"><p class="empty">Loading clients...</p></div>
 </main>
 <script>
 (function () {
   var grid = document.getElementById('grid');
+  var bar = document.getElementById('filters');
+  var countEl = document.getElementById('count');
+  var all = [];
+  var active = 'All';
+
+  function btnStyle(on) {
+    return 'border:1px solid #d9d4e8;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:' +
+      (on ? '#5b2d90;color:#fff' : '#fff;color:#111');
+  }
+
+  function card(c) {
+    var el = document.createElement(c.website ? 'a' : 'div');
+    el.className = 'card';
+    if (c.website) { el.href = c.website; el.target = '_blank'; el.rel = 'noopener'; }
+    var logo = document.createElement('div');
+    logo.className = 'logo' + (c.logo ? '' : ' none');
+    if (c.logo) {
+      var img = document.createElement('img');
+      img.src = c.logo; img.alt = c.name + ' logo'; img.loading = 'lazy'; img.decoding = 'async';
+      logo.appendChild(img);
+    } else { logo.textContent = c.name; }
+    var name = document.createElement('h2'); name.className = 'name'; name.textContent = c.name;
+    var svc = document.createElement('span'); svc.className = 'svc'; svc.textContent = c.services || '';
+    var desc = document.createElement('p'); desc.className = 'desc'; desc.textContent = c.description || '';
+    el.appendChild(logo); el.appendChild(name); el.appendChild(svc); el.appendChild(desc);
+    if (Array.isArray(c.highlights) && c.highlights.length) {
+      var ul = document.createElement('ul'); ul.className = 'desc';
+      c.highlights.forEach(function (h) { var li = document.createElement('li'); li.textContent = h; ul.appendChild(li); });
+      el.appendChild(ul);
+    }
+    if (c.website) { var v = document.createElement('span'); v.className = 'visit'; v.textContent = 'Visit website \u2192'; el.appendChild(v); }
+    return el;
+  }
+
+  function render() {
+    var list = all.filter(function (c) { return active === 'All' || c.category === active; });
+    grid.textContent = '';
+    if (countEl) countEl.textContent = list.length;
+    list.forEach(function (c) { grid.appendChild(card(c)); });
+    if (!list.length) { grid.innerHTML = '<p class="empty">No projects in this category yet.</p>'; }
+    Array.prototype.forEach.call(bar.children, function (b) { b.style.cssText = btnStyle(b.dataset.cat === active); });
+  }
+
+  function buildFilters() {
+    var cats = ['All'];
+    all.forEach(function (c) { if (c.category && cats.indexOf(c.category) < 0) cats.push(c.category); });
+    bar.textContent = '';
+    cats.forEach(function (cat) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.dataset.cat = cat; b.textContent = cat;
+      b.addEventListener('click', function () { active = cat; render(); });
+      bar.appendChild(b);
+    });
+  }
+
   fetch('/assets/clients/clients.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('load'); return r.json(); })
     .then(function (data) {
-      var list = data.clients || [];
-      var countEl = document.getElementById('count'); if (countEl) countEl.textContent = list.length;
-      grid.textContent = '';
-      list.forEach(function (c) {
-        var el = document.createElement(c.website ? 'a' : 'div');
-        el.className = 'card';
-        if (c.website) { el.href = c.website; el.target = '_blank'; el.rel = 'noopener'; }
-        var logo = document.createElement('div');
-        logo.className = 'logo' + (c.logo ? '' : ' none');
-        if (c.logo) {
-          var img = document.createElement('img');
-          img.src = c.logo; img.alt = c.name + ' logo'; img.loading = 'lazy'; img.decoding = 'async';
-          logo.appendChild(img);
-        } else { logo.textContent = c.name; }
-        var name = document.createElement('h2'); name.className = 'name'; name.textContent = c.name;
-        var desc = document.createElement('p'); desc.className = 'desc'; desc.textContent = c.description;
-        var svc = document.createElement('span'); svc.className = 'svc'; svc.textContent = c.services || ''; el.appendChild(logo); el.appendChild(name); el.appendChild(svc); el.appendChild(desc);
-        if (c.website) { var v = document.createElement('span'); v.className = 'visit'; v.textContent = 'Visit website \u2192'; el.appendChild(v); }
-        grid.appendChild(el);
-      });
-      if (!list.length) { grid.innerHTML = '<p class="empty">Clients will appear here soon.</p>'; }
+      all = data.clients || [];
+      if (!all.length) { grid.innerHTML = '<p class="empty">Clients will appear here soon.</p>'; return; }
+      buildFilters(); render();
     })
     .catch(function () { grid.innerHTML = '<p class="empty">Clients list is not available right now.</p>'; });
 })();
