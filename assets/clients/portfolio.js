@@ -90,6 +90,10 @@
           var img = el('img');
           img.src = src; img.alt = ttl || (c.name + ' screenshot ' + (i + 1));
           img.loading = 'lazy'; img.decoding = 'async';
+          img.onerror = (function (n) { return function () {
+            var ph = el('div', 'amm-pf-slot', 'Screenshot ' + n + ' – coming soon');
+            if (img.parentNode) img.parentNode.replaceChild(ph, img);
+          }; })(i + 1);
           fig.appendChild(img);
         } else {
           fig.appendChild(el('div', 'amm-pf-slot', 'Screenshot ' + (i + 1) + ' – coming soon'));
