@@ -55,6 +55,21 @@
       "highlights": [
         "Website development",
         "Online presence for an event services business"
+      ],
+      "gallerySlots": 4,
+      "gallery": [
+        {
+          "title": "Homepage"
+        },
+        {
+          "title": "Services page"
+        },
+        {
+          "title": "Mobile view"
+        },
+        {
+          "title": "Enquiry form"
+        }
       ]
     },
     {
