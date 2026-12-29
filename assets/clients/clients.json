@@ -18,7 +18,9 @@
       "website": "https://creamy-ever-after.vercel.app",
       "logo": "/assets/clients/creamy-ever-after.webp",
       "featured": true,
-      "services": "Website development"
+      "services": "Website development",
+      "gallerySlots": 4,
+      "gallery": []
     },
     {
       "id": "abbas-fireworks",
