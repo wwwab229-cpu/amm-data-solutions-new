@@ -120,7 +120,7 @@ footer{padding-left:20px;padding-right:20px}
     return el;
   }
 
-  fetch('/assets/clients/clients.json', { cache: 'no-cache' })
+  fetch('/assets/clients/clients.json?v=meer-2', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('load'); return r.json(); })
     .then(function (data) {
       var list = data.clients || [];
@@ -132,6 +132,6 @@ footer{padding-left:20px;padding-right:20px}
     .catch(function () { grid.innerHTML = '<p class="empty">Clients list is not available right now.</p>'; });
 })();
 </script>
-<script src="/assets/clients/portfolio.js?v=images-7" defer></script>
+<script src="/assets/clients/portfolio.js?v=meer-2" defer></script>
 </body>
 </html>

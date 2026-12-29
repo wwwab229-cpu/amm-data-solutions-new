@@ -1,5 +1,5 @@
 (function () {
-  var DATA_URL = '/assets/clients/clients.json';
+  var DATA_URL = '/assets/clients/clients.json?v=meer-2';
   var cache = null;
 
   var css = [
