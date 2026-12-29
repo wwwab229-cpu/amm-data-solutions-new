@@ -62,33 +62,26 @@ h1{margin:12px 0 8px;font-family:"Manrope",sans-serif;font-size:clamp(2rem,4vw,3
 .count-pill{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;padding:10px 18px;border-radius:999px;background:#f1ecff;color:#1e1b3a;font-size:14px;font-weight:600}
 .count-pill strong{font-family:"Manrope",sans-serif;font-size:1.25rem;font-weight:800;color:#5B2EE8}
 @media(max-width:560px){.grid{gap:12px}.card{padding:12px;border-radius:18px}.logo{height:112px;padding:12px}.logo img{max-height:84px}.name{font-size:.98rem}.desc{font-size:.82rem}.visit{font-size:12px}}
+:root{--lime:#D6F25B;--navy:#111111}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;min-height:44px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px)}.btn-p{background:#5B2EE8;color:#fff}.btn-l{background:#D6F25B;color:#111111}
 </style>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="/"><img src="/logos/amm-brand-mark-128.webp" alt="" width="36" height="36">AMM Data Solutions</a>
-  <a class="back" href="/">Back to home</a>
+  <a class="btn btn-l" href="/" style="white-space:nowrap">Back to home</a>
 </header>
 <main>
   <span class="eyebrow">Client portfolio</span>
   <h1>Work delivered for businesses</h1>
   <p class="lede">A selection of completed client projects, with a short description and a link to each live website.</p>
   <div class="count-pill" aria-live="polite"><strong id="count">0</strong><span>total clients</span></div>
-  <div id="filters" role="group" aria-label="Filter projects by category" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px"></div>
-<div class="grid" id="grid" aria-live="polite"><p class="empty">Loading clients...</p></div>
+  <div class="grid" id="grid" aria-live="polite"><p class="empty">Loading clients...</p></div>
 </main>
 <script>
 (function () {
   var grid = document.getElementById('grid');
-  var bar = document.getElementById('filters');
   var countEl = document.getElementById('count');
-  var all = [];
-  var active = 'All';
-
-  function btnStyle(on) {
-    return 'border:1px solid #d9d4e8;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:' +
-      (on ? '#5b2d90;color:#fff' : '#fff;color:#111');
-  }
+  var BTN = 'border:0;font:inherit;font-size:1rem;cursor:pointer;white-space:nowrap';
 
   function card(c) {
     var el = document.createElement('div');
@@ -109,83 +102,29 @@ h1{margin:12px 0 8px;font-family:"Manrope",sans-serif;font-size:clamp(2rem,4vw,3
       c.highlights.forEach(function (h) { var li = document.createElement('li'); li.textContent = h; ul.appendChild(li); });
       el.appendChild(ul);
     }
-    if (Array.isArray(c.results) && c.results.length) {
-      var rs = document.createElement('div'); rs.className = 'desc';
-      var rh = document.createElement('strong'); rh.textContent = 'Results';
-      var rul = document.createElement('ul');
-      c.results.forEach(function (r) { var li = document.createElement('li'); li.textContent = r; rul.appendChild(li); });
-      rs.appendChild(rh); rs.appendChild(rul); el.appendChild(rs);
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'btn btn-l';
+    btn.setAttribute('data-client-id', c.id);
+    btn.style.cssText = BTN;
+    btn.textContent = 'See all details';
+    el.appendChild(btn);
+    if (c.website) {
+      var v = document.createElement('a'); v.className = 'visit';
+      v.href = c.website; v.target = '_blank'; v.rel = 'noopener';
+      v.textContent = 'Visit website \u2192';
+      el.appendChild(v);
     }
-    if (Array.isArray(c.gallery) && c.gallery.length) {
-      var gal = document.createElement('div'); gal.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px';
-      c.gallery.forEach(function (src) {
-        var gi = document.createElement('img'); gi.src = src; gi.alt = c.name + ' project screenshot';
-        gi.loading = 'lazy'; gi.decoding = 'async'; gi.style.cssText = 'width:100%;height:auto;border-radius:8px;border:1px solid #eee';
-        gal.appendChild(gi);
-      });
-      el.appendChild(gal);
-    }
-    var dbtn = document.createElement('button'); dbtn.type = 'button'; dbtn.className = 'amm-pf-btn';
-    dbtn.setAttribute('data-client-id', c.id); dbtn.textContent = 'See all details'; el.appendChild(dbtn);
-    if (c.website) { var v = document.createElement('a'); v.className = 'visit'; v.href = c.website; v.target = '_blank'; v.rel = 'noopener'; v.textContent = 'Visit website \u2192'; el.appendChild(v); }
     return el;
   }
 
-  function render() {
-    var list = all.filter(function (c) { return active === 'All' || c.category === active; });
-    grid.textContent = '';
-    if (countEl) countEl.textContent = list.length;
-    list.forEach(function (c) { grid.appendChild(card(c)); });
-    if (!list.length) { grid.innerHTML = '<p class="empty">No projects in this category yet.</p>'; }
-    Array.prototype.forEach.call(bar.children, function (b) { b.style.cssText = btnStyle(b.dataset.cat === active); });
-  }
-
-  function buildFilters() {
-    var cats = ['All'];
-    all.forEach(function (c) { if (c.category && cats.indexOf(c.category) < 0) cats.push(c.category); });
-    bar.textContent = '';
-    cats.forEach(function (cat) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.dataset.cat = cat; b.textContent = cat;
-      b.addEventListener('click', function () { active = cat; render(); });
-      bar.appendChild(b);
-    });
-  }
-
-  (function buildShare() {
-    var page = 'https://amm-data-solutions-new.vercel.app/clients.html';
-    var title = 'AMM Data Solutions: Client Portfolio';
-    var wrap = document.createElement('div');
-    wrap.id = 'share';
-    wrap.setAttribute('role', 'group');
-    wrap.setAttribute('aria-label', 'Share this portfolio');
-    wrap.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px';
-    var label = document.createElement('span'); label.textContent = 'Share:'; label.style.cssText = 'font-weight:600';
-    wrap.appendChild(label);
-    var btn = 'border:1px solid #d9d4e8;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111;text-decoration:none';
-    var wa = document.createElement('a');
-    wa.href = 'https://wa.me/?text=' + encodeURIComponent(title + ' ' + page);
-    wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = 'WhatsApp'; wa.style.cssText = btn;
-    var li = document.createElement('a');
-    li.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(page);
-    li.target = '_blank'; li.rel = 'noopener'; li.textContent = 'LinkedIn'; li.style.cssText = btn;
-    var cp = document.createElement('button');
-    cp.type = 'button'; cp.textContent = 'Copy link'; cp.style.cssText = btn;
-    cp.addEventListener('click', function () {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(page).then(function () { cp.textContent = 'Link copied'; });
-      }
-    });
-    wrap.appendChild(wa); wrap.appendChild(li); wrap.appendChild(cp);
-    var bar = document.getElementById('filters');
-    if (bar && bar.parentNode) bar.parentNode.insertBefore(wrap, bar);
-  })();
   fetch('/assets/clients/clients.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('load'); return r.json(); })
     .then(function (data) {
-      all = data.clients || [];
-      if (!all.length) { grid.innerHTML = '<p class="empty">Clients will appear here soon.</p>'; return; }
-      buildFilters(); render();
+      var list = data.clients || [];
+      if (countEl) countEl.textContent = list.length;
+      grid.textContent = '';
+      if (!list.length) { grid.innerHTML = '<p class="empty">Clients will appear here soon.</p>'; return; }
+      list.forEach(function (c) { grid.appendChild(card(c)); });
     })
     .catch(function () { grid.innerHTML = '<p class="empty">Clients list is not available right now.</p>'; });
 })();
