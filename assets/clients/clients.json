@@ -38,14 +38,11 @@
       "logo": "/assets/clients/creamy-ever-after.webp",
       "featured": true,
       "services": "Website development",
-      "gallerySlots": 4,
+      "gallerySlots": 3,
       "gallery": [
         {
           "src": "/assets/clients/creamy-ever-after/Screenshot_20261229-134843%7E2.jpg",
           "title": "Homepage"
-        },
-        {
-          "title": "Inner page"
         },
         {
           "src": "/assets/clients/creamy-ever-after/Screenshot_20261229-134742.png",
