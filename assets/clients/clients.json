@@ -55,7 +55,7 @@
       "category": "Website",
       "description": "Website and online presence for an event services business.",
       "website": "https://abbas-fireworks-4pfy.vercel.app",
-      "logo": "/assets/clients/abbas-fireworks/Meta_AI_abbas_fireworks_results_blurred_20261231_134955.png",
+      "logo": null,
       "featured": true,
       "services": "Website development",
       "highlights": [
@@ -81,8 +81,7 @@
           "src": "/assets/clients/abbas-fireworks/Meta_AI_abbas_fireworks_results_blurred_20261231_134955.png",
           "title": "Meta Ads campaign by AMM DS: many new clients acquired"
         }
-      ],
-      "logoTall": true
+      ]
     },
     {
       "id": "meer-agency",
