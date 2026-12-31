@@ -60,10 +60,12 @@ h1{margin:12px 0 8px;font-family:"Manrope",sans-serif;font-size:clamp(2rem,4vw,3
 .logo{height:160px;border-radius:18px;background:#f5f2ff;padding:18px;justify-content:center}
 .logo img{max-height:120px}
 .logo.none{font-size:1.2rem}
+.logo.tall{height:auto;min-height:160px;padding:14px}
+.logo.tall img{max-height:none;width:100%;max-width:340px;margin:0 auto;border-radius:12px}
 .name{font-size:1.15rem}
 .count-pill{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;padding:10px 18px;border-radius:999px;background:#f1ecff;color:#1e1b3a;font-size:14px;font-weight:600}
 .count-pill strong{font-family:"Manrope",sans-serif;font-size:1.25rem;font-weight:800;color:#5B2EE8}
-@media(max-width:560px){.grid{gap:12px}.card{padding:12px;border-radius:18px}.logo{height:112px;padding:12px}.logo img{max-height:84px}.name{font-size:.98rem}.desc{font-size:.82rem}.visit{font-size:12px}}
+@media(max-width:560px){.grid{gap:12px}.card{padding:12px;border-radius:18px}.logo{height:112px;padding:12px}.logo img{max-height:84px}.logo.tall{height:auto}.logo.tall img{max-width:260px}.name{font-size:.98rem}.desc{font-size:.82rem}.visit{font-size:12px}}
 :root{--lime:#D6F25B;--navy:#111111}.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px;padding:12px 20px;min-height:44px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px)}.btn-p{background:#5B2EE8;color:#fff}.btn-l{background:#D6F25B;color:#111111}
 footer{padding-left:20px;padding-right:20px}
 </style>
@@ -90,7 +92,7 @@ footer{padding-left:20px;padding-right:20px}
     var el = document.createElement('div');
     el.className = 'card';
     var logo = document.createElement('div');
-    logo.className = 'logo' + (c.logo ? '' : ' none');
+    logo.className = 'logo' + (c.logo ? '' : ' none') + (c.logoTall ? ' tall' : '');
     if (c.logo) {
       var img = document.createElement('img');
       img.src = c.logo; img.alt = c.name + ' logo'; img.loading = 'lazy'; img.decoding = 'async';
