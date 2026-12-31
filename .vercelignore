@@ -1,4 +1,5 @@
 supabase/**
 asset-library/**
 launch/**
+!launch/index.html
 AUDIT-*.md
