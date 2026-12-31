@@ -63,7 +63,7 @@
         "Google Business Profile setup and SEO",
         "Meta ads design, running, strategy and management"
       ],
-      "gallerySlots": 3,
+      "gallerySlots": 4,
       "gallery": [
         {
           "src": "/assets/clients/abbas-fireworks/Screenshot_20261229-140642%7E2.jpg",
@@ -76,6 +76,10 @@
         {
           "src": "/assets/clients/abbas-fireworks/Screenshot_20261229-135609%7E2.jpg",
           "title": "Search performance (SEO)"
+        },
+        {
+          "src": "",
+          "title": "Meta Ads campaign by AMM DS: many new clients acquired"
         }
       ]
     },
